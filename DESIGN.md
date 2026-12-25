@@ -37,8 +37,8 @@ All text colours reach at least 4.5:1 on `--ink` and `--surface` in both themes.
 
 | Role | Family | Notes |
 |---|---|---|
-| Display | Bricolage Grotesque, variable (`wght`, `wdth`, `opsz`) | Headings and the name. The width and weight axes drive the elastic hover. |
-| Text | Source Serif 4, variable (`wght`, `opsz`) | Body copy. Line height 1.6, measure under 72 characters. |
+| Display | Bricolage Grotesque, variable (`wght`, `wdth`) | Headings and the name. The width and weight axes drive the elastic hover. |
+| Text | Source Serif 4, variable (`wght`) | Body copy. Line height 1.6, measure under 72 characters. |
 | Mono | JetBrains Mono | Only for real identifiers: file paths, commands, metric names. |
 
 Scale (ratio 1.25, body 17 px): 13.6 · 17 · 21.25 · 26.6 · 33.2 · 41.5 · 51.9 px.
