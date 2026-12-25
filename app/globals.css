@@ -409,3 +409,12 @@ html.lenis body {
 .cursor-ring[data-hidden="true"] > span {
   opacity: 0;
 }
+
+.copy-email {
+  border-bottom: 1px solid var(--line);
+  transition: color 120ms var(--ease-out-expo);
+}
+
+.copy-email:hover {
+  color: var(--text);
+}

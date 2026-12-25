@@ -1,5 +1,6 @@
 import { about } from "@/content/about";
 import { site } from "@/lib/site";
+import { CopyEmail } from "./CopyEmail";
 
 export function Contact() {
   return (
@@ -10,13 +11,14 @@ export function Contact() {
         February 2027
       </h2>
       <p className="measure mt-8 text-lg text-muted">{about.pfe}</p>
-      <p className="mt-10">
+      <p className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <a
           href={`mailto:${site.email}`}
           className="font-display text-[clamp(1.4rem,3.4vw,2.6rem)] font-semibold break-all decoration-2"
         >
           {site.email}
         </a>
+        <CopyEmail email={site.email} />
       </p>
       <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-display text-lg">
         <li>
