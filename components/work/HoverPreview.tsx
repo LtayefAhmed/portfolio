@@ -1,15 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
+import Image from "next/image";
 import { canAnimate } from "@/lib/fx";
 
 const noop = () => () => {};
 
 // Desktop only: while the pointer is over a project row, a preview of that project follows it.
-export function HoverPreview({ listId, items }: { listId: string; items: { slug: string; node: ReactNode }[] }) {
+// Projects without a screenshot show their diagram, which is fetched only when the preview is enabled.
+export function HoverPreview({ listId, items }: { listId: string; items: { slug: string; image?: string }[] }) {
   const enabled = useSyncExternalStore(noop, canAnimate, () => false);
   const [active, setActive] = useState<string | null>(null);
+  const [Diagram, setDiagram] = useState<ComponentType<{ slug: string }> | null>(null);
   const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    import("./PreviewDiagram").then((m) => {
+      if (!cancelled) setDiagram(() => m.PreviewDiagram);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -67,7 +81,11 @@ export function HoverPreview({ listId, items }: { listId: string; items: { slug:
             key={item.slug}
             className={`absolute inset-0 transition-opacity duration-[240ms] ${item.slug === active ? "opacity-100" : "opacity-0"}`}
           >
-            {item.node}
+            {item.image ? (
+              <Image src={item.image} alt="" fill sizes="400px" className="object-cover" />
+            ) : (
+              Diagram && <Diagram slug={item.slug} />
+            )}
           </div>
         ))}
       </div>

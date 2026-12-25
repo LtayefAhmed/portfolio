@@ -149,7 +149,9 @@ export default function GuideScene() {
       }
       const next = slots.find((s) => seen.has(s)) ?? null;
       if (next && next !== slot.current) {
+        if (slot.current) delete slot.current.dataset.live;
         next.appendChild(host);
+        next.dataset.live = "true";
         slot.current = next;
         // In About the object only watches the pointer.
         if (next.dataset.guideSlot === "about") state.current = "verified";
@@ -159,6 +161,7 @@ export default function GuideScene() {
     slots.forEach((s) => io.observe(s));
     return () => {
       io.disconnect();
+      if (slot.current) delete slot.current.dataset.live;
       host.remove();
     };
   }, [host]);

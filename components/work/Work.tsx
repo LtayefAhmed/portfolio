@@ -1,7 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import { diagrams } from "@/content/diagrams";
-import { Diagram } from "@/components/work/Diagram";
 import { HoverPreview } from "@/components/work/HoverPreview";
 import { featured, more } from "@/content/projects";
 import { SourceChip } from "@/components/ui/SourceChip";
@@ -49,14 +46,7 @@ export function Work() {
       </ul>
       <HoverPreview
         listId="work-list"
-        items={featured.map((p) => ({
-          slug: p.slug,
-          node: p.image ? (
-            <Image src={p.image.src} alt="" fill sizes="400px" className="object-cover" />
-          ) : (
-            <Diagram spec={diagrams[p.slug]} idPrefix={`pv-${p.slug}`} />
-          ),
-        }))}
+        items={featured.map((p) => ({ slug: p.slug, image: p.image?.src }))}
       />
 
       <h3 className="mt-20 text-xl">More projects</h3>

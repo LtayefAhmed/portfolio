@@ -282,7 +282,7 @@ html.lenis body {
   transition: opacity 480ms var(--ease-out-expo);
 }
 
-.guide-slot:has(.guide-canvas canvas) .guide-fallback {
+.guide-slot[data-live="true"] .guide-fallback {
   opacity: 0;
 }
 
