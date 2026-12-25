@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { awards, journey } from "@/content/career";
 import { SourceChip } from "@/components/ui/SourceChip";
+import { Rolodex } from "./Rolodex";
 
 export function Hackathons() {
   return (
@@ -28,9 +29,9 @@ export function Hackathons() {
         </ol>
       </div>
 
-      <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <Rolodex labels={awards.map((a) => `${a.rank}, ${a.event}`)}>
         {awards.map((a) => (
-          <li key={a.event} className="flex flex-col border border-line bg-surface">
+          <li key={a.event} className="result-card flex flex-col border border-line bg-surface">
             <div className="relative aspect-[4/5] overflow-hidden bg-ink">
               {a.photo ? (
                 <Image src={a.photo.src} alt={a.photo.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw" className="object-cover" />
@@ -55,7 +56,7 @@ export function Hackathons() {
             </div>
           </li>
         ))}
-      </ul>
+      </Rolodex>
     </section>
   );
 }

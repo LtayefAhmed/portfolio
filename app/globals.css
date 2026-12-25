@@ -315,3 +315,60 @@ html.lenis body {
 .principle[data-active="true"][data-state="record"] {
   border-top-color: var(--muted);
 }
+
+/* Results drum: desktop with motion only. The cards hinge around an axis behind the front card. */
+.rolodex .rolodex-list {
+  display: block;
+  position: relative;
+  height: 33rem;
+  perspective: 1600px;
+  perspective-origin: 50% 0%;
+}
+
+.rolodex .result-card {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(46rem, 100%);
+  flex-direction: row;
+  z-index: calc(10 - var(--o, 0));
+  opacity: clamp(0, (var(--o, 0) + 0.5) * 100, 1);
+  transform: translateX(-50%) translateZ(-360px) rotateX(calc(var(--o, 0) * 10deg)) translateZ(360px);
+  transition:
+    transform 480ms var(--ease-out-expo),
+    opacity 480ms var(--ease-out-expo);
+}
+
+.rolodex .result-card[inert] {
+  pointer-events: none;
+}
+
+/* Cards further back fade toward the page colour while staying opaque. */
+.rolodex .result-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: clamp(0, var(--o, 0) * 0.3, 0.9);
+  pointer-events: none;
+  transition: opacity 480ms var(--ease-out-expo);
+}
+
+.rolodex .result-card > :first-child {
+  width: 16rem;
+  flex: none;
+}
+
+.rolodex-btn {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.25rem;
+  transition: border-color 120ms var(--ease-out-expo), opacity 120ms var(--ease-out-expo);
+}
+
+.rolodex-btn:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.rolodex-btn:disabled {
+  opacity: 0.4;
+}
