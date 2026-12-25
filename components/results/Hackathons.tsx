@@ -15,6 +15,20 @@ export function Hackathons() {
             Proof that the same habits hold under a deadline. My first two hackathons came two weeks
             apart, with no ranking. Then the results started.
           </p>
+          <figure className="mt-10 max-w-[300px]">
+            <div className="relative aspect-[3/4] overflow-hidden border border-line bg-ink">
+              <Image
+                src="/img/hackathon-table.webp"
+                alt="Ahmed and his teammates at their table during IHEC CodeLab, the trading assistant on screen"
+                fill
+                sizes="(min-width: 768px) 300px, 80vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 font-display text-sm text-muted">
+              Where it started: IHEC CodeLab, February 2026.
+            </figcaption>
+          </figure>
         </div>
         <ol className="md:col-span-6 md:col-start-7">
           {journey.map((step) => (
