@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-type Mode = "hero" | "how" | "contact";
+type Mode = "hero" | "how" | "skills" | "contact";
 
 const N = 160;
 
@@ -147,6 +147,13 @@ function target(mode: Mode, i: number, t: number, s: number, seed: number[]) {
     const rr = r * 0.22 * (0.5 + ((seed[i] * 7) % 1) * 0.5);
     return [corner[0] * r * 0.55 + Math.cos(a) * rr, corner[1] * r * 0.55 + Math.sin(a) * rr, corner[2] * r * 0.55 + Math.sin(a * 1.3) * rr];
   }
+  if (mode === "skills") {
+    // Four flat layers stacked inside the box, like the slabs below it.
+    const k = i % 4;
+    const a = seed[i] * Math.PI * 2 + t * 0.35 * (k % 2 ? 1 : -1);
+    const rr = r * (0.35 + ((seed[i] * 13) % 1) * 0.5);
+    return [Math.cos(a) * rr, (1.5 - k) * r * 0.42, Math.sin(a) * rr];
+  }
   // Contact: everything settles into one checked core.
   const phi = Math.acos(1 - (2 * (i + 0.5)) / N);
   const th = Math.PI * (1 + Math.sqrt(5)) * i + t * 0.25;
@@ -238,7 +245,7 @@ export function start(canvas: HTMLCanvasElement): () => void {
     theme();
   };
 
-  const anchors = () => [...document.querySelectorAll<HTMLElement>("[data-glass]")];
+  const anchors = () => [...document.querySelectorAll<HTMLElement>("[data-glass]:not(html)")];
   let list = anchors();
   let mx = 0, my = 0;
   const onMove = (e: PointerEvent) => {
@@ -310,7 +317,7 @@ export function start(canvas: HTMLCanvasElement): () => void {
       pos[i * 3] += (x - pos[i * 3]) * step;
       pos[i * 3 + 1] += (y - pos[i * 3 + 1]) * step;
       pos[i * 3 + 2] += (z - pos[i * 3 + 2]) * step;
-      const c = mode === "contact" ? colours[0] : colours[mode === "how" ? i % 4 : i % 3];
+      const c = mode === "contact" ? colours[0] : colours[mode === "how" || mode === "skills" ? i % 4 : i % 3];
       col[i * 3] += (c.r - col[i * 3]) * step;
       col[i * 3 + 1] += (c.g - col[i * 3 + 1]) * step;
       col[i * 3 + 2] += (c.b - col[i * 3 + 2]) * step;
@@ -336,7 +343,7 @@ export function start(canvas: HTMLCanvasElement): () => void {
   document.addEventListener("visibilitychange", onVis);
   document.fonts?.ready.then(() => theme());
   frame();
-  document.documentElement.dataset.glass = "live";
+  document.documentElement.dataset.cube = "live";
 
   return () => {
     cancelAnimationFrame(raf);
@@ -352,6 +359,6 @@ export function start(canvas: HTMLCanvasElement): () => void {
     front.dispose();
     pm.dispose();
     renderer.dispose();
-    delete document.documentElement.dataset.glass;
+    delete document.documentElement.dataset.cube;
   };
 }

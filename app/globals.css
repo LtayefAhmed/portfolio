@@ -610,8 +610,8 @@ html.lenis body {
   position: absolute;
   z-index: 3;
   bottom: 0;
-  left: 30%;
-  height: calc(100% - 128px);
+  left: 29%;
+  height: calc(100% - 88px);
   width: auto;
   max-width: none;
   filter: drop-shadow(0 0 28px rgb(var(--rim) / 0.16)) drop-shadow(0 24px 40px rgb(0 0 0 / 0.35));
@@ -761,7 +761,8 @@ html.lenis body {
   pointer-events: none;
 }
 /* The light the cube sits in, outside the hero. */
-.how-cube::before,
+.opened-cube::before,
+.skills-cube::before,
 .contact-cube::before {
   content: "";
   position: absolute;
@@ -770,7 +771,8 @@ html.lenis body {
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(var(--rim) / 0.16), transparent);
 }
-[data-theme="light"] .how-cube::before,
+[data-theme="light"] .opened-cube::before,
+[data-theme="light"] .skills-cube::before,
 [data-theme="light"] .contact-cube::before {
   background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), transparent);
 }
@@ -780,7 +782,7 @@ html.lenis body {
   object-fit: contain;
   transition: opacity 480ms var(--ease-out-expo);
 }
-html[data-glass="live"] .glass-still {
+html[data-cube="live"] .glass-still {
   opacity: 0;
 }
 
@@ -1451,4 +1453,187 @@ html[data-glass="live"] .glass-still {
   .to-top-cube {
     transition: none;
   }
+}
+
+/* Nothing lands under the floating nav after a jump. */
+section[id],
+[id^="src-"] {
+  scroll-margin-top: 88px;
+}
+.sources > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.sources > summary::-webkit-details-marker {
+  display: none;
+}
+.sources > summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 200ms var(--ease-out-expo);
+}
+.sources[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+/* Bands: each section has its own light. Raised bands sit one step lighter; a glow in the section's
+   state colour sits behind its key object. */
+.band {
+  --glow: var(--rim-colour, rgb(var(--rim)));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.band[data-glow="verified"] { --glow: var(--verified); }
+.band[data-glow="uncertain"] { --glow: var(--uncertain); }
+.band[data-glow="human"] { --glow: var(--human); }
+.band[data-glow="rim"] { --glow: rgb(var(--rim)); }
+.band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(900px, 90vw);
+  aspect-ratio: 1.6;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 11%, transparent), transparent);
+  pointer-events: none;
+}
+[data-theme="light"] .band::before {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 14%, transparent), transparent);
+}
+.band-raised {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 55%, var(--ink)), var(--ink));
+  border-block: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.section {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+.center-head {
+  text-align: center;
+}
+.center-head .lede {
+  margin-inline: auto;
+}
+
+/* How I build: the opened cube with its four lit facets. */
+.opened {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 320px) 1fr;
+  align-items: center;
+  margin-top: 3rem;
+  min-height: 420px;
+}
+.opened-cube {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.facets {
+  display: contents;
+}
+.facet {
+  --c: var(--verified);
+  position: relative;
+  grid-row: 1;
+  align-self: start;
+  max-width: 330px;
+  padding: 1.2rem 1.3rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 13%, transparent), color-mix(in srgb, var(--surface) 70%, transparent));
+  box-shadow: 0 0 44px -16px var(--c), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.facet[data-state="uncertain"] { --c: var(--uncertain); }
+.facet[data-state="human"] { --c: var(--human); }
+.facet[data-state="record"] { --c: rgb(var(--rim)); }
+.facet[data-side="left"] {
+  grid-column: 1;
+  justify-self: end;
+  margin-right: 1.5rem;
+  transform: perspective(900px) rotateY(14deg);
+}
+.facet[data-side="right"] {
+  grid-column: 3;
+  justify-self: start;
+  margin-left: 1.5rem;
+  transform: perspective(900px) rotateY(-14deg);
+}
+.facet:nth-child(n + 3) {
+  align-self: end;
+}
+.facet::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c), transparent);
+}
+.facet[data-side="left"]::after { left: 100%; }
+.facet[data-side="right"]::after { right: 100%; transform: scaleX(-1); }
+.facet-light {
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: var(--c);
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px var(--c);
+}
+.facet-title {
+  margin-top: 0.8rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+.facet-seen {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.facet-seen a { color: var(--text); }
+@media (max-width: 900px) {
+  .opened {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    min-height: 0;
+  }
+  .opened-cube {
+    grid-column: 1 / -1;
+    width: 180px;
+    justify-self: center;
+    margin-bottom: 0.5rem;
+  }
+  .facet,
+  .facet[data-side] {
+    grid-column: auto;
+    grid-row: auto;
+    margin: 0;
+    max-width: none;
+    transform: none;
+    align-self: stretch;
+  }
+  .facet::after { display: none; }
+}
+.skills-cube {
+  flex-shrink: 0;
+  width: clamp(96px, 12vw, 160px);
+  aspect-ratio: 1;
+}
+.center-head .h2 {
+  margin-inline: auto;
 }

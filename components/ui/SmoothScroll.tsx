@@ -11,7 +11,7 @@ export function SmoothScroll() {
     let cancelled = false;
     import("lenis").then(({ default: Lenis }) => {
       if (cancelled) return;
-      lenis = new Lenis({ autoRaf: true, anchors: { offset: -16 }, lerp: 0.12 });
+      lenis = new Lenis({ autoRaf: true, anchors: { offset: -84 }, lerp: 0.12 });
     });
     return () => {
       cancelled = true;
