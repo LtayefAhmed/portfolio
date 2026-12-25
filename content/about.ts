@@ -35,7 +35,7 @@ export const certifications: { name: string; issuer: string; year?: string }[] =
   { name: "Generative AI with Diffusion Models", issuer: "NVIDIA Deep Learning Institute", year: "2026" },
   { name: "Cloud Foundations", issuer: "AWS Academy", year: "2026" },
   { name: "AI Fundamentals", issuer: "IBM SkillsBuild", year: "2026" },
-  { name: "Computer Vision", issuer: "Microsoft Azure" },
+  { name: "Build a computer vision app with Azure Cognitive Services", issuer: "Microsoft Azure" },
   { name: "Switching, Routing and Wireless Essentials", issuer: "Cisco", year: "2026" },
   { name: "Introduction to Networks", issuer: "Cisco", year: "2025" },
   { name: "Introduction to Cybersecurity", issuer: "Cisco", year: "2025" },
