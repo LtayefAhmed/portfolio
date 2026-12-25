@@ -19,7 +19,6 @@ const p = (name) => path.join(photosDir, `WhatsApp Image 2026-12-25 at ${name}.j
 const photos = [
   { src: p("9.56.20 AM (1)"), out: "ainight-trophy", width: 720 },
   { src: p("9.56.20 AM (2)"), out: "ainight-stage", width: 720 },
-  { src: p("9.56.20 AM"), out: "orange-team", width: 960 },
   { src: p("9.56.21 AM (1)"), out: "codeitup-team", width: 720 },
   { src: p("9.56.21 AM (2)"), out: "codeitup-prize", width: 720 },
   // Cropped to remove a person cut off at the left edge.
@@ -29,6 +28,13 @@ const photos = [
   { src: p("9.56.22 AM (2)"), out: "portrait", width: 720 },
   { src: p("9.56.22 AM"), out: "hackathon-table", width: 720 },
   { src: p("9.56.23 AM"), out: "ieeextreme", width: 720 },
+  // 3:4 crop of the Orange hackathon table photo on Ahmed and the teammate beside him, for the phone photo fan.
+  {
+    src: path.join(photosDir, "954681768_4449537672024103_3514545501756876361_n.jpg"),
+    out: "orange-pair",
+    width: 720,
+    extract: { left: 965, top: 469, width: 801, height: 1067 },
+  },
 ];
 
 // Photos for the 4:5 frame of the result cards, at 800x1000.
