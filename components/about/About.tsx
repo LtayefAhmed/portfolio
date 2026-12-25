@@ -9,7 +9,8 @@ const issuers = [...certifications.reduce((m, c) => m.set(c.issuer, [...(m.get(c
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="wrap section about">
+    <section id="about" aria-labelledby="about-title" className="band band-raised" data-glow="rim">
+      <div className="wrap section about">
       <picture className="about-me">
         <source type="image/avif" srcSet="/img/pose-about-900.avif 265w, /img/pose-about-1600.avif 471w" sizes="(min-width: 768px) 180px, 124px" />
         <img src="/img/pose-about-900.webp" srcSet="/img/pose-about-900.webp 265w, /img/pose-about-1600.webp 471w" sizes="(min-width: 768px) 180px, 124px" width={471} height={1600} alt={t.photoAlt} loading="lazy" decoding="async" />
@@ -44,6 +45,7 @@ export function About() {
             </li>
           ))}
         </ul>
+      </div>
       </div>
     </section>
   );

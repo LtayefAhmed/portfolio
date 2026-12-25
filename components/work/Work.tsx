@@ -15,7 +15,7 @@ const t = en.work;
 // Six cards, each opening with the question the project answers. The longer story is on /work/[slug].
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="section">
+    <section id="work" aria-labelledby="work-title" className="band band-raised section" data-glow="rim">
       <div className="wrap">
         <h2 id="work-title" data-reveal className="h2">
           {t.title}

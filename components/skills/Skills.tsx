@@ -3,6 +3,7 @@ import { featured, more } from "@/content/projects";
 import { experience } from "@/content/career";
 import { en } from "@/content/i18n/en";
 import { Exploded, type Layer } from "./Exploded";
+import { GlassAnchor } from "@/components/glass/GlassAnchor";
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -24,12 +25,19 @@ export function Skills() {
     items: g.items.map((s) => ({ name: s, used: usedIn(s) })),
   }));
   return (
-    <section id="skills" aria-labelledby="skills-title" className="wrap section">
-      <h2 id="skills-title" data-reveal className="h2">
-        {t.title}
-      </h2>
-      <p className="lede">{t.line}</p>
-      <Exploded layers={layers} labels={{ usedIn: t.usedIn, none: t.none, pick: t.pick }} />
+    <section id="skills" aria-labelledby="skills-title" className="band" data-glow="uncertain">
+      <div className="wrap section">
+        <div className="how-head">
+          <div>
+            <h2 id="skills-title" data-reveal className="h2">
+              {t.title}
+            </h2>
+            <p className="lede">{t.line}</p>
+          </div>
+          <GlassAnchor mode="skills" className="skills-cube" />
+        </div>
+        <Exploded layers={layers} labels={{ usedIn: t.usedIn, none: t.none, pick: t.pick }} />
+      </div>
     </section>
   );
 }

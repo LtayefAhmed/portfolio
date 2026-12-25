@@ -8,7 +8,7 @@ const t = en.journey;
 // Internships and the four ranked results on one horizontal strip.
 export function Journey() {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="section">
+    <section id="journey" aria-labelledby="journey-title" className="band section" data-glow="human">
       <div className="wrap">
         <h2 id="journey-title" data-reveal className="h2">
           {t.title}
