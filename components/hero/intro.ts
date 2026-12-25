@@ -1,23 +1,28 @@
-// First visit only: a short stack of photos fans out over the name, then collapses into it.
-// It starts after the page is painted, never hides the heading for long, and any input skips it.
+// On each full load of the home page, a stack of photos is dealt into a fan over the name, holds long enough
+// to be seen, then folds into the name. It does not replay on client-side navigation back to the page, it
+// starts after the page is painted, and any click, key or scroll skips it.
 const PHOTOS = [
   "/img/ainight-coding.webp",
   "/img/codeitup-team.webp",
-  "/img/orange-team.webp",
+  "/img/tsyp-team.webp",
+  "/img/orange-table.webp",
   "/img/ieeextreme.webp",
   "/img/ainight-stage.webp",
 ];
-const KEY = "intro-seen";
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+const IN_OUT = "cubic-bezier(0.65, 0, 0.35, 1)";
+const CARD = { width: 210, height: 280 };
+const DEAL_GAP = 120; // ms between two cards being dealt
+const DEAL = 650; // ms for one card to reach its place in the fan
+const FOLD_AT = 2200; // ms from the start when every card folds into the name
+const FOLD = 650; // ms for the fold
+const LOAD_LIMIT = 2500; // ms to wait for the photos before skipping the intro
+
+let played = false;
 
 export function play(hero: HTMLElement, name: HTMLElement): () => void {
-  try {
-    if (localStorage.getItem(KEY)) return () => {};
-    localStorage.setItem(KEY, "1");
-  } catch {
-    return () => {};
-  }
-  if (window.scrollY > 40) return () => {};
+  if (played || window.scrollY > 40) return () => {};
+  played = true;
 
   const layer = document.createElement("div");
   layer.setAttribute("aria-hidden", "true");
@@ -26,14 +31,19 @@ export function play(hero: HTMLElement, name: HTMLElement): () => void {
   const heroRect = hero.getBoundingClientRect();
   const centerX = nameRect.left - heroRect.left + nameRect.width / 2;
   const centerY = nameRect.top - heroRect.top + nameRect.height / 2;
+  // The fan uses most of the hero width without running off the screen.
+  const step = Math.min(220, (heroRect.width - CARD.width - 80) / (PHOTOS.length - 1));
 
   const imgs = PHOTOS.map((src) => {
     const img = new Image();
     img.src = src;
     img.alt = "";
-    img.className = "absolute h-[260px] w-[196px] border border-line object-cover shadow-2xl";
-    img.style.left = `${centerX - 98}px`;
-    img.style.top = `${centerY - 130}px`;
+    img.decoding = "async";
+    img.className = "absolute border border-line object-cover shadow-2xl";
+    img.style.width = `${CARD.width}px`;
+    img.style.height = `${CARD.height}px`;
+    img.style.left = `${centerX - CARD.width / 2}px`;
+    img.style.top = `${centerY - CARD.height / 2}px`;
     img.style.opacity = "0";
     layer.appendChild(img);
     return img;
@@ -47,7 +57,6 @@ export function play(hero: HTMLElement, name: HTMLElement): () => void {
     done = true;
     animations.forEach((a) => a.cancel());
     layer.remove();
-    name.style.removeProperty("filter");
     window.removeEventListener("pointerdown", finish);
     window.removeEventListener("keydown", finish);
     window.removeEventListener("wheel", finish);
@@ -57,34 +66,44 @@ export function play(hero: HTMLElement, name: HTMLElement): () => void {
   window.addEventListener("keydown", finish, { once: true });
   window.addEventListener("wheel", finish, { once: true, passive: true });
 
-  // Only play if the photos are ready quickly; otherwise skip rather than delay anything.
   const ready = Promise.all(imgs.map((img) => img.decode()));
-  const timeout = new Promise((_, reject) => setTimeout(reject, 700));
+  const timeout = new Promise((_, reject) => setTimeout(reject, LOAD_LIMIT));
 
   Promise.race([ready, timeout])
     .then(() => {
-      if (done) return;
+      if (done || window.scrollY > 40) return finish();
       hero.appendChild(layer);
       const n = imgs.length;
+      const total = FOLD_AT + FOLD;
+
       animations = imgs.map((img, i) => {
         const spread = i - (n - 1) / 2;
-        const fanX = spread * 210;
-        const fanRot = spread * 5;
+        const x = spread * step;
+        const y = Math.abs(spread) * 14;
+        const rot = spread * 4;
+        const delay = i * DEAL_GAP;
+        const duration = total - delay;
+        const placed = DEAL / duration;
+        const fold = (FOLD_AT - delay) / duration;
         return img.animate(
           [
-            { opacity: 0, transform: `translate(0, 40px) scale(0.7) rotate(${fanRot * 2}deg)`, offset: 0 },
-            { opacity: 1, transform: `translate(${fanX}px, 0) scale(1) rotate(${fanRot}deg)`, offset: 0.4 },
-            { opacity: 1, transform: `translate(${fanX * 0.9}px, 0) scale(1) rotate(${fanRot}deg)`, offset: 0.62 },
-            { opacity: 0, transform: `translate(0, 0) scale(0.15) rotate(0deg)`, offset: 1 },
+            { opacity: 0, transform: `translate(${-x * 0.2}px, 120px) scale(0.85) rotate(${-rot * 3}deg)`, offset: 0, easing: EASE },
+            { opacity: 1, transform: `translate(${x}px, ${y}px) scale(1) rotate(${rot}deg)`, offset: placed },
+            { opacity: 1, transform: `translate(${x * 0.96}px, ${y}px) scale(1) rotate(${rot}deg)`, offset: fold, easing: IN_OUT },
+            { opacity: 0, transform: "translate(0, 0) scale(0.2) rotate(0deg)", offset: 1 },
           ],
-          { duration: 1500, delay: i * 30, easing: EASE, fill: "forwards" },
+          { duration, delay, fill: "forwards" },
         );
       });
       animations.push(
-        name.animate([{ filter: "opacity(0.25)" }, { filter: "opacity(0.25)", offset: 0.6 }, { filter: "opacity(1)" }], {
-          duration: 1600,
-          easing: EASE,
-        }),
+        name.animate(
+          [
+            { opacity: 0.18 },
+            { opacity: 0.18, offset: FOLD_AT / total },
+            { opacity: 1, offset: 1 },
+          ],
+          { duration: total, easing: IN_OUT },
+        ),
       );
       Promise.all(animations.map((a) => a.finished)).then(finish, finish);
     })
