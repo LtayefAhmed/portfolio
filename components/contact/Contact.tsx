@@ -1,0 +1,31 @@
+import { about } from "@/content/about";
+import { site } from "@/lib/site";
+
+export function Contact() {
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="wrap py-24 md:py-32">
+      <h2 id="contact-title" className="font-display text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+        Open to a PFE,
+        <br />
+        February 2027
+      </h2>
+      <p className="measure mt-8 text-lg text-muted">{about.pfe}</p>
+      <p className="mt-10">
+        <a
+          href={`mailto:${site.email}`}
+          className="font-display text-[clamp(1.4rem,3.4vw,2.6rem)] font-semibold break-all decoration-2"
+        >
+          {site.email}
+        </a>
+      </p>
+      <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-display text-lg">
+        <li>
+          <a href={site.linkedin}>LinkedIn</a>
+        </li>
+        <li>
+          <a href={site.github}>GitHub</a>
+        </li>
+      </ul>
+    </section>
+  );
+}

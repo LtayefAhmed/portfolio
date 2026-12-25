@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  axes: ["wdth", "opsz"],
+  axes: ["wdth"],
   variable: "--font-bricolage",
   display: "swap",
 });
 
 const serif = Source_Serif_4({
   subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
   variable: "--font-source-serif",
   display: "swap",
 });
@@ -22,6 +22,7 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -57,7 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

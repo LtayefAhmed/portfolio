@@ -1,0 +1,72 @@
+import type { State } from "@/content/projects";
+import { StateMark } from "@/components/ui/StateTag";
+
+const principles: { state: State; title: string; text: string; seen: { label: string; href: string }[] }[] = [
+  {
+    state: "verified",
+    title: "Cite the source",
+    text: "A match, a fact or a number comes with the evidence behind it. If no tool produced a number, the number does not appear.",
+    seen: [
+      { label: "SmartTender AI", href: "/work/smarttender" },
+      { label: "CX PULSE", href: "/work/cx-pulse" },
+    ],
+  },
+  {
+    state: "uncertain",
+    title: "Say when unsure",
+    text: "Confidence is calibrated and shown. A forecast shows its error, and a weak signal is reported as weak.",
+    seen: [
+      { label: "TrustWatt", href: "/work/trustwatt" },
+      { label: "CX PULSE", href: "/work/cx-pulse" },
+    ],
+  },
+  {
+    state: "human",
+    title: "Ask before acting",
+    text: "Actions that matter wait for a person: a database change, a suspicion of fraud, an ambulance that nobody has acknowledged.",
+    seen: [
+      { label: "Sandy Lab", href: "/work/sandy-lab" },
+      { label: "HAD Connect", href: "/work/had-connect" },
+    ],
+  },
+  {
+    state: "record",
+    title: "Keep a record",
+    text: "Decisions and agent actions are logged so that someone can check them later, not only trust them now.",
+    seen: [
+      { label: "TrustWatt", href: "/work/trustwatt" },
+      { label: "Sandy Lab", href: "/work/sandy-lab" },
+    ],
+  },
+];
+
+export function Principles() {
+  return (
+    <section id="how" aria-labelledby="how-title" className="wrap py-24 md:py-32">
+      <h2 id="how-title" className="max-w-3xl text-3xl md:text-4xl">
+        How I build
+      </h2>
+      <p className="measure mt-4 text-lg text-muted">
+        Four rules I hold every project to. Each one is something a reviewer can check in the code.
+      </p>
+      <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((p) => (
+          <li key={p.title} className="border-t border-line pt-6">
+            <StateMark state={p.state} />
+            <h3 className="mt-5 text-xl">{p.title}</h3>
+            <p className="mt-3 text-muted">{p.text}</p>
+            <p className="mt-4 font-display text-sm">
+              Seen in{" "}
+              {p.seen.map((s, i) => (
+                <span key={s.href}>
+                  {i > 0 && " and "}
+                  <a href={s.href}>{s.label}</a>
+                </span>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
