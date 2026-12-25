@@ -1,5 +1,6 @@
 import type { State } from "@/content/projects";
 import { StateMark } from "@/components/ui/StateTag";
+import { GuideSlot } from "@/components/guide/GuideSlot";
 
 const principles: { state: State; title: string; text: string; seen: { label: string; href: string }[] }[] = [
   {
@@ -43,15 +44,20 @@ const principles: { state: State; title: string; text: string; seen: { label: st
 export function Principles() {
   return (
     <section id="how" aria-labelledby="how-title" className="wrap py-24 md:py-32">
-      <h2 id="how-title" className="max-w-3xl text-3xl md:text-4xl">
-        How I build
-      </h2>
-      <p className="measure mt-4 text-lg text-muted">
-        Four rules I hold every project to. Each one is something a reviewer can check in the code.
-      </p>
-      <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="flex items-end justify-between gap-8">
+        <div>
+          <h2 id="how-title" className="max-w-3xl text-3xl md:text-4xl">
+            How I build
+          </h2>
+          <p className="measure mt-4 text-lg text-muted">
+            Four rules I hold every project to. Each one is something a reviewer can check in the code.
+          </p>
+        </div>
+        <GuideSlot name="how" className="-mb-6 hidden w-[176px] shrink-0 sm:block md:w-[240px]" />
+      </div>
+      <ol data-principles className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {principles.map((p) => (
-          <li key={p.title} className="border-t border-line pt-6">
+          <li key={p.title} data-state={p.state} className="principle border-t border-line pt-6">
             <StateMark state={p.state} />
             <h3 className="mt-5 text-xl">{p.title}</h3>
             <p className="mt-3 text-muted">{p.text}</p>

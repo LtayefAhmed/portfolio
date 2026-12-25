@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { about, certifications, skills } from "@/content/about";
 import { SourceChip } from "@/components/ui/SourceChip";
+import { GuideSlot } from "@/components/guide/GuideSlot";
 
 export function About() {
   return (
@@ -16,6 +17,7 @@ export function About() {
               className="object-cover"
             />
           </div>
+          <GuideSlot name="about" className="mt-12 hidden w-[240px] md:block" />
         </div>
         <div className="md:col-span-7 md:col-start-6">
           <h2 id="about-title" className="text-3xl md:text-4xl">
