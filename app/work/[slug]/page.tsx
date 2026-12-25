@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = featured.find((p) => p.slug === slug);
   if (!project) return {};
-  return { title: project.title, description: project.pitch };
+  return {
+    title: project.title,
+    description: project.pitch,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: { title: project.title, description: project.pitch, url: `/work/${slug}` },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {

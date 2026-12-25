@@ -4,7 +4,12 @@ export const site = {
   tagline: "AI that shows its work.",
   description:
     "I build AI systems that cite their sources, know when they are unsure, and ask a person before they act. Computer engineering student at ENICarthage, Tunis. Open to a PFE in February 2027.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // On Vercel the production domain is known at build time; NEXT_PUBLIC_SITE_URL overrides it.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   email: "ahmedltayef8@gmail.com",
   linkedin: "https://www.linkedin.com/in/ahmed-ltayef/",
   github: "https://github.com/LtayefAhmed",
