@@ -71,6 +71,11 @@ export function Hero() {
             <li>
               <a href={site.github}>GitHub</a>
             </li>
+            <li>
+              <a href={site.cv.en} download>
+                CV (PDF)
+              </a>
+            </li>
           </ul>
         </div>
       </div>

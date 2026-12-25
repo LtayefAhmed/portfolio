@@ -27,6 +27,16 @@ export function Contact() {
         <li>
           <a href={site.github}>GitHub</a>
         </li>
+        <li>
+          <a href={site.cv.en} download>
+            CV in English (PDF)
+          </a>
+        </li>
+        <li>
+          <a href={site.cv.fr} download hrefLang="fr">
+            CV in French (PDF)
+          </a>
+        </li>
       </ul>
     </section>
   );

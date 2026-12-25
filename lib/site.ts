@@ -13,4 +13,5 @@ export const site = {
   email: "ahmedltayef8@gmail.com",
   linkedin: "https://www.linkedin.com/in/ahmed-ltayef/",
   github: "https://github.com/LtayefAhmed",
+  cv: { en: "/cv/ahmed-ltayef-cv-en.pdf", fr: "/cv/ahmed-ltayef-cv-fr.pdf" },
 } as const;
