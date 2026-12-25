@@ -25,6 +25,7 @@ export type Project = {
   stack: string[];
   links: Link[];
   image?: { src: string; alt: string; width: number; height: number };
+  video?: { webm: string; mp4: string; poster: string; label: string };
 };
 
 const gh = "https://github.com/LtayefAhmed";
@@ -68,6 +69,12 @@ export const featured: Project[] = [
       { label: "Repository", href: `${gh}/trustwatt` },
       { label: "Demo video", href: "https://drive.google.com/file/d/17SZ9mpM6vSFN82uWrbaZ4lgRQeG-fMMa/view?usp=sharing" },
     ],
+    video: {
+      webm: "/video/trustwatt.webm",
+      mp4: "/video/trustwatt.mp4",
+      poster: "/video/trustwatt-poster.webp",
+      label: "TrustWatt demo: the 3D simulated neighbourhood and the operator overview, on simulated data",
+    },
     image: {
       src: "/img/projects/trustwatt.webp",
       alt: "TrustWatt console showing a case card with a cause, a confidence and the team that should act, on simulated data",

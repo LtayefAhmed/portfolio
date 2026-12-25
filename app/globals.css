@@ -418,3 +418,19 @@ html.lenis body {
 .copy-email:hover {
   color: var(--text);
 }
+
+/* Lead project cards: the screen leans in slightly under the pointer. */
+.feature-media {
+  transition: transform 480ms var(--ease-out-expo);
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature:hover .feature-media {
+    transform: scale(1.025);
+  }
+}
+
+.feature .source-chip {
+  position: relative;
+  z-index: 1;
+}
