@@ -8,7 +8,7 @@ export function Hackathons() {
     <section id="hackathons" aria-labelledby="hackathons-title" className="wrap py-24 md:py-32">
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-5">
-          <h2 id="hackathons-title" className="text-3xl md:text-4xl">
+          <h2 id="hackathons-title" data-reveal className="text-3xl md:text-4xl">
             Hackathons
           </h2>
           <p className="mt-4 text-lg text-muted">

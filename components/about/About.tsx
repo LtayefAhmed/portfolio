@@ -20,7 +20,7 @@ export function About() {
           <GuideSlot name="about" className="mt-12 hidden w-[240px] md:block" />
         </div>
         <div className="md:col-span-7 md:col-start-6">
-          <h2 id="about-title" className="text-3xl md:text-4xl">
+          <h2 id="about-title" data-reveal className="text-3xl md:text-4xl">
             About
           </h2>
           {about.paragraphs.map((p) => (

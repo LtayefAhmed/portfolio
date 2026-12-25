@@ -46,7 +46,7 @@ export function Principles() {
     <section id="how" aria-labelledby="how-title" className="wrap py-24 md:py-32">
       <div className="flex items-end justify-between gap-8">
         <div>
-          <h2 id="how-title" className="max-w-3xl text-3xl md:text-4xl">
+          <h2 id="how-title" data-reveal className="max-w-3xl text-3xl md:text-4xl">
             How I build
           </h2>
           <p className="measure mt-4 text-lg text-muted">

@@ -5,7 +5,7 @@ import { CopyEmail } from "./CopyEmail";
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="wrap py-24 md:py-32">
-      <h2 id="contact-title" className="font-display text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+      <h2 id="contact-title" data-reveal className="font-display text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
         Open to a PFE,
         <br />
         February 2027

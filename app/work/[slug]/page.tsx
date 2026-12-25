@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 <div key={f.label} className="border-t border-line pt-4">
                   <dt className="sr-only">{f.label}</dt>
                   <dd>
-                    <span className="font-display text-4xl font-bold tracking-tight">{f.value}</span>
+                    <span className="count font-display text-4xl font-bold tracking-tight">{f.value}</span>
                     <SourceChip id={f.source} />
                     <span className="mt-1 block font-display text-sm text-muted">{f.label}</span>
                   </dd>

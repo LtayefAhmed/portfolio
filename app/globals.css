@@ -492,3 +492,30 @@ html.lenis body {
 .swipe::-webkit-scrollbar {
   display: none;
 }
+
+/* Section titles wipe in from the left the first time they scroll into view. */
+.motion [data-reveal] {
+  width: fit-content;
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 900ms var(--ease-out-expo);
+}
+
+.motion [data-reveal][data-shown="true"] {
+  clip-path: inset(-20% -5% -20% 0);
+}
+
+/* Source markers pulse once when they first appear. */
+.source-chip[data-pulse="true"] {
+  animation: chip-pulse 1100ms var(--ease-out-expo);
+}
+
+@keyframes chip-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--verified) 70%, transparent);
+    background-color: color-mix(in oklab, var(--verified) 25%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+    background-color: transparent;
+  }
+}

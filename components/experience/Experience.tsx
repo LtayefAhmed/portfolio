@@ -5,7 +5,7 @@ import { SourceChip } from "@/components/ui/SourceChip";
 export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="wrap py-24 md:py-32">
-      <h2 id="experience-title" className="text-3xl md:text-4xl">
+      <h2 id="experience-title" data-reveal className="text-3xl md:text-4xl">
         Experience
       </h2>
 

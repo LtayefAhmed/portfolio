@@ -15,7 +15,7 @@ export function Work() {
   const rest = featured.filter((p) => !LEAD.includes(p.slug));
   return (
     <section id="work" aria-labelledby="work-title" className="wrap py-24 md:py-32">
-      <h2 id="work-title" className="text-3xl md:text-4xl">
+      <h2 id="work-title" data-reveal className="text-3xl md:text-4xl">
         Selected work
       </h2>
       <p className="measure mt-4 text-lg text-muted">
@@ -56,7 +56,7 @@ export function Work() {
                 </p>
                 {fact && (
                   <p className="mt-3 pl-[22px] font-display text-sm text-muted">
-                    <span className="text-text">{fact.value}</span> {fact.label}
+                    <span className="count text-text">{fact.value}</span> {fact.label}
                     <SourceChip id={fact.source} />
                   </p>
                 )}
