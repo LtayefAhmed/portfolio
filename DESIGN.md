@@ -60,7 +60,7 @@ Content is left-aligned. The name in the hero runs the full width of the grid.
 | Reveal (opening a panel) | 480 ms | `cubic-bezier(.16, 1, .3, 1)` |
 | Signature moment (intro) | 900 ms | `cubic-bezier(.16, 1, .3, 1)` |
 | Scroll-scrubbed | follows scroll | `cubic-bezier(.65, 0, .35, 1)` |
-| Elastic letters | spring | stiffness 400, damping 18 |
+| Elastic letters | 380 ms | `cubic-bezier(.34, 1.56, .64, 1)` (overshoot) |
 
 ## Effects, one per section
 
