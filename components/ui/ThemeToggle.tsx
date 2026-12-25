@@ -14,6 +14,7 @@ function getTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
+// Night lab (dark) is the default; Clean room (light) is the alternative.
 export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => "dark");
   const next: Theme = theme === "dark" ? "light" : "dark";
@@ -27,8 +28,8 @@ export function ThemeToggle() {
           localStorage.setItem("theme", next);
         } catch {}
       }}
-      aria-label={`Switch to ${next} theme`}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-[120ms] hover:text-text"
+      aria-label={next === "light" ? "Switch to the light theme" : "Switch to the dark theme"}
+      className="pill-round"
     >
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
         <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
