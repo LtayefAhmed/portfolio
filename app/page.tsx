@@ -5,6 +5,7 @@ import { Experience } from "@/components/experience/Experience";
 import { Hackathons } from "@/components/results/Hackathons";
 import { About } from "@/components/about/About";
 import { Contact } from "@/components/contact/Contact";
+import { GuideLoader } from "@/components/guide/GuideLoader";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Hackathons />
       <About />
       <Contact />
+      <GuideLoader />
     </main>
   );
 }

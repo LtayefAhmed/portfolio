@@ -276,3 +276,42 @@ html.lenis body {
     cursor: crosshair;
   }
 }
+
+/* Reviewer guide: the still drawing gives way to the 3D scene once it has loaded. */
+.guide-fallback {
+  transition: opacity 480ms var(--ease-out-expo);
+}
+
+.guide-slot:has(.guide-canvas canvas) .guide-fallback {
+  opacity: 0;
+}
+
+.guide-canvas {
+  animation: guide-in 480ms var(--ease-out-expo) both;
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.principle {
+  transition: border-color 240ms var(--ease-out-expo);
+}
+
+.principle[data-active="true"][data-state="verified"] {
+  border-top-color: var(--verified);
+}
+
+.principle[data-active="true"][data-state="uncertain"] {
+  border-top-color: var(--uncertain);
+}
+
+.principle[data-active="true"][data-state="human"] {
+  border-top-color: var(--human);
+}
+
+.principle[data-active="true"][data-state="record"] {
+  border-top-color: var(--muted);
+}
