@@ -22,16 +22,15 @@ export function Hero() {
       </div>
       <GlassAnchor mode="hero" className="hero-cube" />
       <picture>
-        <source type="image/avif" srcSet="/img/pose-hero-900.avif 341w, /img/pose-hero-1600.avif 607w" sizes="(min-width: 768px) 36svh, 52vw" />
+        <source type="image/avif" srcSet="/img/pose-hero-900.avif 341w, /img/pose-hero-1600.avif 607w" sizes="(min-width: 768px) calc(38svh - 48px), 140px" />
         <img
           src="/img/pose-hero-1600.webp"
           srcSet="/img/pose-hero-900.webp 341w, /img/pose-hero-1600.webp 607w"
-          sizes="(min-width: 768px) 36svh, 52vw"
+          sizes="(min-width: 768px) calc(38svh - 48px), 140px"
           width={607}
           height={1600}
           alt={t.photoAlt}
           fetchPriority="high"
-          decoding="async"
           className="hero-me"
         />
       </picture>

@@ -11,8 +11,8 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="wrap section about">
       <picture className="about-me">
-        <source type="image/avif" srcSet="/img/pose-about-900.avif 265w, /img/pose-about-1600.avif 471w" sizes="(min-width: 768px) 260px, 46vw" />
-        <img src="/img/pose-about-900.webp" srcSet="/img/pose-about-900.webp 265w, /img/pose-about-1600.webp 471w" sizes="(min-width: 768px) 260px, 46vw" width={471} height={1600} alt={t.photoAlt} loading="lazy" decoding="async" />
+        <source type="image/avif" srcSet="/img/pose-about-900.avif 265w, /img/pose-about-1600.avif 471w" sizes="(min-width: 768px) 180px, 124px" />
+        <img src="/img/pose-about-900.webp" srcSet="/img/pose-about-900.webp 265w, /img/pose-about-1600.webp 471w" sizes="(min-width: 768px) 180px, 124px" width={471} height={1600} alt={t.photoAlt} loading="lazy" decoding="async" />
       </picture>
       <div className="about-copy">
         <h2 id="about-title" data-reveal className="h2">

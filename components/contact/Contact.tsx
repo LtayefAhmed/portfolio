@@ -39,8 +39,8 @@ export function Contact() {
       <div className="contact-art">
         <GlassAnchor mode="contact" className="contact-cube" />
         <picture className="contact-me">
-          <source type="image/avif" srcSet="/img/pose-laptop-900.avif 332w, /img/pose-laptop-1600.avif 589w" sizes="(min-width: 768px) 280px, 50vw" />
-          <img src="/img/pose-laptop-900.webp" srcSet="/img/pose-laptop-900.webp 332w, /img/pose-laptop-1600.webp 589w" sizes="(min-width: 768px) 280px, 50vw" width={589} height={1600} alt={t.photoAlt} loading="lazy" decoding="async" />
+          <source type="image/avif" srcSet="/img/pose-laptop-900.avif 332w, /img/pose-laptop-1600.avif 589w" sizes="(min-width: 768px) 222px, 156px" />
+          <img src="/img/pose-laptop-900.webp" srcSet="/img/pose-laptop-900.webp 332w, /img/pose-laptop-1600.webp 589w" sizes="(min-width: 768px) 222px, 156px" width={589} height={1600} alt={t.photoAlt} loading="lazy" decoding="async" />
         </picture>
       </div>
     </section>
