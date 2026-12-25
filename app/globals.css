@@ -372,3 +372,40 @@ html.lenis body {
 .rolodex-btn:disabled {
   opacity: 0.4;
 }
+
+/* Trailing cursor ring, desktop only. */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.cursor-ring > span {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo),
+    border-color 120ms var(--ease-out-expo);
+}
+
+.cursor-ring[data-shown="true"] > span {
+  opacity: 0.7;
+}
+
+.cursor-ring[data-hover="true"] > span {
+  transform: scale(1.5);
+  border-color: var(--verified);
+}
+
+.cursor-ring[data-hidden="true"] > span {
+  opacity: 0;
+}
