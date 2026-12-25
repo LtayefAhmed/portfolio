@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { featured } from "@/content/projects";
 import { SourceChip } from "@/components/ui/SourceChip";
 import { StateTag } from "@/components/ui/StateTag";
+import { Diagram } from "@/components/work/Diagram";
+import { XRayFrame } from "@/components/work/XRayFrame";
+import { diagrams } from "@/content/diagrams";
 
 export function generateStaticParams() {
   return featured.map((p) => ({ slug: p.slug }));
@@ -45,17 +48,25 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <p className="text-xl leading-snug md:col-span-5 md:pt-4">{p.pitch}</p>
       </header>
 
-      {p.image && (
-        <figure className="mt-14 overflow-hidden border border-line">
-          <Image
-            src={p.image.src}
-            alt={p.image.alt}
-            width={p.image.width}
-            height={p.image.height}
-            sizes="(min-width: 1320px) 1272px, 100vw"
-            className="h-auto w-full"
-            priority
-          />
+      {p.image ? (
+        <XRayFrame
+          label={p.title}
+          inside={<Diagram spec={diagrams[p.slug]} idPrefix={`d-${p.slug}`} />}
+          surface={
+            <Image
+              src={p.image.src}
+              alt={p.image.alt}
+              width={p.image.width}
+              height={p.image.height}
+              sizes="(min-width: 1320px) 1272px, 100vw"
+              className="h-full w-full object-cover"
+              priority
+            />
+          }
+        />
+      ) : (
+        <figure className="mt-14 border border-line">
+          <Diagram spec={diagrams[p.slug]} idPrefix={`d-${p.slug}`} />
         </figure>
       )}
 

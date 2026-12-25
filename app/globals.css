@@ -248,3 +248,31 @@ html.lenis body {
 .lenis:not(.lenis-autoToggle).lenis-stopped {
   overflow: clip;
 }
+
+/* X-ray: the screenshot is masked by a lens that follows the pointer. */
+.xray {
+  --mx: -999px;
+  --my: -999px;
+  --r: 0px;
+}
+
+.xray[data-lens="on"] {
+  --r: 150px;
+}
+
+.xray-surface {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), transparent 97%, #000 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), transparent 97%, #000 100%);
+  transition: opacity 240ms var(--ease-out-expo);
+}
+
+.xray[data-open="true"] .xray-surface {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (pointer: fine) {
+  .xray {
+    cursor: crosshair;
+  }
+}
