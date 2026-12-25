@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Bricolage_Grotesque, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
@@ -17,10 +17,20 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
+const sans = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+// Serif only for the italic questions on project cards and case-study pages.
 const serif = Source_Serif_4({
   subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400", "500"],
   variable: "--font-source-serif",
   display: "swap",
+  preload: false,
 });
 
 const mono = JetBrains_Mono({
@@ -50,13 +60,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#17131f" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f3f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#10141c" },
+    { media: "(prefers-color-scheme: light)", color: "#10141c" },
   ],
 };
 
-// Runs before paint so the stored or system theme applies without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+// Runs before paint so a stored theme applies without a flash. Night lab (dark) is the default.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -64,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${display.variable} ${serif.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

@@ -4,11 +4,16 @@
 
 :root,
 [data-theme="dark"] {
-  --ink: #17131f;
-  --surface: #221c2d;
-  --line: #3a3247;
-  --text: #ede8f3;
-  --muted: #a79fb5;
+  /* Night lab: cool slate, a light source behind the subject, state colours that carry meaning. */
+  --ink: #10141c;
+  --ink-deep: #0a0d13;
+  --surface: #1a202b;
+  --line: #29313d;
+  --text: #eceff4;
+  --muted: #9aa4b2;
+  --name: #2f3947;
+  --rim: 159 216 255;
+  --pill: rgb(26 32 43 / 0.6);
   --verified: #8fe3c0;
   --uncertain: #f4c25b;
   --human: #ff8e7c;
@@ -16,13 +21,18 @@
 }
 
 [data-theme="light"] {
-  --ink: #f4f3f8;
-  --surface: #e9e7f0;
-  --line: #cfcbdb;
-  --text: #1e1a29;
-  --muted: #5e5770;
-  --verified: #0b6b4f;
-  --uncertain: #7c5500;
+  /* Clean room: cool mist, the dark jacket separates on its own. */
+  --ink: #eef2f5;
+  --ink-deep: #e3e9ee;
+  --surface: #ffffff;
+  --line: #d3dbe2;
+  --text: #121821;
+  --muted: #4d5866;
+  --name: #c2cdd7;
+  --rim: 255 255 255;
+  --pill: rgb(255 255 255 / 0.65);
+  --verified: #0f7a5a;
+  --uncertain: #8f6200;
   --human: #b4432f;
   color-scheme: light;
 }
@@ -37,7 +47,11 @@
   --color-uncertain: var(--uncertain);
   --color-human: var(--human);
 
+  --color-ink-deep: var(--ink-deep);
+  --color-name: var(--name);
+
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
@@ -64,7 +78,7 @@
 
   body {
     overflow-x: clip;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
     font-optical-sizing: auto;
