@@ -1,13 +1,28 @@
 import { site } from "@/lib/site";
+import { HeroFx } from "./HeroFx";
+
+const words = ["Ahmed", "Ltayef"];
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-name" className="wrap pt-16 pb-24 md:pt-24 md:pb-32">
+    <section id="hero" aria-labelledby="hero-name" className="wrap relative pt-16 pb-24 md:pt-24 md:pb-32">
       <h1
         id="hero-name"
-        className="font-display text-[clamp(3.6rem,15.2vw,13.8rem)] leading-[0.86] font-bold tracking-[-0.035em]"
+        className="name font-display text-[clamp(3.6rem,13.6vw,12.4rem)] leading-[0.86] md:whitespace-nowrap font-bold tracking-[-0.035em]"
       >
-        <span className="block md:inline">Ahmed</span> <span className="block md:inline">Ltayef</span>
+        <span className="sr-only">{site.name}</span>
+        <span aria-hidden="true" className="name-letters">
+          {words.map((word, w) => (
+            <span key={word} className="block md:inline">
+              {w > 0 && <span className="hidden md:inline"> </span>}
+              {[...word].map((ch, i) => (
+                <span key={i} className="ltr">
+                  {ch}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
       </h1>
       <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12">
         <p className="font-display text-2xl leading-tight font-medium md:col-span-5 md:text-3xl">
@@ -38,6 +53,7 @@ export function Hero() {
           </ul>
         </div>
       </div>
+      <HeroFx />
     </section>
   );
 }
