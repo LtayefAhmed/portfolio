@@ -17,12 +17,22 @@ export function Rolodex({ labels, children }: { labels: string[]; children: Reac
     const items = Array.from(list.current?.children ?? []) as HTMLElement[];
     items.forEach((li, i) => {
       if (on) {
-        li.style.setProperty("--o", String(i - active));
+        const o = i - active;
+        const leaving = o < 0;
+        // Cards behind the front one tilt back a little each. A card that has been passed flips down
+        // and away below the stack, and only fades once it is out of the way. A card coming back rises
+        // from behind the lower edge already opaque, so two cards never show through each other.
+        li.style.setProperty("--o", String(o));
+        li.style.setProperty("--a", `${leaving ? -78 : o * 10}deg`);
+        li.style.setProperty("--op", leaving ? "0" : "1");
+        li.style.setProperty("--op-delay", leaving ? "220ms" : "0ms");
+        li.style.setProperty("--op-dur", leaving ? "200ms" : "0ms");
+        li.style.zIndex = String(20 - Math.abs(o) * 2 + (leaving ? 1 : 0));
         li.inert = i !== active;
         li.setAttribute("aria-roledescription", "slide");
         li.setAttribute("aria-label", `${i + 1} of ${n}`);
       } else {
-        li.style.removeProperty("--o");
+        ["--o", "--a", "--op", "--op-delay", "--op-dur", "z-index"].forEach((prop) => li.style.removeProperty(prop));
         li.inert = false;
         li.removeAttribute("aria-roledescription");
         li.removeAttribute("aria-label");

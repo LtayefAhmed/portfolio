@@ -323,6 +323,9 @@ html.lenis body {
   height: 33rem;
   perspective: 1600px;
   perspective-origin: 50% 0%;
+  /* Cards that flip down disappear behind the lower edge, like the base of a card file. */
+  overflow-x: visible;
+  overflow-y: clip;
 }
 
 .rolodex .result-card {
@@ -331,12 +334,11 @@ html.lenis body {
   bottom: 0;
   width: min(46rem, 100%);
   flex-direction: row;
-  z-index: calc(10 - var(--o, 0));
-  opacity: clamp(0, (var(--o, 0) + 0.5) * 100, 1);
-  transform: translateX(-50%) translateZ(-360px) rotateX(calc(var(--o, 0) * 10deg)) translateZ(360px);
+  opacity: var(--op, 1);
+  transform: translateX(-50%) translateZ(-360px) rotateX(var(--a, 0deg)) translateZ(360px);
   transition:
-    transform 480ms var(--ease-out-expo),
-    opacity 480ms var(--ease-out-expo);
+    transform 560ms var(--ease-out-expo),
+    opacity var(--op-dur, 200ms) linear var(--op-delay, 0ms);
 }
 
 .rolodex .result-card[inert] {
@@ -351,7 +353,7 @@ html.lenis body {
   background: var(--ink);
   opacity: clamp(0, var(--o, 0) * 0.3, 0.9);
   pointer-events: none;
-  transition: opacity 480ms var(--ease-out-expo);
+  transition: opacity 560ms var(--ease-out-expo);
 }
 
 .rolodex .result-card > :first-child {
