@@ -1,90 +1,64 @@
 import { site } from "@/lib/site";
-import { HeroFx } from "./HeroFx";
-import { PhotoFan } from "./PhotoFan";
-import { GuideSlot } from "@/components/guide/GuideSlot";
-import { StateMark, stateLabel } from "@/components/ui/StateTag";
-import type { State } from "@/content/projects";
+import { en } from "@/content/i18n/en";
+import { GlassAnchor } from "@/components/glass/GlassAnchor";
+import { HeroParallax } from "./HeroParallax";
 
-const legend: State[] = ["verified", "uncertain", "human", "record"];
+const t = en.hero;
 
-const words = ["Ahmed", "Ltayef"];
-
+// Back to front: the light, the two lines of the name, the glass cube (drawn by the shared canvas over
+// the letters), Ahmed, then the text. The big name is decoration; the readable name is the h1.
 export function Hero() {
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-name"
-      className="wrap relative flex flex-col pt-16 pb-24 md:min-h-[calc(100svh-5rem)] md:pt-24 md:pb-28"
-    >
-      <h1
-        id="hero-name"
-        className="name font-display text-[clamp(3.6rem,13.6vw,12.4rem)] leading-[0.86] md:whitespace-nowrap font-bold tracking-[-0.035em]"
-      >
-        <span className="sr-only">{site.name}</span>
-        <span aria-hidden="true" className="name-letters">
-          {words.map((word, w) => (
-            <span key={word} className="block md:inline">
-              {w > 0 && <span className="hidden md:inline"> </span>}
-              {[...word].map((ch, i) => (
-                <span key={i} className="ltr">
-                  {ch}
-                </span>
-              ))}
-            </span>
-          ))}
-        </span>
-      </h1>
-      <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <p className="font-display text-2xl leading-tight font-medium md:text-3xl">{site.tagline}</p>
-          <div className="mt-8 hidden items-center gap-6 md:flex">
-            <GuideSlot name="hero" className="w-[200px] shrink-0 lg:w-[240px] xl:w-[280px]" />
-            <ul data-principles aria-label="What the reviewer shows" className="space-y-2 font-display text-sm">
-              {legend.map((s) => (
-                <li key={s} data-state={s} className="legend-item flex items-center gap-3 text-muted">
-                  <StateMark state={s} />
-                  {stateLabel[s]}
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section id="hero" data-glass-hero aria-labelledby="hero-name" className="hero">
+      <div aria-hidden="true" className="hero-light hero-light-me" data-light="0.13,0.85" />
+      <div aria-hidden="true" className="hero-light hero-light-cube" data-light="0.22,0.9" />
+      <div aria-hidden="true" className="hero-name">
+        <div data-name-line className="hero-l1">
+          <span>AHMED</span>
         </div>
-        <div className="md:col-span-6 md:col-start-7">
-          <p className="measure text-lg leading-relaxed text-muted">
-            I build AI systems that cite their sources, know when they are unsure, and ask a person
-            before they act. Computer engineering student at ENICarthage, Tunis.
-          </p>
-          <p className="mt-6 flex items-center gap-3 font-display">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-verified" />
-            Open to a PFE from February 2027
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm">
-            <li>
-              <a href="#work">See the work</a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            </li>
-            <li>
-              <a href={site.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <a href={site.github}>GitHub</a>
-            </li>
-            <li>
-              <a href={site.cv.en} download>
-                CV (PDF)
-              </a>
-            </li>
-          </ul>
+        <div data-name-line className="hero-l2">
+          <span>LTAYEF</span>
         </div>
       </div>
-      <PhotoFan />
-      <a href="#how" className="scroll-cue absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-display text-sm text-muted no-underline md:flex">
-        Scroll
-        <span aria-hidden="true" className="scroll-cue-line" />
+      <GlassAnchor mode="hero" className="hero-cube" />
+      <picture>
+        <source type="image/avif" srcSet="/img/pose-hero-900.avif 341w, /img/pose-hero-1600.avif 607w" sizes="(min-width: 768px) 36svh, 52vw" />
+        <img
+          src="/img/pose-hero-1600.webp"
+          srcSet="/img/pose-hero-900.webp 341w, /img/pose-hero-1600.webp 607w"
+          sizes="(min-width: 768px) 36svh, 52vw"
+          width={607}
+          height={1600}
+          alt={t.photoAlt}
+          fetchPriority="high"
+          decoding="async"
+          className="hero-me"
+        />
+      </picture>
+      <div className="hero-copy">
+        <p className="status">
+          <span aria-hidden="true" />
+          {t.status}
+        </p>
+        <h1 id="hero-name" className="hero-who">
+          {site.name}
+        </h1>
+        <p className="hero-tag">{t.tagline}</p>
+        <p className="hero-role">{t.role}</p>
+        <div className="hero-ctas">
+          <a href="#work" className="btn btn-solid">
+            {t.work}
+          </a>
+          <a href={site.cv.en} download className="btn btn-line">
+            {t.cv}
+          </a>
+        </div>
+      </div>
+      <a href="#how" className="hero-cue">
+        <span aria-hidden="true" />
+        {t.cue}
       </a>
-      <HeroFx />
+      <HeroParallax />
     </section>
   );
 }

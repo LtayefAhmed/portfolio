@@ -1,0 +1,77 @@
+"use client";
+
+import { useState } from "react";
+
+export type Layer = { name: string; items: { name: string; used: { label: string; href: string }[] }[] };
+
+const tone = ["verified", "uncertain", "human", "record"] as const;
+
+// The glass box pulled apart into four slabs. Pick a slab to lift it out, then a skill to see the
+// projects that use it.
+export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn: string; none: string; pick: string } }) {
+  const [open, setOpen] = useState(0);
+  const [skill, setSkill] = useState<string | null>(null);
+  const layer = layers[open];
+  const picked = layer.items.find((i) => i.name === skill);
+
+  return (
+    <div className="exploded">
+      <div className="slabs" role="tablist" aria-label="Layers">
+        {layers.map((l, i) => (
+          <button
+            key={l.name}
+            type="button"
+            role="tab"
+            id={`layer-${i}`}
+            aria-selected={open === i}
+            aria-controls="layer-panel"
+            data-tone={tone[i]}
+            style={{ "--i": i } as React.CSSProperties}
+            className="slab"
+            onClick={() => {
+              setOpen(i);
+              setSkill(null);
+            }}
+          >
+            <span className="slab-face" aria-hidden="true" />
+            <span className="slab-name">{l.name}</span>
+            <span className="slab-count">{l.items.length}</span>
+          </button>
+        ))}
+      </div>
+      <div id="layer-panel" role="tabpanel" aria-labelledby={`layer-${open}`} className="layer-panel" data-tone={tone[open]}>
+        <h3 className="layer-title">{layer.name}</h3>
+        <ul className="skill-list">
+          {layer.items.map((s) => (
+            <li key={s.name}>
+              <button type="button" aria-pressed={skill === s.name} onClick={() => setSkill(skill === s.name ? null : s.name)} data-used={s.used.length > 0}>
+                {s.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="used" aria-live="polite">
+          {picked ? (
+            picked.used.length ? (
+              <p>
+                <span className="used-label">
+                  {labels.usedIn} {picked.name}:
+                </span>{" "}
+                {picked.used.map((u, i) => (
+                  <span key={u.label}>
+                    {i > 0 && ", "}
+                    <a href={u.href}>{u.label}</a>
+                  </span>
+                ))}
+              </p>
+            ) : (
+              <p className="text-muted">{labels.none}</p>
+            )
+          ) : (
+            <p className="text-muted">{labels.pick}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

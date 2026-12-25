@@ -2,23 +2,31 @@
 
 import { useState } from "react";
 
-// Copies the address for people whose mail link opens the wrong app.
-export function CopyEmail({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
+// Copies the address and stamps it as checked; the glass cube glows with it.
+export function CopyEmail({ email, label, done, stamp }: { email: string; label: string; done: string; stamp: string }) {
+  const [copied, setCopied] = useState(0);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopied((n) => n + 1);
+      window.dispatchEvent(new Event("glass:verify"));
     } catch {
-      setCopied(false);
+      setCopied(0);
     }
   };
 
   return (
-    <button type="button" onClick={copy} className="copy-email font-display text-sm text-muted">
-      <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
-    </button>
+    <>
+      {copied > 0 && (
+        <span key={copied} aria-hidden="true" className="stamp">
+          <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>
+          {stamp}
+        </span>
+      )}
+      <button type="button" onClick={copy} className="btn btn-line">
+        <span aria-live="polite">{copied > 0 ? done : label}</span>
+      </button>
+    </>
   );
 }

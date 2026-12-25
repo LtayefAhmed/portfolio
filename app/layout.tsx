@@ -3,7 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { PillNav } from "@/components/nav/PillNav";
+import { BackToTop } from "@/components/nav/BackToTop";
+import { GlassLoader } from "@/components/glass/GlassLoader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
 import { Motion } from "@/components/ui/Motion";
@@ -83,9 +85,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteHeader />
+        <PillNav />
         {children}
         <SiteFooter />
+        <GlassLoader />
+        <BackToTop />
         <SmoothScroll />
         <Cursor />
         <Motion />

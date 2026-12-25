@@ -1,88 +1,103 @@
 import Image from "next/image";
 import Link from "next/link";
 import { diagrams } from "@/content/diagrams";
-import { Diagram } from "@/components/work/Diagram";
-import { FeatureCard } from "@/components/work/FeatureCard";
-import { HoverPreview } from "@/components/work/HoverPreview";
 import { featured, more } from "@/content/projects";
+import { en } from "@/content/i18n/en";
 import { SourceChip } from "@/components/ui/SourceChip";
 import { StateMark } from "@/components/ui/StateTag";
+import { Diagram } from "./Diagram";
+import { DemoVideo } from "./DemoVideo";
+import { CardLens } from "./CardLens";
+import { Carousel } from "./Carousel";
 
-const LEAD = ["trustwatt", "smarttender", "cx-pulse"];
+const t = en.work;
 
+// Six cards, each opening with the question the project answers. The longer story is on /work/[slug].
 export function Work() {
-  const lead = LEAD.map((slug) => featured.find((p) => p.slug === slug)!);
-  const rest = featured.filter((p) => !LEAD.includes(p.slug));
   return (
-    <section id="work" aria-labelledby="work-title" className="wrap py-24 md:py-32">
-      <h2 id="work-title" data-reveal className="text-3xl md:text-4xl">
-        Selected work
-      </h2>
-      <p className="measure mt-4 text-lg text-muted">
-        Hackathon projects, course projects and an internship. Open one to see how it works.
-      </p>
-
-      <div className="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-2">
-        {lead.map((p, i) => (
-          <FeatureCard key={p.slug} project={p} wide={i === 0} />
-        ))}
+    <section id="work" aria-labelledby="work-title" className="section">
+      <div className="wrap">
+        <h2 id="work-title" data-reveal className="h2">
+          {t.title}
+        </h2>
+        <p className="lede">{t.line}</p>
       </div>
-
-      <ul id="work-list" className="mt-20 border-b border-line">
-        {rest.map((p) => {
-          const fact = p.facts.find((f) => f.value !== "1st");
+      <Carousel count={t.cards.length} labels={{ prev: t.prev, next: t.next, of: t.of }}>
+        {t.cards.map((c, i) => {
+          const p = featured.find((x) => x.slug === c.slug)!;
+          const repo = p.links.find((l) => l.href.includes("github.com"));
+          const demo = p.links.find((l) => /demo/i.test(l.label));
+          const surface = p.video ? (
+            <DemoVideo webm={p.video.webm} mp4={p.video.mp4} poster={p.video.poster} label={p.video.label} />
+          ) : p.image ? (
+            <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width: 768px) 640px, 88vw" className="object-cover object-top" />
+          ) : (
+            <div className="card-plain">
+              <Diagram spec={diagrams[p.slug]} idPrefix={`s-${p.slug}`} />
+            </div>
+          );
           return (
-            <li key={p.slug} data-slug={p.slug} className="group relative grid gap-x-8 gap-y-3 border-t border-line py-8 md:grid-cols-12">
-              <div className="relative mb-3 aspect-[2/1] overflow-hidden border border-line bg-ink md:hidden">
-                {p.image ? (
-                  <Image src={p.image.src} alt="" fill sizes="100vw" className="object-cover object-top" />
-                ) : (
-                  diagrams[p.slug] && <Diagram spec={diagrams[p.slug]} idPrefix={`th-${p.slug}`} />
-                )}
-              </div>
-              <h3 className="text-2xl transition-transform duration-[240ms] ease-out-expo group-hover:translate-x-2 md:col-span-4 md:text-3xl">
-                <Link href={`/work/${p.slug}`} className="no-underline after:absolute after:inset-0">
-                  {p.title}
-                </Link>
-              </h3>
-              <p className="font-display text-sm text-muted md:col-span-3 md:pt-2">
-                {p.context}
-                {p.result && <span className="block text-text">{p.result}</span>}
-              </p>
-              <div className="md:col-span-5 md:pt-1">
-                <p className="flex gap-3">
-                  <StateMark state={p.principle.state} className="mt-2" />
-                  <span>{p.principle.text}</span>
-                </p>
-                {fact && (
-                  <p className="mt-3 pl-[22px] font-display text-sm text-muted">
-                    <span className="count text-text">{fact.value}</span> {fact.label}
-                    <SourceChip id={fact.source} />
+            <li key={c.slug} className="card" data-state={p.principle.state} aria-roledescription="slide" aria-label={`${i + 1} ${t.of} ${t.cards.length}: ${p.title}`}>
+              {p.image || p.video ? (
+                <CardLens
+                  surface={surface}
+                  inside={<Diagram spec={diagrams[p.slug]} idPrefix={`c-${p.slug}`} />}
+                  hint={t.lensHint}
+                  hintTouch={t.lensHintTouch}
+                  close={t.lensClose}
+                />
+              ) : (
+                <div className="card-media">{surface}</div>
+              )}
+              <div className="card-body">
+                <p className="card-q">{c.question}</p>
+                <h3 className="card-title">{p.title}</h3>
+                {c.badge && (
+                  <p className="badge">
+                    {c.badge.rank && <span className="badge-rank">{c.badge.rank}</span>}
+                    {c.badge.text}
+                    <SourceChip id={c.badge.source} />
                   </p>
                 )}
+                <p className="card-line">
+                  <StateMark state={p.principle.state} className="mt-[7px]" />
+                  <span>{c.line}</span>
+                </p>
+                <ul className="chips" aria-label="Stack">
+                  {c.stack.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+                <p className="card-links">
+                  <Link href={`/work/${p.slug}`} className="btn btn-solid btn-sm">
+                    {t.caseStudy}
+                  </Link>
+                  {repo && (
+                    <a href={repo.href} className="btn btn-line btn-sm">
+                      GitHub
+                    </a>
+                  )}
+                  {demo && (
+                    <a href={demo.href} className="btn btn-line btn-sm">
+                      {demo.label}
+                    </a>
+                  )}
+                </p>
               </div>
             </li>
           );
         })}
-      </ul>
-      <HoverPreview
-        listId="work-list"
-        items={rest.map((p) => ({ slug: p.slug, image: p.image?.src }))}
-      />
-
-      <h3 className="mt-20 text-xl">More projects</h3>
-      <ul className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-        {more.map((p) => (
-          <li key={p.title}>
-            <a href={p.href} className="font-display text-lg font-semibold">
-              {p.title}
-            </a>
-            <p className="mt-1 font-display text-sm text-muted">{p.context}</p>
-            <p className="mt-3">{p.text}</p>
-            <p className="mt-3 font-display text-sm text-muted">{p.stack.join(", ")}</p>
-          </li>
-        ))}
-      </ul>
+      </Carousel>
+      <div className="wrap">
+        <h3 className="more-title">{t.more}</h3>
+        <ul className="more">
+          {more.map((m) => (
+            <li key={m.title}>
+              <a href={m.href}>{m.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
