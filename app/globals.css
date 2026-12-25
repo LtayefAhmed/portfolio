@@ -434,3 +434,49 @@ html.lenis body {
   position: relative;
   z-index: 1;
 }
+
+/* Hero legend: names the state the reviewer is showing. */
+.legend-item {
+  transition: color 240ms var(--ease-out-expo);
+}
+
+.legend-item[data-active="true"] {
+  color: var(--text);
+}
+
+/* Scroll cue: a short mark travels down a hairline. */
+.scroll-cue-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 14px;
+  background: var(--text);
+  animation: cue 2.4s var(--ease-scrub) infinite;
+}
+
+@keyframes cue {
+  from {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line::after {
+    animation: none;
+    transform: none;
+  }
+}

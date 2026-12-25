@@ -138,26 +138,34 @@ export default function GuideScene() {
   const colours = useRef<Colours>(readColours());
   const pointer = useRef({ x: 0, y: 0 });
 
-  // Move the canvas to the visible slot.
+  // Move the canvas to the slot that is most on screen.
   useEffect(() => {
     const slots = Array.from(document.querySelectorAll<HTMLElement>("[data-guide-slot]"));
-    const seen = new Set<Element>();
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) seen.add(e.target);
-        else seen.delete(e.target);
-      }
-      const next = slots.find((s) => seen.has(s)) ?? null;
-      if (next && next !== slot.current) {
-        if (slot.current) delete slot.current.dataset.live;
-        next.appendChild(host);
-        next.dataset.live = "true";
-        slot.current = next;
-        // In About the object only watches the pointer.
-        if (next.dataset.guideSlot === "about") state.current = "verified";
-      }
-      setVisible(next !== null);
-    });
+    const ratio = new Map<Element, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) ratio.set(e.target, e.isIntersecting ? e.intersectionRatio : 0);
+        let next: HTMLElement | null = null;
+        let best = 0;
+        for (const s of slots) {
+          const r = ratio.get(s) ?? 0;
+          if (r > best) {
+            best = r;
+            next = s;
+          }
+        }
+        if (next && next !== slot.current) {
+          if (slot.current) delete slot.current.dataset.live;
+          next.appendChild(host);
+          next.dataset.live = "true";
+          slot.current = next;
+          // In About the object only watches the pointer.
+          if (next.dataset.guideSlot === "about") state.current = "verified";
+        }
+        setVisible(next !== null);
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
     slots.forEach((s) => io.observe(s));
     return () => {
       io.disconnect();
@@ -188,12 +196,12 @@ export default function GuideScene() {
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  // In "How I build" the object takes the state of the principle under the pointer or focus,
-  // and steps through the four principles when nobody is pointing at one.
+  // Next to the hero legend and in "How I build", the object takes the state of the rule under the
+  // pointer or focus, and steps through the four rules when nobody is pointing at one.
   useEffect(() => {
-    const list = document.querySelector<HTMLElement>("#how [data-principles]");
-    if (!list) return;
-    const items = Array.from(list.querySelectorAll<HTMLElement>("[data-state]"));
+    const lists = Array.from(document.querySelectorAll<HTMLElement>("[data-principles]"));
+    if (!lists.length) return;
+    const items = lists.flatMap((l) => Array.from(l.querySelectorAll<HTMLElement>("[data-state]")));
     let held = false;
     let i = 0;
 
@@ -212,12 +220,15 @@ export default function GuideScene() {
       held = false;
     };
 
-    list.addEventListener("pointerover", pick);
-    list.addEventListener("focusin", pick);
-    list.addEventListener("pointerleave", release);
-    list.addEventListener("focusout", release);
+    for (const list of lists) {
+      list.addEventListener("pointerover", pick);
+      list.addEventListener("focusin", pick);
+      list.addEventListener("pointerleave", release);
+      list.addEventListener("focusout", release);
+    }
     const timer = window.setInterval(() => {
-      if (held || slot.current?.dataset.guideSlot !== "how") return;
+      const where = slot.current?.dataset.guideSlot;
+      if (held || (where !== "hero" && where !== "how")) return;
       i = (i + 1) % STATES.length;
       show(STATES[i]);
     }, CYCLE_MS);
@@ -225,10 +236,12 @@ export default function GuideScene() {
 
     return () => {
       window.clearInterval(timer);
-      list.removeEventListener("pointerover", pick);
-      list.removeEventListener("focusin", pick);
-      list.removeEventListener("pointerleave", release);
-      list.removeEventListener("focusout", release);
+      for (const list of lists) {
+        list.removeEventListener("pointerover", pick);
+        list.removeEventListener("focusin", pick);
+        list.removeEventListener("pointerleave", release);
+        list.removeEventListener("focusout", release);
+      }
       items.forEach((el) => delete el.dataset.active);
     };
   }, []);

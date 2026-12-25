@@ -14,10 +14,11 @@ export const icoFaces: [number, number, number][] = [
   [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
 ];
 
-// Sizes in scene units. The camera sees about 1.77 units above and below the centre.
+// Sizes in scene units. The camera sees about 2.05 units above and below the centre, so the ring
+// stays inside the canvas whichever way the object turns.
 export const CORE = 0.85;
 export const SHELL = 1.15;
 export const RING = 1.45;
 export const RING_TILT = 1.25;
-export const CAMERA_Z = 5.6;
+export const CAMERA_Z = 6.5;
 export const FOV = 35;

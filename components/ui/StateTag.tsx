@@ -1,6 +1,6 @@
 import type { State } from "@/content/projects";
 
-const label: Record<State, string> = {
+export const stateLabel: Record<State, string> = {
   verified: "Checked against a source",
   uncertain: "Says when it is unsure",
   human: "Hands over to a person",
@@ -22,7 +22,7 @@ export function StateTag({ state }: { state: State }) {
   return (
     <span className="inline-flex items-center gap-2 font-display text-sm text-muted">
       <StateMark state={state} />
-      {label[state]}
+      {stateLabel[state]}
     </span>
   );
 }
