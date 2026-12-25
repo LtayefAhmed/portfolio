@@ -8,7 +8,7 @@ Every claim on the site links to its source: a public repository, a README line 
 ## Stack
 
 - Next.js (App Router), TypeScript, Tailwind CSS
-- Motion, GSAP ScrollTrigger and Lenis for interaction and scrolling
+- Lenis for smooth scrolling on desktop; the other effects are plain CSS and small scripts
 - React Three Fiber for the one 3D element, loaded only on desktop when it comes into view
 - Deployed on Vercel, with Vercel Analytics and Speed Insights
 
