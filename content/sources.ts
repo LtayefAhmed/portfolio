@@ -99,6 +99,11 @@ export const sourceList = [
     label: "Licences and certifications on LinkedIn",
     href: "https://www.linkedin.com/in/ahmed-ltayef/details/certifications/",
   },
+  {
+    id: "tsyp-best-paper",
+    label: "Best Paper Award certificate for the TrustWatt paper, IEEE TSYP14 (photo)",
+    href: "/img/tsyp-team.webp",
+  },
 ] as const;
 
 export type SourceId = (typeof sourceList)[number]["id"];

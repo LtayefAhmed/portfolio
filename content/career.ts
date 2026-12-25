@@ -96,11 +96,11 @@ export const awards: Award[] = [
     event: "IEEE TSYP14",
     date: "2026",
     project: "TrustWatt",
-    detail: "EnergyMind Tunisia challenge.",
+    detail: "EnergyMind Tunisia challenge. The TrustWatt paper also won the Best Paper Award.",
     source: "honors",
     photo: {
       src: "/img/tsyp-team.webp",
-      alt: "Ahmed and two teammates in front of the Medina Conference Center at TSYP14, one of them holding a certificate",
+      alt: "Ahmed and two teammates in front of the Medina Conference Center at TSYP14, one of them holding the Best Paper Award certificate",
     },
   },
   {
@@ -124,5 +124,6 @@ export const journey: Step[] = [
   { date: "Two weeks later", text: "GODS at ENSI: ESG narrative classification on Kaggle.", source: "esg-date" },
   { date: "27–28 February 2026", text: "AI Night Challenge: first place, and an internship at Inetum.", source: "ainight-certificate" },
   { date: "April 2026", text: "CodeItUp 6.0: first place with Sandy Lab.", source: "codeitup-date" },
-  { date: "TSYP 2026", text: "4th at IEEE TSYP14 with TrustWatt, 5th at the Orange AI Hackathon with CX PULSE.", source: "honors" },
+  { date: "TSYP 2026", text: "4th at IEEE TSYP14 with TrustWatt, and the Best Paper Award for its paper.", source: "tsyp-best-paper" },
+  { date: "TSYP 2026", text: "5th at the Orange AI Hackathon with CX PULSE, built in 22 hours.", source: "cxpulse-readme" },
 ];

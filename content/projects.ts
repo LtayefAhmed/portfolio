@@ -35,7 +35,7 @@ export const featured: Project[] = [
     slug: "trustwatt",
     title: "TrustWatt",
     context: "IEEE TSYP14, 2026, EnergyMind Tunisia challenge",
-    result: "4th place",
+    result: "4th place, Best Paper Award",
     pitch:
       "For every unusual smart-meter reading, TrustWatt says what caused it, how sure it is, why, and who should act.",
     principle: {
