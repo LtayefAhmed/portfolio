@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { education, experience } from "@/content/career";
 import { SourceChip } from "@/components/ui/SourceChip";
 
@@ -20,6 +21,11 @@ export function Experience() {
               </p>
             </div>
             <div className="md:col-span-7 md:col-start-6">
+              {r.image && (
+                <div className="relative mb-6 aspect-[2/1] overflow-hidden border border-line md:hidden">
+                  <Image src={r.image.src} alt={r.image.alt} fill sizes="100vw" className="object-cover object-top" />
+                </div>
+              )}
               {r.intro && <p className="text-lg">{r.intro}</p>}
               <ul className="mt-4 space-y-3">
                 {r.points.map((point) => (

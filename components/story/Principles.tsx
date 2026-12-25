@@ -55,9 +55,12 @@ export function Principles() {
         </div>
         <GuideSlot name="how" className="-mb-6 hidden w-[176px] shrink-0 sm:block md:w-[240px]" />
       </div>
-      <ol data-principles className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <ol
+        data-principles
+        className="swipe -mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+      >
         {principles.map((p) => (
-          <li key={p.title} data-state={p.state} className="principle border-t border-line pt-6">
+          <li key={p.title} data-state={p.state} className="principle w-[82%] shrink-0 snap-start border-t border-line pt-6 sm:w-auto">
             <StateMark state={p.state} />
             <h3 className="mt-5 text-xl">{p.title}</h3>
             <p className="mt-3 text-muted">{p.text}</p>
@@ -73,6 +76,9 @@ export function Principles() {
           </li>
         ))}
       </ol>
+      <p className="mt-2 font-display text-sm text-muted sm:hidden" aria-hidden="true">
+        Swipe for the four rules
+      </p>
     </section>
   );
 }

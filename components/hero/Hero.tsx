@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { HeroFx } from "./HeroFx";
+import { PhotoFan } from "./PhotoFan";
 import { GuideSlot } from "@/components/guide/GuideSlot";
 import { StateMark, stateLabel } from "@/components/ui/StateTag";
 import type { State } from "@/content/projects";
@@ -73,6 +74,7 @@ export function Hero() {
           </ul>
         </div>
       </div>
+      <PhotoFan />
       <a href="#how" className="scroll-cue absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-display text-sm text-muted no-underline md:flex">
         Scroll
         <span aria-hidden="true" className="scroll-cue-line" />

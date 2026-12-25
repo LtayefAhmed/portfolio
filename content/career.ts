@@ -9,6 +9,7 @@ export type Role = {
   points: string[];
   stack: string[];
   source: SourceId;
+  image?: { src: string; alt: string };
 };
 
 export const experience: Role[] = [
@@ -26,6 +27,7 @@ export const experience: Role[] = [
     ],
     stack: ["FastAPI", "PostgreSQL", "Celery", "Redis", "MinIO", "Qdrant", "React", "TypeScript", "Docker"],
     source: "cv",
+    image: { src: "/img/projects/smarttender.webp", alt: "SmartTender dashboard from the public hackathon repository" },
   },
   {
     org: "Taoufik Hospitals Group",

@@ -480,3 +480,13 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* Horizontal swipe lists on phones. */
+.swipe {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.swipe::-webkit-scrollbar {
+  display: none;
+}
