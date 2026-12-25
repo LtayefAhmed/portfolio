@@ -1,4 +1,4 @@
-// Resizes the source photos and screenshots into public/img as WebP.
+// Resizes the source photos, cut-outs and screenshots into public/img as WebP (and AVIF for the cut-outs).
 // Usage: node scripts/optimize-images.mjs <photos-dir> <screenshots-dir> [only-these-outputs,...]
 // The originals are not part of the repository.
 import { mkdir } from "node:fs/promises";
@@ -53,7 +53,23 @@ const shots = ["trustwatt", "cx-pulse", "had-connect", "smarttender"].map((name)
   width: 1000,
 }));
 
+// Full-body cut-outs (transparent PNGs) for the hero, About and Contact, at two heights: 1600 px for
+// desktop and 900 px for phones, in AVIF and WebP. Transparent padding is trimmed first.
+const poses = ["hero", "about", "laptop"].map((name) => ({ src: path.join(photosDir, "hero", `pose-${name}.png`), out: `pose-${name}` }));
+const POSE_HEIGHTS = [1600, 900];
+
 await mkdir(path.join(out, "projects"), { recursive: true });
+
+for (const item of poses) {
+  if (only && !only.has(item.out)) continue;
+  const trimmed = await sharp(item.src).trim({ threshold: 1 }).toBuffer();
+  for (const h of POSE_HEIGHTS) {
+    const base = sharp(trimmed).resize({ height: h, withoutEnlargement: true });
+    const avif = await base.clone().avif({ quality: 58, effort: 6 }).toFile(path.join(out, `${item.out}-${h}.avif`));
+    const webp = await base.clone().webp({ quality: 82, alphaQuality: 90, effort: 6 }).toFile(path.join(out, `${item.out}-${h}.webp`));
+    console.log(`${item.out}-${h} ${avif.width}x${avif.height} avif ${(avif.size / 1024).toFixed(0)} KB, webp ${(webp.size / 1024).toFixed(0)} KB`);
+  }
+}
 
 for (const item of framed) {
   if (only && !only.has(item.out)) continue;
