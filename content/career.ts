@@ -98,6 +98,10 @@ export const awards: Award[] = [
     project: "TrustWatt",
     detail: "EnergyMind Tunisia challenge.",
     source: "honors",
+    photo: {
+      src: "/img/tsyp-team.webp",
+      alt: "Ahmed and two teammates in front of the Medina Conference Center at TSYP14, one of them holding a certificate",
+    },
   },
   {
     rank: "5th",
@@ -107,8 +111,8 @@ export const awards: Award[] = [
     detail: "Built in 22 hours with team Borntowin.",
     source: "cxpulse-readme",
     photo: {
-      src: "/img/orange-team.webp",
-      alt: "Ahmed and two teammates wearing Orange caps in the hackathon hall",
+      src: "/img/orange-table.webp",
+      alt: "Ahmed and three teammates at their table in the Orange AI Hackathon hall",
     },
   },
 ];

@@ -1,11 +1,12 @@
 // Resizes the source photos and screenshots into public/img as WebP.
-// Usage: node scripts/optimize-images.mjs <photos-dir> <screenshots-dir>
+// Usage: node scripts/optimize-images.mjs <photos-dir> <screenshots-dir> [only-these-outputs,...]
 // The originals are not part of the repository.
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const [photosDir, shotsDir] = process.argv.slice(2);
+const [photosDir, shotsDir, onlyArg] = process.argv.slice(2);
+const only = onlyArg ? new Set(onlyArg.split(",")) : null;
 if (!photosDir || !shotsDir) {
   console.error("Usage: node scripts/optimize-images.mjs <photos-dir> <screenshots-dir>");
   process.exit(1);
@@ -30,6 +31,16 @@ const photos = [
   { src: p("9.56.23 AM"), out: "ieeextreme", width: 720 },
 ];
 
+// Photos for the 4:5 frame of the result cards, at 800x1000.
+const framed = [
+  // Portrait source: a plain 4:5 crop that keeps the sign, the team and the certificate.
+  { src: path.join(photosDir, "IMG_4312.JPG"), out: "tsyp-team", extract: { left: 0, top: 150, width: 3024, height: 3780 } },
+  // Landscape source with four people across the whole width: the full photo sits in the frame over a
+  // blurred, darkened copy of itself, so nobody is cropped out.
+  { src: path.join(photosDir, "954681768_4449537672024103_3514545501756876361_n.jpg"), out: "orange-table", contain: true, extract: { left: 34, top: 91, width: 1786, height: 1445 } },
+];
+const FRAME = { width: 800, height: 1000 };
+
 const shots = ["trustwatt", "cx-pulse", "had-connect", "smarttender"].map((name) => ({
   src: path.join(shotsDir, `${name}.jpg`),
   out: `projects/${name}`,
@@ -38,7 +49,24 @@ const shots = ["trustwatt", "cx-pulse", "had-connect", "smarttender"].map((name)
 
 await mkdir(path.join(out, "projects"), { recursive: true });
 
+for (const item of framed) {
+  if (only && !only.has(item.out)) continue;
+  const file = path.join(out, `${item.out}.webp`);
+  let img;
+  if (item.contain) {
+    const backdrop = await sharp(item.src).rotate().resize({ ...FRAME, fit: "cover" }).blur(28).modulate({ brightness: 0.5 }).toBuffer();
+    const photo = await sharp(item.src).rotate().extract(item.extract).resize({ width: FRAME.width }).toBuffer();
+    const { height } = await sharp(photo).metadata();
+    img = sharp(backdrop).composite([{ input: photo, top: Math.round((FRAME.height - height) / 2), left: 0 }]);
+  } else {
+    img = sharp(item.src).rotate().extract(item.extract).resize(FRAME);
+  }
+  const info = await img.webp({ quality: 80, effort: 6 }).toFile(file);
+  console.log(`${item.out}.webp ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+}
+
 for (const item of [...photos, ...shots]) {
+  if (only && !only.has(item.out)) continue;
   let img = sharp(item.src).rotate();
   if (item.extract) img = img.extract(item.extract);
   const file = path.join(out, `${item.out}.webp`);
