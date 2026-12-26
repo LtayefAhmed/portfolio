@@ -46,10 +46,10 @@ export const fr: Dict = {
     seen: "Voir",
     and: "et",
     rules: [
-      { state: "verified", title: "Citer la source", text: "Pas de preuve, pas de chiffre.", seen: ["smarttender", "cx-pulse"] },
-      { state: "uncertain", title: "Dire quand on doute", text: "La confiance est affichée, et un signal faible est présenté comme faible.", seen: ["trustwatt", "cx-pulse"] },
-      { state: "human", title: "Demander avant d'agir", text: "Les changements importants attendent une personne.", seen: ["sandy-lab", "had-connect"] },
-      { state: "record", title: "Garder une trace", text: "Les décisions sont journalisées, pour pouvoir être vérifiées plus tard.", seen: ["trustwatt", "sandy-lab"] },
+      { state: "verified", title: "Citer la source", text: "Pas de preuve, pas de chiffre.", example: "Dans SmartTender, chaque correspondance montre les passages du CV qui la justifient.", seen: ["smarttender", "cx-pulse"] },
+      { state: "uncertain", title: "Dire quand on doute", text: "La confiance est affichée, et un signal faible est présenté comme faible.", example: "TrustWatt donne à chaque cause une confiance calibrée, et le dit quand les preuves ne suffisent pas.", seen: ["trustwatt", "cx-pulse"] },
+      { state: "human", title: "Demander avant d'agir", text: "Les changements importants attendent une personne.", example: "Dans Sandy Lab, une modification de la base proposée par un agent attend l'accord d'une personne.", seen: ["sandy-lab", "had-connect"] },
+      { state: "record", title: "Garder une trace", text: "Les décisions sont journalisées, pour pouvoir être vérifiées plus tard.", example: "TrustWatt inscrit chaque décision dans un journal chaîné par hachage que chacun peut vérifier.", seen: ["trustwatt", "sandy-lab"] },
     ],
   },
   work: {

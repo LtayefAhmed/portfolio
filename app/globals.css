@@ -1538,6 +1538,11 @@ html[data-cube="live"] .glass-anchor .cube-glow {
   .hero-me {
     transform: none !important;
   }
+  .facet {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+    --lift: 0px !important;
+  }
   .stamp,
   .hero-cue > span::after {
     animation: none;
@@ -1642,7 +1647,12 @@ section[id],
 }
 .facet {
   --c: var(--verified);
+  --base: 0deg;
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
   position: relative;
+  z-index: 1;
   grid-row: 1;
   align-self: start;
   max-width: 330px;
@@ -1653,21 +1663,91 @@ section[id],
   box-shadow: 0 0 44px -16px var(--c), inset 0 1px 0 rgb(255 255 255 / 0.07);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  transform: perspective(900px) rotateY(calc(var(--base) + var(--ry))) rotateX(var(--rx)) translate3d(0, var(--lift), 0);
+  transition:
+    transform 220ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo),
+    border-color 320ms var(--ease-out-expo);
+}
+/* Active (hovered, focused or tapped): lifted, brighter, with its example showing. */
+.facet[data-on] {
+  --lift: -6px;
+  border-color: color-mix(in srgb, var(--c) 85%, transparent);
+  box-shadow: 0 0 80px -14px var(--c), 0 22px 44px -28px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+.facet[data-on] .facet-light {
+  box-shadow: 0 0 22px 3px var(--c);
+}
+.facet-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms var(--ease-out-expo),
+    opacity 260ms var(--ease-out-expo);
+}
+.facet-more > p {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.facet[data-on] .facet-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+/* The beam from the active card to the cube. It draws itself, then its end glows on the glass. */
+.facet-beam {
+  --c: var(--verified);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.facet-beam[data-state="uncertain"] { --c: var(--uncertain); }
+.facet-beam[data-state="human"] { --c: var(--human); }
+.facet-beam[data-state="record"] { --c: rgb(var(--rim)); }
+.facet-beam line {
+  stroke: var(--c);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: beam-draw 420ms var(--ease-out-expo) forwards;
+}
+.beam-core { stroke-width: 1.6; }
+.beam-glow { stroke-width: 7; opacity: 0.35; filter: blur(4px); }
+.beam-end {
+  fill: var(--c);
+  opacity: 0;
+  filter: drop-shadow(0 0 8px var(--c));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beam-end 1.6s 380ms ease-out forwards;
+}
+@keyframes beam-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes beam-end {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0.85; transform: scale(1); }
 }
 .facet[data-state="uncertain"] { --c: var(--uncertain); }
 .facet[data-state="human"] { --c: var(--human); }
 .facet[data-state="record"] { --c: rgb(var(--rim)); }
 .facet[data-side="left"] {
+  --base: 14deg;
   grid-column: 1;
   justify-self: end;
   margin-right: 1.5rem;
-  transform: perspective(900px) rotateY(14deg);
 }
 .facet[data-side="right"] {
+  --base: -14deg;
   grid-column: 3;
   justify-self: start;
   margin-left: 1.5rem;
-  transform: perspective(900px) rotateY(-14deg);
 }
 .facet:nth-child(n + 3) {
   align-self: end;
@@ -1715,11 +1795,11 @@ section[id],
   }
   .facet,
   .facet[data-side] {
+    --base: 0deg;
     grid-column: auto;
     grid-row: auto;
     margin: 0;
     max-width: none;
-    transform: none;
     align-self: stretch;
   }
   .facet::after { display: none; }
@@ -1747,6 +1827,28 @@ section[id],
   background: radial-gradient(circle, var(--verified), transparent 68%);
   opacity: 0.75;
 }
+/* A "How I build" card is active: the rendered points fade to grey, and only the card's colour
+   stays lit in the points drawn over the glass. */
+.cube-traveler video {
+  transition: filter 360ms var(--ease-out-expo);
+}
+.cube-traveler[data-facet] video {
+  filter: saturate(0) brightness(0.72) contrast(1.08);
+}
+[data-theme="light"] .cube-traveler[data-facet] video {
+  filter: saturate(0) brightness(1.06);
+}
+.cube-motes {
+  position: absolute;
+  inset: 26%;
+  width: 48%;
+  height: 48%;
+}
+.cube-traveler[data-facet] .cube-glow { opacity: 0.6; }
+.cube-traveler[data-facet="verified"] .cube-glow { background: radial-gradient(circle, var(--verified), transparent 68%); }
+.cube-traveler[data-facet="uncertain"] .cube-glow { background: radial-gradient(circle, var(--uncertain), transparent 68%); }
+.cube-traveler[data-facet="human"] .cube-glow { background: radial-gradient(circle, var(--human), transparent 68%); }
+.cube-traveler[data-facet="record"] .cube-glow { background: radial-gradient(circle, rgb(var(--rim)), transparent 68%); }
 .used-label {
   font-size: 0.85rem;
 }

@@ -54,11 +54,11 @@ export const en = {
     seen: "Seen in",
     and: "and",
     rules: [
-      { state: "verified", title: "Cite the source", text: "No evidence, no number.", seen: ["smarttender", "cx-pulse"] },
-      { state: "uncertain", title: "Say when unsure", text: "Confidence is shown, and a weak signal is called weak.", seen: ["trustwatt", "cx-pulse"] },
-      { state: "human", title: "Ask before acting", text: "Changes that matter wait for a person.", seen: ["sandy-lab", "had-connect"] },
-      { state: "record", title: "Keep a record", text: "Decisions are logged, so they can be checked later.", seen: ["trustwatt", "sandy-lab"] },
-    ] as { state: State; title: string; text: string; seen: string[] }[],
+      { state: "verified", title: "Cite the source", text: "No evidence, no number.", example: "Every match in SmartTender shows the CV passages that justify it.", seen: ["smarttender", "cx-pulse"] },
+      { state: "uncertain", title: "Say when unsure", text: "Confidence is shown, and a weak signal is called weak.", example: "TrustWatt gives every cause a calibrated confidence, and says so when the evidence is not enough.", seen: ["trustwatt", "cx-pulse"] },
+      { state: "human", title: "Ask before acting", text: "Changes that matter wait for a person.", example: "In Sandy Lab, a database change an agent proposes waits for a person to approve it.", seen: ["sandy-lab", "had-connect"] },
+      { state: "record", title: "Keep a record", text: "Decisions are logged, so they can be checked later.", example: "TrustWatt writes every decision to a hash-chained log that anyone can verify.", seen: ["trustwatt", "sandy-lab"] },
+    ] as { state: State; title: string; text: string; example: string; seen: string[] }[],
   },
   work: {
     trackLabel: "Six projects, one card each",
