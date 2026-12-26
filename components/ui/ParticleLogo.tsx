@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 
 // The AL monogram, built out of a cloud of particles when it scrolls into view. Particles scatter
-// away from the pointer (or a finger) and drift back. With reduced motion it is drawn once, formed.
+// away from the pointer (or a finger) and drift back. The dots are the three state colours (mint,
+// amber, coral), blending from left to right. With reduced motion it is drawn once, formed.
 const LETTERS = ["M11 47 L21.5 17 L32 47 M15.2 36 H27.8", "M38.5 17 V46 H51"];
 const DIAMOND = "M51 13.5 L55.5 18 L51 22.5 L46.5 18 Z";
-const ACCENTS = ["#8fe3c0", "#f4c25b", "#ff8e7c", "#9fd8ff"];
+const STATES = ["--verified", "--uncertain", "--human"];
 
-type P = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; c: string; s: number; delay: number };
+type P = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; c: number; s: number; delay: number };
 
 export function ParticleLogo() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -20,6 +21,12 @@ export function ParticleLogo() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, dpr = 1, raf = 0, visible = false, formedAt = 0;
     let parts: P[] = [];
+    let colours: string[] = [];
+    const readColours = () => {
+      const cs = getComputedStyle(document.documentElement);
+      colours = STATES.map((v) => cs.getPropertyValue(v).trim() || "#8fe3c0");
+    };
+    readColours();
     const pointer = { x: -1e4, y: -1e4 };
 
     const build = () => {
@@ -30,7 +37,6 @@ export function ParticleLogo() {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const ink = getComputedStyle(canvas).color;
       // Draw the monogram off screen and sample it.
       const off = document.createElement("canvas");
       off.width = Math.ceil(w);
@@ -46,6 +52,8 @@ export function ParticleLogo() {
       o.fillStyle = "#0f0";
       o.fill(new Path2D(DIAMOND));
       const data = o.getImageData(0, 0, off.width, off.height).data;
+      // Horizontal extent of the monogram, for the left-to-right colour blend.
+      const x0 = w / 2 - 33 * s + 8 * s, x1 = w / 2 - 33 * s + 58 * s;
       const gap = Math.max(3, Math.round(h / 95));
       const next: P[] = [];
       let seed = 3;
@@ -55,6 +63,7 @@ export function ParticleLogo() {
           const i = (y * off.width + x) * 4;
           if (data[i + 3] < 128) continue;
           const diamond = data[i + 1] > data[i];
+          const band = Math.min(2, Math.max(0, Math.floor(((x - x0) / (x1 - x0) + (rnd() - 0.5) * 0.28) * 3)));
           const a = rnd() * Math.PI * 2, rad = (0.35 + rnd() * 0.9) * Math.max(w, h) * 0.55;
           next.push({
             hx: x + (rnd() - 0.5) * gap * 0.6,
@@ -63,8 +72,8 @@ export function ParticleLogo() {
             y: h / 2 + Math.sin(a) * rad * 0.6,
             vx: 0,
             vy: 0,
-            c: diamond ? ACCENTS[0] : rnd() < 0.12 ? ACCENTS[1 + Math.floor(rnd() * 3)] : ink,
-            s: diamond ? gap * 0.5 : gap * (0.32 + rnd() * 0.2),
+            c: band,
+            s: diamond ? gap * 0.48 : gap * (0.34 + rnd() * 0.2),
             delay: rnd() * 500,
           });
         }
@@ -74,9 +83,9 @@ export function ParticleLogo() {
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      for (const p of parts) {
-        ctx.fillStyle = p.c;
-        ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+      for (let c = 0; c < 3; c++) {
+        ctx.fillStyle = colours[c];
+        for (const p of parts) if (p.c === c) ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
       }
     };
 
@@ -142,10 +151,7 @@ export function ParticleLogo() {
     };
     window.addEventListener("resize", onResize);
     const theme = new MutationObserver(() => {
-      const ink = getComputedStyle(canvas).color;
-      parts.forEach((p) => {
-        if (!ACCENTS.includes(p.c)) p.c = ink;
-      });
+      readColours();
       draw();
     });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
