@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { railScrollTo } from "@/components/ui/RailSection";
 import { sound } from "@/lib/sound";
+import { afterPaint } from "@/lib/frame";
 
 // A horizontal track of cards: native scroll with snap (so touch, trackpad and keyboard all work),
 // plus buttons, arrow keys and mouse drag.
@@ -39,9 +40,13 @@ export function Carousel({
     });
     const next = Math.max(0, Math.min(cards.length - 1, cur + step));
     const target = Math.min(cards[next].offsetLeft - base, el.scrollWidth - el.clientWidth);
-    if (railScrollTo(el, target)) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: cards[next].offsetLeft - base, behavior: reduce ? "auto" : "smooth" });
+    // The next card is drawn as it slides in; starting the slide after the tap's own paint keeps
+    // the arrow answering at once on a slow phone.
+    afterPaint(() => {
+      if (railScrollTo(el, target)) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ left: cards[next].offsetLeft - base, behavior: reduce ? "auto" : "smooth" });
+    });
   };
 
   useEffect(() => {
