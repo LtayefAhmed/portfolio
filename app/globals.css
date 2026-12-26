@@ -543,11 +543,20 @@ html.lenis body {
 }
 
 /* Hero: light, name, cube, photo, copy. */
+/* Everything in the hero is placed from where the L of LTAYEF falls: --fs is the name's size, the
+   second line is right-aligned and about 3.2 × --fs wide, so --l-left is the L's left edge. The photo
+   ends just before it (its widest part, the elbows, is 93% of the image width) and the copy starts
+   on it, under the name. */
 .hero {
   --px: 0;
   --py: 0;
+  --fs: min(20.5vw, 32vh);
+  --hh: max(640px, min(100svh, 960px));
+  --mw: calc((var(--hh) - 88px) * 0.3794);
+  --l-left: calc(100% - 4.5vw - var(--fs) * 3.2);
+  --me-left: max(1.5vw, calc(var(--l-left) - var(--mw) * 0.93));
   position: relative;
-  height: max(640px, min(100svh, 960px));
+  height: var(--hh);
   overflow: hidden;
   isolation: isolate;
   background: linear-gradient(180deg, var(--ink), var(--ink-deep));
@@ -567,9 +576,9 @@ html.lenis body {
 .hero-light-me {
   width: min(70vh, 640px);
   aspect-ratio: 1;
-  left: 50%;
+  left: calc(var(--me-left) + var(--mw) / 2);
   top: 30%;
-  transform: translateX(-62%);
+  transform: translateX(-50%);
 }
 .hero-light-cube {
   width: min(48vh, 440px);
@@ -589,7 +598,7 @@ html.lenis body {
   position: absolute;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: min(20.5vw, 36vh);
+  font-size: var(--fs);
   line-height: 0.8;
   letter-spacing: -0.045em;
   color: var(--name);
@@ -604,13 +613,13 @@ html.lenis body {
 }
 .hero-l2 {
   right: 4.5vw;
-  top: calc(15% + min(20.5vw, 36vh) * 0.86);
+  top: calc(15% + var(--fs) * 0.86);
 }
 .hero-me {
   position: absolute;
   z-index: 3;
   bottom: 0;
-  left: 29%;
+  left: var(--me-left);
   height: calc(100% - 88px);
   width: auto;
   max-width: none;
@@ -634,9 +643,19 @@ html.lenis body {
 .hero-copy {
   position: absolute;
   z-index: 4;
+  left: calc(var(--l-left) + var(--fs) * 0.07);
   right: 4.5vw;
-  bottom: 9%;
-  width: min(390px, 34vw);
+  top: calc(15% + var(--fs) * 1.66 + 22px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 290px);
+  column-gap: 2rem;
+  align-items: end;
+}
+.hero-act .hero-role {
+  margin-top: 0;
+}
+.hero-act .hero-ctas {
+  margin-top: 0.9rem;
 }
 .status {
   display: inline-flex;
@@ -668,7 +687,7 @@ html.lenis body {
 .hero-tag {
   margin-top: 0.15rem;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -686,8 +705,8 @@ html.lenis body {
 .hero-cue {
   position: absolute;
   z-index: 4;
-  left: 4.5vw;
-  bottom: 6%;
+  left: calc(var(--l-left) + var(--fs) * 0.07);
+  bottom: 3.5%;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -732,7 +751,10 @@ html.lenis body {
     top: 196px;
     bottom: auto;
     height: min(560px, 66svh);
-    transform: translateX(-50%);
+    /* Centred with a margin (the photo is 0.3794 × its height wide), so the reduced-motion rule
+       that clears transforms leaves it in place. */
+    margin-left: calc(min(560px, 66svh) * -0.1897);
+    transform: none;
   }
   .hero-cube {
     --s: 230px;
@@ -744,8 +766,13 @@ html.lenis body {
   .hero-light-cube { width: 200px; left: auto; right: -30px; top: 240px; }
   .hero-copy {
     position: static;
-    width: auto;
+    display: block;
   }
+  .hero-act .hero-role { margin-top: 0.7rem; }
+  .hero-act .hero-ctas { margin-top: 1.4rem; }
+  .hero-cue { display: none; }
+}
+@media (min-width: 768px) and (max-height: 820px) {
   .hero-cue { display: none; }
 }
 
@@ -2124,16 +2151,24 @@ html[data-intro][data-theme="dark"] .intro-root {
   transition: transform 640ms cubic-bezier(0.4, 0, 0.7, 0.25);
   transition-delay: calc((var(--n) - var(--i)) * 24ms);
 }
+.intro-root[data-phase="pane"] {
+  cursor: pointer;
+}
 .intro-hint {
   position: absolute;
   left: 50%;
   bottom: clamp(2rem, 9vh, 5rem);
   translate: -50% 0;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--muted);
+  color: var(--text);
+  white-space: nowrap;
   animation: intro-hint 1.4s ease-in-out infinite alternate;
   pointer-events: none;
 }

@@ -36,22 +36,26 @@ export function Hero({ d }: { d: Dict }) {
         />
       </picture>
       <div className="hero-copy">
-        <p className="status">
-          <span aria-hidden="true" />
-          {t.status}
-        </p>
-        <h1 id="hero-name" className="hero-who">
-          {site.name}
-        </h1>
-        <p className="hero-tag">{t.tagline}</p>
-        <p className="hero-role">{t.role}</p>
-        <div className="hero-ctas">
+        <div className="hero-intro">
+          <p className="status">
+            <span aria-hidden="true" />
+            {t.status}
+          </p>
+          <h1 id="hero-name" className="hero-who">
+            {site.name}
+          </h1>
+          <p className="hero-tag">{t.tagline}</p>
+        </div>
+        <div className="hero-act">
+          <p className="hero-role">{t.role}</p>
+          <div className="hero-ctas">
           <a href="#work" className="btn btn-solid">
             {t.work}
           </a>
           <a href={d.lang === "fr" ? site.cv.fr : site.cv.en} download className="btn btn-line">
             {t.cv}
           </a>
+          </div>
         </div>
       </div>
       <a href="#how" className="hero-cue">
