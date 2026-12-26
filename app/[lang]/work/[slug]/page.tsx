@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
   return (
     <main id="main" className="wrap pt-28 pb-24 md:pt-32">
       <p className="font-display text-sm">
-        <Link href="/#work" className="text-muted">
+        <Link href="/#work" prefetch={false} className="text-muted">
           Back to all work
         </Link>
       </p>

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { site } from "@/lib/site";
@@ -50,19 +49,19 @@ export function PillNav({ d }: { d: Dict }) {
     <header className="pill-nav">
       <nav ref={pill} aria-label={t.label} className="pill">
         <span ref={lamp} aria-hidden="true" className="pill-lamp" />
-        <Link href={`${base}#hero`} data-id="hero" aria-label={t.home} aria-current={active === "hero" ? "true" : undefined} className="pill-home">
+        <a href={`${base}#hero`} data-id="hero" aria-label={t.home} aria-current={active === "hero" ? "true" : undefined} className="pill-home">
           <span aria-hidden="true" className="glyph" />
-        </Link>
+        </a>
         {t.items.map((i) => (
-          <Link key={i.id} href={`${base}#${i.id}`} data-id={i.id} aria-current={active === i.id ? "true" : undefined}>
+          <a key={i.id} href={`${base}#${i.id}`} data-id={i.id} aria-current={active === i.id ? "true" : undefined}>
             {i.label}
-          </Link>
+          </a>
         ))}
       </nav>
       <div className="pill-side">
-        <Link href={t.switch.href} hrefLang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.label} className="pill-round pill-lang">
+        <a href={t.switch.href} hrefLang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.label} className="pill-round pill-lang">
           {t.switch.short}
-        </Link>
+        </a>
         <ThemeToggle />
         <a href={d.lang === "fr" ? site.cv.fr : site.cv.en} download className="pill-cv" aria-label={t.cvLabel}>
           {t.cv}
