@@ -6,7 +6,7 @@ import { NameMask } from "./NameMask";
 
 
 // Back to front: the light, the two lines of the name, the glass cube (drawn by the shared canvas over
-// the letters), Ahmed, then the text. The big name is decoration; the readable name is the h1.
+// the letters), the photo, then the text. The big name is decoration; the readable name is the h1.
 export function Hero({ d }: { d: Dict }) {
   const t = d.hero;
   return (

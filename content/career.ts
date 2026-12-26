@@ -82,7 +82,7 @@ export const awards: Award[] = [
     source: "ainight-certificate",
     photo: {
       src: "/img/ainight-stage.webp",
-      alt: "Ahmed receiving the AI Night Challenge winning team award on stage, with teammates and the organisers",
+      alt: "Me receiving the AI Night Challenge winning team award on stage, with my teammates and the organisers",
     },
     more: ["/img/ainight-trophy.webp", "/img/ainight-coding.webp", "/img/ainight-pair.webp", "/img/ainight-venue.webp"],
   },
@@ -95,7 +95,7 @@ export const awards: Award[] = [
     source: "codeitup-prize",
     photo: {
       src: "/img/codeitup-team.webp",
-      alt: "Ahmed and two teammates holding the CodeItUp 6.0 first winner prize board",
+      alt: "Me and two teammates holding the CodeItUp 6.0 first winner prize board",
     },
     more: ["/img/codeitup-prize.webp"],
   },
@@ -108,7 +108,7 @@ export const awards: Award[] = [
     source: "honors",
     photo: {
       src: "/img/tsyp-team.webp",
-      alt: "Ahmed and two teammates in front of the Medina Conference Center at TSYP14, one of them holding the Best Paper Award certificate",
+      alt: "Me and two teammates in front of the Medina Conference Center at TSYP14, one of us holding the Best Paper Award certificate",
     },
   },
   {
@@ -120,7 +120,7 @@ export const awards: Award[] = [
     source: "cxpulse-readme",
     photo: {
       src: "/img/orange-table.webp",
-      alt: "Ahmed and three teammates at their table in the Orange AI Hackathon hall",
+      alt: "Me and three teammates at our table in the Orange AI Hackathon hall",
     },
     more: ["/img/orange-caps.webp"],
   },
