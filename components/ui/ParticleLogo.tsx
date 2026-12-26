@@ -92,6 +92,7 @@ export function ParticleLogo() {
 
     const step = (now: number) => {
       raf = 0;
+      moving = false;
       if (!visible) return;
       if (!formedAt) formedAt = now;
       const t = now - formedAt;
@@ -113,9 +114,15 @@ export function ParticleLogo() {
         p.vy *= 0.82;
         p.x += p.vx;
         p.y += p.vy;
+        moving = moving || Math.abs(p.vx) + Math.abs(p.vy) > 0.02 || Math.abs(p.hx - p.x) + Math.abs(p.hy - p.y) > 0.3;
       }
       draw();
-      raf = requestAnimationFrame(step);
+      // Once every dot is home and no pointer is near, stop until the pointer comes back.
+      if (moving || t < 600 || pointer.x > -1e3) raf = requestAnimationFrame(step);
+    };
+    let moving = false;
+    const kick = () => {
+      if (visible && !still && !raf) raf = requestAnimationFrame(step);
     };
 
     build();
@@ -123,7 +130,7 @@ export function ParticleLogo() {
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
-        if (visible && !still && !raf) raf = requestAnimationFrame(step);
+        kick();
       },
       { threshold: 0.3 },
     );
@@ -133,6 +140,7 @@ export function ParticleLogo() {
       const r = canvas.getBoundingClientRect();
       pointer.x = e.clientX - r.left;
       pointer.y = e.clientY - r.top;
+      kick();
     };
     const leave = () => {
       pointer.x = pointer.y = -1e4;
