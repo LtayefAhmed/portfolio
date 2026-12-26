@@ -1,6 +1,7 @@
 import { sourceList } from "@/content/sources";
 import type { Dict } from "@/content/i18n/en";
 import { SourcesToggle } from "@/components/ui/SourcesToggle";
+import { ParticleLogo } from "@/components/ui/ParticleLogo";
 
 export function SiteFooter({ d }: { d: Dict }) {
   const t = d.footer;
@@ -17,6 +18,7 @@ export function SiteFooter({ d }: { d: Dict }) {
           ))}
         </ol>
       </SourcesToggle>
+      <ParticleLogo />
       <p className="mt-10 font-display text-sm text-muted">{t.rights}</p>
     </footer>
   );

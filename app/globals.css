@@ -2146,3 +2146,14 @@ html[data-intro][data-theme="dark"] .intro-root {
   from { opacity: 0.45; }
   to { opacity: 1; }
 }
+
+/* Footer sign-off: the monogram as a cloud of particles (ParticleLogo). */
+.particle-logo {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 30vw, 380px);
+  margin-top: 2.5rem;
+  color: var(--text);
+  touch-action: pan-y;
+  cursor: crosshair;
+}

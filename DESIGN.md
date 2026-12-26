@@ -112,3 +112,22 @@ tagline. Sentence case everywhere.
 
 English is published. `content/i18n/fr.ts` is a French draft with the same keys; it gets a route,
 a sitemap entry and a switch only after review.
+
+## Effects added in the last pass
+
+- **Opening (home page only, once per page load, not with reduced motion):** a pane of glass with
+  the monogram; a tap breaks it at once (with sound), otherwise it breaks by itself after about a
+  second. Shards fall, the photos land in a stack and fly out across the screen, and the hero is
+  underneath. Any click, key, wheel or touch after the break skips to the page. The head script sets
+  `html[data-intro]` before the first paint and lifts it after 9 s whatever happens.
+- **Name fill:** the big name is cut out of footage of the glass cube (`public/video/name-fill.*`),
+  drawn on a canvas after the page has loaded. Darker on the light theme, lighter on the dark one.
+  Reduced motion gets one still frame.
+- **Journey photos:** every photo on a card opens in a lightbox over a blurred page, with arrows,
+  arrow keys and Esc. Any card added later gets this through `CardPhotos`.
+- **Particle monogram** at the foot of every page: it forms from a cloud when it scrolls into view
+  and scatters away from the pointer.
+- **Sound:** short synthesised sounds (no files): shatter and whoosh in the opening, pop and close
+  for the lightbox, a tick for carousel arrows and skills, a shuffle for the photo fan, a stamp for
+  copying the email, a click for the theme. Nothing plays before the visitor's first click or key,
+  as browsers require. The speaker button in the pill nav mutes them; the choice is remembered.
