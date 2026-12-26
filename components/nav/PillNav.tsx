@@ -137,7 +137,9 @@ export function PillNav({ d }: { d: Dict }) {
           {t.cv}
         </a>
       </div>
-      <div id="site-menu" className="menu-panel" hidden={!open}>
+      {/* Always laid out, only shown or hidden: opening it then repaints the panel without laying
+          out the page again, which on a slow phone took longer than the tap itself. */}
+      <div id="site-menu" className="menu-panel" data-open={open || undefined} inert={!open} aria-hidden={!open}>
         <ul>
           {t.items.map((i) => (
             <li key={i.id}>

@@ -535,13 +535,18 @@ html.lenis body {
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.45);
-  animation: menu-in 240ms var(--ease-out-expo);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out-expo), transform 240ms var(--ease-out-expo), visibility 0s 240ms;
 }
-.menu-panel[hidden] {
-  display: none;
-}
-@keyframes menu-in {
-  from { opacity: 0; transform: translateY(-6px); }
+.menu-panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 200ms var(--ease-out-expo), transform 240ms var(--ease-out-expo);
 }
 .menu-panel ul {
   display: grid;
