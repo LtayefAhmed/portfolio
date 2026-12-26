@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -83,7 +84,8 @@ export const viewport: Viewport = {
 // Runs before paint so a stored theme applies without a flash. Clean room (light) is the default.
 // On the home page, without reduced motion, the opening plays on a fresh visit or a refresh, not
 // when arriving from another page of the site: html[data-intro] shows its cover before the first paint. If the opening's own script never runs, the cover lifts itself after 9 s.
-const introScript = `(function(){try{var p=location.pathname.replace(/\\/$/,"");var n=performance.getEntriesByType("navigation")[0],inside=false;try{inside=new URL(document.referrer).origin===location.origin}catch(e){}if((p===""||p==="/fr"||p==="/en")&&!(inside&&!(n&&n.type==="reload"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.intro="";window.__introT=setTimeout(function(){delete d.dataset.intro},9000)}}catch(e){}})()`;
+// A tap on the glass before the page has started up is noted, so the opening can still break it.
+const introScript = `(function(){try{var p=location.pathname.replace(/\\/$/,"");var n=performance.getEntriesByType("navigation")[0],inside=false;try{inside=new URL(document.referrer).origin===location.origin}catch(e){}if((p===""||p==="/fr"||p==="/en")&&!(inside&&!(n&&n.type==="reload"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.intro="";window.__introT=setTimeout(function(){delete d.dataset.intro},9000);var off=function(){removeEventListener("pointerdown",tap,true);removeEventListener("keydown",tap,true)},tap=function(e){if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;window.__introTap=performance.now();off()};window.__introTapOff=off;addEventListener("pointerdown",tap,true);addEventListener("keydown",tap,true)}}catch(e){}})()`;
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -105,9 +107,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <a className="skip-link" href="#main">
           {d.skip}
         </a>
-        <PillNav d={d} />
+        <Suspense>
+          <PillNav d={d} />
+        </Suspense>
         {children}
-        <SiteFooter d={d} />
+        <Suspense>
+          <SiteFooter d={d} />
+        </Suspense>
         <CubeTraveler />
         <SmoothScroll />
         <Cursor />

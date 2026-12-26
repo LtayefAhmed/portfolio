@@ -48,6 +48,14 @@ function buildShards(w: number, h: number): Shard[] {
 let pending = typeof document !== "undefined" && "intro" in document.documentElement.dataset;
 const noop = () => () => {};
 
+declare global {
+  interface Window {
+    __introT?: number;
+    __introTap?: number;
+    __introTapOff?: () => void;
+  }
+}
+
 export function Intro({ hint }: { hint: { click: string; tap: string } }) {
   const wanted = useSyncExternalStore(noop, () => pending, () => false);
   const [over, setOver] = useState(false);
@@ -61,7 +69,10 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
     const el = root.current, canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     // The head script lifts the cover after 9 s in case this never runs; it does, so keep the cover.
-    clearTimeout((window as Window & { __introT?: number }).__introT);
+    clearTimeout(window.__introT);
+    // A tap made while the page was still starting up was caught by the head script: honour it.
+    const early = window.__introTap;
+    window.__introTapOff?.();
     if (!el || !canvas || !ctx || !("intro" in html.dataset)) return;
     window.__lenis?.stop();
     const dark = html.dataset.theme === "dark";
@@ -108,7 +119,7 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
 
     const imgs = [...el.querySelectorAll<HTMLElement>(".intro-photo")];
     const t0 = performance.now();
-    let raf = 0, done = false, IMPACT = Infinity, flown = false;
+    let raf = 0, done = false, IMPACT = early === undefined ? Infinity : 0, flown = false;
     const CRACK = 260, FALL = 1000;
     const stackAt = () => IMPACT + CRACK + 120;
     const flyAt = () => stackAt() + imgs.length * 85 + 380;
@@ -203,8 +214,8 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
     el.dataset.phase = "pane";
     raf = requestAnimationFrame(frame);
     // Compute the breaking sound while the glass waits, so it starts the moment it is clicked.
-    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 300));
-    idle(() => sound.prepare());
+    sound.prepare();
+    if (early !== undefined) sound.play("shatter");
 
     const onSkip = (e: Event) => {
       const t = performance.now() - t0;

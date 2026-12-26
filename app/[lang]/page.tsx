@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/hero/Hero";
 import { Principles } from "@/components/story/Principles";
 import { Work } from "@/components/work/Work";
@@ -12,15 +13,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   const d = getDict(lang);
   return (
+    // Each boundary starts up on its own, so the page never blocks a tap for long, and the part that
+    // was tapped starts first.
     <main id="main" lang={d.lang}>
-      <Intro hint={d.intro.hint} />
-      <Hero d={d} />
-      <Principles d={d} />
-      <Work d={d} />
-      <Skills d={d} />
-      <Journey d={d} />
-      <About d={d} />
-      <Contact d={d} />
+      <Suspense>
+        <Intro hint={d.intro.hint} />
+      </Suspense>
+      <Suspense>
+        <Hero d={d} />
+      </Suspense>
+      <Suspense>
+        <Principles d={d} />
+      </Suspense>
+      <Suspense>
+        <Work d={d} />
+      </Suspense>
+      <Suspense>
+        <Skills d={d} />
+      </Suspense>
+      <Suspense>
+        <Journey d={d} />
+      </Suspense>
+      <Suspense>
+        <About d={d} />
+      </Suspense>
+      <Suspense>
+        <Contact d={d} />
+      </Suspense>
     </main>
   );
 }
