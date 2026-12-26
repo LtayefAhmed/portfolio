@@ -12,10 +12,12 @@ export function SmoothScroll() {
     import("lenis").then(({ default: Lenis }) => {
       if (cancelled) return;
       lenis = new Lenis({ autoRaf: true, anchors: { offset: -84 }, lerp: 0.12 });
+      window.__lenis = lenis as unknown as Window["__lenis"];
     });
     return () => {
       cancelled = true;
       lenis?.destroy();
+      delete window.__lenis;
     };
   }, []);
   return null;

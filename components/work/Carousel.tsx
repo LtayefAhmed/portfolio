@@ -1,10 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { railScrollTo } from "@/components/ui/RailSection";
 
 // A horizontal track of cards: native scroll with snap (so touch, trackpad and keyboard all work),
 // plus buttons, arrow keys and mouse drag.
-export function Carousel({ children, count, labels }: { children: ReactNode; count: number; labels: { prev: string; next: string; of: string } }) {
+export function Carousel({
+  children,
+  count,
+  labels,
+  label,
+  trackClassName = "carousel-track",
+}: {
+  children: ReactNode;
+  count: number;
+  labels: { prev: string; next: string; of: string };
+  label: string;
+  trackClassName?: string;
+}) {
   const track = useRef<HTMLOListElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -23,6 +36,8 @@ export function Carousel({ children, count, labels }: { children: ReactNode; cou
       }
     });
     const next = Math.max(0, Math.min(cards.length - 1, cur + step));
+    const target = Math.min(cards[next].offsetLeft - base, el.scrollWidth - el.clientWidth);
+    if (railScrollTo(el, target)) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: cards[next].offsetLeft - base, behavior: reduce ? "auto" : "smooth" });
   };
@@ -45,7 +60,7 @@ export function Carousel({ children, count, labels }: { children: ReactNode; cou
     // Drag to scroll with a mouse; touch already scrolls natively.
     let down = false, startX = 0, startLeft = 0, moved = false;
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || (e.target as HTMLElement).closest("a,button")) return;
+      if (e.pointerType !== "mouse" || el.dataset.rail === "on" || (e.target as HTMLElement).closest("a,button")) return;
       down = true;
       moved = false;
       startX = e.clientX;
@@ -79,9 +94,10 @@ export function Carousel({ children, count, labels }: { children: ReactNode; cou
     <div className="carousel">
       <ol
         ref={track}
-        className="swipe carousel-track"
+        className={`swipe ${trackClassName}`}
+        data-rail-track=""
         tabIndex={0}
-        aria-label={`${count} projects`}
+        aria-label={label}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") {
             e.preventDefault();

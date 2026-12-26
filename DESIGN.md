@@ -20,7 +20,7 @@ in the hero, in "How I build" and in Contact, so it reads as one character movin
 
 ## Colour
 
-Night lab (dark) is the default. Clean room (light) is the toggle.
+Clean room (light) is the default. Night lab (dark) is the toggle; the choice is remembered.
 
 | Token | Night lab | Clean room | Use |
 |---|---|---|---|
@@ -70,6 +70,20 @@ tagline. Sentence case everywhere.
 - The halo is CSS: the three state colours, blurred, behind the glass, so it works in both themes.
   Copying the email turns it mint for a moment.
 - With reduced motion (or before the loop loads) each stop shows the poster frame.
+
+## Motion: rails
+
+- Work and Journey are rails: on desktop with a mouse (and without reduced motion) the header and
+  card track stay pinned while the page scrolls down, and the cards move sideways, one pixel per
+  pixel scrolled. The arrows scroll the page to the matching card.
+- Phones, touch and reduced motion keep a native sideways swipe, with the same arrows and counter.
+- A rail switches itself off if its pinned part is taller than the screen.
+
+## Languages
+
+- English at `/`, French at `/fr` (`content/i18n/en.ts`, `fr.ts`). Case studies stay in English.
+- Until the French is reviewed (`frReviewed` in `lib/i18n.ts`), `/fr` is marked noindex and left
+  out of the sitemap and the hreflang links.
 
 ## Components
 

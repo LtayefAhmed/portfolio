@@ -1731,3 +1731,45 @@ section[id],
 .layer-panel[data-tone="uncertain"] { --c: var(--uncertain); }
 .layer-panel[data-tone="human"] { --c: var(--human); }
 .layer-panel[data-tone="record"] { --c: rgb(var(--rim)); }
+.pill-lang {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+/* Rail sections: on desktop the header and track stay pinned while the page scrolls down, and the
+   cards move sideways. The section's height is set by RailSection. */
+.rail[data-rail="on"] {
+  padding-block: 0;
+}
+.rail[data-rail="on"] .rail-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 64px;
+}
+.more-band {
+  border-top: 0;
+  background: var(--ink);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+#work {
+  border-bottom: 0;
+}
+[data-rail-track][data-rail="on"] {
+  scroll-snap-type: none;
+  overflow-x: hidden;
+}
+#journey .carousel-bar {
+  margin-top: 1rem;
+}
+[data-theme="light"] .facet[data-state="record"],
+[data-theme="light"] .slab[data-tone="record"],
+[data-theme="light"] .layer-panel[data-tone="record"] {
+  --c: #3f86b0;
+}
