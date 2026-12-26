@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { sound } from "@/lib/sound";
 
 // The opening: the screen is a pane of glass that cracks from the centre and falls away in shards;
-// behind it Ahmed's photos land in a stack, then fly out across the screen and the page appears.
+// behind it the photos land in a stack, then fly out across the screen and the page appears.
 // It runs once per page load on the home page, only without reduced motion (the head script sets
 // html[data-intro]). The glass waits for a click, a tap, Enter or Space, which breaks it with sound.
 // After that, any click, key, wheel or touch skips straight to the page.
@@ -202,6 +202,9 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
     };
     el.dataset.phase = "pane";
     raf = requestAnimationFrame(frame);
+    // Compute the breaking sound while the glass waits, so it starts the moment it is clicked.
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 300));
+    idle(() => sound.prepare());
 
     const onSkip = (e: Event) => {
       const t = performance.now() - t0;

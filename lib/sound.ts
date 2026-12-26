@@ -1,3 +1,5 @@
+import { glassBreak } from "./glass";
+
 // Small interface sounds, synthesised with Web Audio: no files to download. Browsers only allow
 // sound after the visitor's first click or key, so nothing plays before that. The pill nav has a
 // mute switch; the choice is kept in localStorage.
@@ -6,6 +8,8 @@ type Name = "shatter" | "whoosh" | "pop" | "close" | "tick" | "shuffle" | "stamp
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noise: AudioBuffer | null = null;
+let glass: [Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>] | null = null;
+const GLASS_RATE = 44100;
 const listeners = new Set<(on: boolean) => void>();
 
 function enabled() {
@@ -66,9 +70,17 @@ function hiss(dur: number, gain: number, filter: BiquadFilterType, f0: number, f
 
 const voices: Record<Name, () => void> = {
   shatter: () => {
-    tone(110, 45, 0.22, 0.5);
-    hiss(0.55, 0.55, "highpass", 1800, 5000);
-    for (let i = 0; i < 9; i++) tone(2600 + Math.random() * 3400, 2400, 0.12 + Math.random() * 0.2, 0.08, "triangle", 0.04 + Math.random() * 0.42);
+    if (!ctx) return;
+    if (!glass) glass = glassBreak(GLASS_RATE);
+    const buf = ctx.createBuffer(2, glass[0].length, GLASS_RATE);
+    buf.copyToChannel(glass[0], 0);
+    buf.copyToChannel(glass[1], 1);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = 0.8;
+    src.connect(g).connect(ctx.destination);
+    src.start();
   },
   whoosh: () => hiss(0.55, 0.32, "bandpass", 300, 2600, 0, 1.2),
   pop: () => tone(520, 880, 0.09, 0.22),
@@ -88,6 +100,10 @@ const voices: Record<Name, () => void> = {
 };
 
 export const sound = {
+  // Computes the breaking-glass sound ahead of time (about a tenth of a second of work).
+  prepare() {
+    if (!glass) glass = glassBreak(GLASS_RATE);
+  },
   unlock() {
     setup();
     if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
