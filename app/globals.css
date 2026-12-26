@@ -960,14 +960,17 @@ html[data-cube="live"] .glass-anchor .cube-glow {
 .card-q {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.25;
   color: var(--text);
 }
 .card-title {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--muted);
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 .badge {
   display: inline-flex;
@@ -1686,3 +1689,45 @@ section[id],
   background: radial-gradient(circle, var(--verified), transparent 68%);
   opacity: 0.75;
 }
+.used-label {
+  font-size: 0.85rem;
+}
+.used-list {
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.used-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.used-list a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.5;
+  transition: transform 200ms var(--ease-out-expo), opacity 200ms;
+}
+.used-list a:hover::after,
+.used-list a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(3px) rotate(45deg);
+}
+.skill-list button[aria-pressed="true"] {
+  border-color: var(--c, var(--verified));
+  background: color-mix(in srgb, var(--c, var(--verified)) 18%, transparent);
+  color: var(--text);
+}
+.layer-panel { --c: var(--verified); }
+.layer-panel[data-tone="uncertain"] { --c: var(--uncertain); }
+.layer-panel[data-tone="human"] { --c: var(--human); }
+.layer-panel[data-tone="record"] { --c: rgb(var(--rim)); }

@@ -94,7 +94,7 @@ export const fr: Dict = {
     title: "Dans la boîte",
     line: "Quatre couches. Choisissez une compétence pour voir où je l'ai utilisée.",
     layers: ["IA et apprentissage automatique", "Back-end", "Front-end", "Plateforme"],
-    usedIn: "Utilisé dans",
+    usedIn: "Où j'ai utilisé",
     none: "Pas encore dans un projet présenté",
     pick: "Choisissez une compétence",
   },

@@ -9,8 +9,10 @@ const tone = ["verified", "uncertain", "human", "record"] as const;
 // The glass box pulled apart into four slabs. Pick a slab to lift it out, then a skill to see the
 // projects that use it.
 export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn: string; none: string; pick: string } }) {
+  // Each layer opens on its most-used skill, so the panel always shows where something was used.
+  const top = (i: number) => [...layers[i].items].sort((a, b) => b.used.length - a.used.length)[0]?.name ?? null;
   const [open, setOpen] = useState(0);
-  const [skill, setSkill] = useState<string | null>(null);
+  const [skill, setSkill] = useState<string | null>(() => top(0));
   const layer = layers[open];
   const picked = layer.items.find((i) => i.name === skill);
 
@@ -30,7 +32,7 @@ export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn
             className="slab"
             onClick={() => {
               setOpen(i);
-              setSkill(null);
+              setSkill(top(i));
             }}
           >
             <span className="slab-face" aria-hidden="true" />
@@ -53,17 +55,18 @@ export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn
         <div className="used" aria-live="polite">
           {picked ? (
             picked.used.length ? (
-              <p>
-                <span className="used-label">
-                  {labels.usedIn} {picked.name}:
-                </span>{" "}
-                {picked.used.map((u, i) => (
-                  <span key={u.label}>
-                    {i > 0 && ", "}
-                    <a href={u.href}>{u.label}</a>
-                  </span>
-                ))}
-              </p>
+              <>
+                <p className="used-label">
+                  {labels.usedIn} {picked.name}
+                </p>
+                <ul className="used-list">
+                  {picked.used.map((u) => (
+                    <li key={u.label}>
+                      <a href={u.href}>{u.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
             ) : (
               <p className="text-muted">{labels.none}</p>
             )

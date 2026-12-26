@@ -108,7 +108,7 @@ export const en = {
     title: "Inside the box",
     line: "Four layers. Pick a skill to see where I used it.",
     layers: ["AI and machine learning", "Back end", "Front end", "Platform"],
-    usedIn: "Used in",
+    usedIn: "Where I used",
     none: "Not in a listed project yet",
     pick: "Pick a skill",
   },
