@@ -51,8 +51,6 @@ const noop = () => () => {};
 declare global {
   interface Window {
     __introT?: number;
-    __introTap?: number;
-    __introTapOff?: () => void;
   }
 }
 
@@ -70,9 +68,6 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
     const ctx = canvas?.getContext("2d");
     // The head script lifts the cover after 9 s in case this never runs; it does, so keep the cover.
     clearTimeout(window.__introT);
-    // A tap made while the page was still starting up was caught by the head script: honour it.
-    const early = window.__introTap;
-    window.__introTapOff?.();
     if (!el || !canvas || !ctx || !("intro" in html.dataset)) return;
     window.__lenis?.stop();
     const dark = html.dataset.theme === "dark";
@@ -119,7 +114,7 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
 
     const imgs = [...el.querySelectorAll<HTMLElement>(".intro-photo")];
     const t0 = performance.now();
-    let raf = 0, done = false, IMPACT = early === undefined ? Infinity : 0, flown = false;
+    let raf = 0, done = false, IMPACT = Infinity, flown = false;
     const CRACK = 260, FALL = 1000;
     const stackAt = () => IMPACT + CRACK + 120;
     const flyAt = () => stackAt() + imgs.length * 85 + 380;
@@ -213,11 +208,38 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
     };
     el.dataset.phase = "pane";
     raf = requestAnimationFrame(frame);
-    // Compute the breaking sound while the glass waits, so it starts the moment it is clicked.
-    sound.prepare();
-    if (early !== undefined) sound.play("shatter");
+    // The glass only takes a tap once the page has finished starting up: on a slow phone the
+    // framework's scripts take a second or two, and a tap made then would wait for them. Until
+    // then the hint stays hidden; it fades in once no long task has run for 300 ms (the rest of the
+    // page has started up), and after 3 s at most. Images may still be loading; that doesn't block
+    // taps. Browsers that don't report long tasks wait a fixed 600 ms.
+    let ready = false;
+    const becomeReady = () => {
+      if (ready || done) return;
+      ready = true;
+      el.dataset.ready = "";
+      // Compute the breaking sound while the glass waits, so it starts the moment it is clicked.
+      sound.prepare();
+    };
+    let quietFrom = performance.now(), readyTimer = 0;
+    const longTasks = PerformanceObserver.supportedEntryTypes?.includes("longtask")
+      ? new PerformanceObserver((list) => {
+          for (const e of list.getEntries()) quietFrom = Math.max(quietFrom, e.startTime + e.duration);
+        })
+      : null;
+    longTasks?.observe({ type: "longtask", buffered: true });
+    const started = performance.now();
+    const check = () => {
+      const now = performance.now();
+      if (!longTasks ? now - started >= 600 : now - quietFrom >= 300 || now - started >= 3000) {
+        longTasks?.disconnect();
+        becomeReady();
+      } else readyTimer = window.setTimeout(check, 100);
+    };
+    readyTimer = window.setTimeout(check, 100);
 
     const onSkip = (e: Event) => {
+      if (!ready) return;
       const t = performance.now() - t0;
       const tap = e.type === "pointerdown" || (e instanceof KeyboardEvent && (e.key === "Enter" || e.key === " "));
       if (t < IMPACT && tap) {
@@ -239,6 +261,8 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
       window.removeEventListener("wheel", onSkip);
       window.removeEventListener("touchmove", onSkip);
       window.removeEventListener("keydown", onSkip);
+      clearTimeout(readyTimer);
+      longTasks?.disconnect();
       delete html.dataset.intro;
       window.__lenis?.start();
       pending = false;

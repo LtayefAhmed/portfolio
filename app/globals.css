@@ -2343,8 +2343,17 @@ html[data-intro][data-theme="dark"] .intro-root {
   letter-spacing: 0.01em;
   color: var(--text);
   white-space: nowrap;
-  animation: intro-hint 1.4s ease-in-out infinite alternate;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out-expo);
+}
+/* The hint fades in once the page has finished starting up and the glass takes taps. */
+.intro-root[data-ready][data-phase="pane"] {
+  cursor: pointer;
+}
+.intro-root[data-ready][data-phase="pane"] .intro-hint {
+  opacity: 1;
+  animation: intro-hint 1.4s ease-in-out 700ms infinite alternate;
 }
 .intro-root:not([data-phase="pane"]) .intro-hint {
   opacity: 0;
