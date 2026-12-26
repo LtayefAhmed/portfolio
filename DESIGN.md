@@ -127,7 +127,16 @@ a sitemap entry and a switch only after review.
   arrow keys and Esc. Any card added later gets this through `CardPhotos`.
 - **Particle monogram** at the foot of every page: it forms from a cloud when it scrolls into view
   and scatters away from the pointer.
-- **Sound:** short synthesised sounds (no files): shatter and whoosh in the opening, pop and close
-  for the lightbox, a tick for carousel arrows and skills, a shuffle for the photo fan, a stamp for
-  copying the email, a click for the theme. Nothing plays before the visitor's first click or key,
-  as browsers require. The speaker button in the pill nav mutes them; the choice is remembered.
+- **Sound:** off by default. Nothing plays, and no audio is set up, until the visitor turns it on
+  with the speaker button; the choice is remembered. Then: breaking glass (computed sample by sample
+  in `lib/glass.ts`) and a whoosh in the opening, pop and close for the lightbox, a tick for
+  carousel arrows and skills, a shuffle for the photo fan, a stamp for copying the email, a click
+  for the theme.
+- **Nav:** from 900 px up, the full pill with the sections, language, sound, theme and CV. Below
+  900 px: the home diamond, a Menu button and CV; the menu panel holds the sections and the
+  switches (closes on Escape, a click outside or a chosen section). The home diamond is also
+  "back to the top" and fills as you read; there is no floating button over the content.
+- **Particle monogram** dots use the three state colours, mint to amber to coral from left to right.
+- **What crawlers see:** the server sends the whole page; the opening's cover is added by script
+  after load, so search engines and link previews (LinkedIn, WhatsApp) read the content and get the
+  preview image from `app/[lang]/opengraph-image.tsx`, in the page's language.

@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 import { sound } from "@/lib/sound";
 
-// Mutes or unmutes the interface sounds.
+// Turns the interface sounds on or off. They are off until the visitor turns them on.
 export function SoundToggle({ on: onLabel, off: offLabel }: { on: string; off: string }) {
-  const on = useSyncExternalStore(sound.subscribe, sound.enabled, () => true);
+  const on = useSyncExternalStore(sound.subscribe, sound.enabled, () => false);
   return (
     <button
       type="button"
@@ -13,7 +13,7 @@ export function SoundToggle({ on: onLabel, off: offLabel }: { on: string; off: s
       aria-pressed={on}
       aria-label={on ? offLabel : onLabel}
       onClick={() => {
-        sound.unlock();
+        if (!on) sound.unlock();
         sound.set(!on);
         if (!on) setTimeout(() => sound.play("toggle"), 30);
       }}

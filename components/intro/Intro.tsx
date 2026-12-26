@@ -211,7 +211,6 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
       const tap = e.type === "pointerdown" || (e instanceof KeyboardEvent && (e.key === "Enter" || e.key === " "));
       if (t < IMPACT && tap) {
         IMPACT = t;
-        sound.unlock();
         sound.play("shatter");
         return;
       }

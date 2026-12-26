@@ -1,8 +1,8 @@
 import { glassBreak } from "./glass";
 
-// Small interface sounds, synthesised with Web Audio: no files to download. Browsers only allow
-// sound after the visitor's first click or key, so nothing plays before that. The pill nav has a
-// mute switch; the choice is kept in localStorage.
+// Small interface sounds, synthesised with Web Audio: no files to download. Sound is off until the
+// visitor turns it on with the speaker button in the nav; the choice is kept in localStorage. While
+// it is off, no audio is set up at all.
 type Name = "shatter" | "whoosh" | "pop" | "close" | "tick" | "shuffle" | "stamp" | "toggle";
 
 let ctx: AudioContext | null = null;
@@ -14,9 +14,9 @@ const listeners = new Set<(on: boolean) => void>();
 
 function enabled() {
   try {
-    return localStorage.getItem("sound") !== "off";
+    return localStorage.getItem("sound") === "on";
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -102,14 +102,16 @@ const voices: Record<Name, () => void> = {
 export const sound = {
   // Computes the breaking-glass sound ahead of time (about a tenth of a second of work).
   prepare() {
-    if (!glass) glass = glassBreak(GLASS_RATE);
+    if (enabled() && !glass) glass = glassBreak(GLASS_RATE);
   },
   unlock() {
     setup();
     if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
   },
   play(name: Name) {
-    if (!enabled() || !ctx) return;
+    if (!enabled()) return;
+    setup();
+    if (!ctx) return;
     if (ctx.state === "running") voices[name]();
     // Right after the first click the audio may still be waking up: play as soon as it is.
     else ctx.resume().then(() => voices[name](), () => {});
@@ -127,9 +129,10 @@ export const sound = {
   },
 };
 
-// The first click or key anywhere wakes the audio up.
+// When sound is on, the first click or key anywhere wakes the audio up (browsers require one).
 if (typeof window !== "undefined") {
   const wake = () => {
+    if (!enabled()) return;
     sound.unlock();
     window.removeEventListener("pointerdown", wake, true);
     window.removeEventListener("keydown", wake, true);
