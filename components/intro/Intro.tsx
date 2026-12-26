@@ -289,6 +289,13 @@ export function Intro({ hint }: { hint: { click: string; tap: string } }) {
           <span className="intro-hint">{window.matchMedia("(pointer: coarse)").matches ? hint.tap : hint.click}</span>
         </>
       )}
+      {/* Shown from the first paint (it is in the server HTML) until the glass takes taps, then
+          cross-faded into the hint. Pure CSS, so it keeps moving while the scripts start up. */}
+      <span className="intro-wait">
+        <i style={{ "--d": 0 } as React.CSSProperties} />
+        <i style={{ "--d": 1 } as React.CSSProperties} />
+        <i style={{ "--d": 2 } as React.CSSProperties} />
+      </span>
     </div>
   );
 }
