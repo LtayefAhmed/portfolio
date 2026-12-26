@@ -13,9 +13,8 @@ export function SoundToggle({ on: onLabel, off: offLabel }: { on: string; off: s
       aria-pressed={on}
       aria-label={on ? offLabel : onLabel}
       onClick={() => {
-        if (!on) sound.unlock();
         sound.set(!on);
-        if (!on) setTimeout(() => sound.play("toggle"), 30);
+        if (!on) sound.play("toggle");
       }}
     >
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">

@@ -2,13 +2,16 @@ import { glassBreak } from "./glass";
 
 // Small interface sounds, synthesised with Web Audio: no files to download. Sound is off until the
 // visitor turns it on with the speaker button in the nav; the choice is kept in localStorage. While
-// it is off, no audio is set up at all.
+// it is off, no audio is set up at all. Nothing heavy runs inside a click: the audio engine starts
+// just after the click's response is painted, and the glass sound is computed in a worker.
 type Name = "shatter" | "whoosh" | "pop" | "close" | "tick" | "shuffle" | "stamp" | "toggle";
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noise: AudioBuffer | null = null;
 let glass: [Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>] | null = null;
+let glassBusy = false;
+let shatterAt = 0;
 const GLASS_RATE = 44100;
 const listeners = new Set<(on: boolean) => void>();
 
@@ -31,6 +34,43 @@ function setup() {
   noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const d = noise.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+
+// Runs f once the current interaction's response has been painted.
+const afterPaint = (f: () => void) => requestAnimationFrame(() => setTimeout(f, 0));
+
+function loadGlass() {
+  if (glass || glassBusy || typeof window === "undefined") return;
+  glassBusy = true;
+  const done = (g: [Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>]) => {
+    glass = g;
+    glassBusy = false;
+    // The glass was clicked before its sound was ready: play it if it can still match the break.
+    if (shatterAt && performance.now() - shatterAt < 400) start("shatter");
+    shatterAt = 0;
+  };
+  const here = () => setTimeout(() => done(glassBreak(GLASS_RATE)), 0);
+  try {
+    const w = new Worker(new URL("./glass.worker.ts", import.meta.url), { type: "module" });
+    w.onmessage = (e: MessageEvent<[Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>]>) => {
+      w.terminate();
+      done(e.data);
+    };
+    w.onerror = () => {
+      w.terminate();
+      here();
+    };
+    w.postMessage(GLASS_RATE);
+  } catch {
+    here();
+  }
+}
+
+function start(name: Name) {
+  if (!ctx) return;
+  if (ctx.state === "running") voices[name]();
+  // Right after the first click the audio may still be waking up: play as soon as it is.
+  else ctx.resume().then(() => voices[name](), () => {});
 }
 
 function tone(freq: number, to: number, dur: number, gain: number, type: OscillatorType = "sine", at = 0) {
@@ -71,7 +111,11 @@ function hiss(dur: number, gain: number, filter: BiquadFilterType, f0: number, f
 const voices: Record<Name, () => void> = {
   shatter: () => {
     if (!ctx) return;
-    if (!glass) glass = glassBreak(GLASS_RATE);
+    if (!glass) {
+      shatterAt = performance.now();
+      loadGlass();
+      return;
+    }
     const buf = ctx.createBuffer(2, glass[0].length, GLASS_RATE);
     buf.copyToChannel(glass[0], 0);
     buf.copyToChannel(glass[1], 1);
@@ -100,21 +144,31 @@ const voices: Record<Name, () => void> = {
 };
 
 export const sound = {
-  // Computes the breaking-glass sound ahead of time (about a tenth of a second of work).
+  // While the glass waits: compute its sound in a worker and set up the (silent) audio when idle.
   prepare() {
-    if (enabled() && !glass) glass = glassBreak(GLASS_RATE);
+    if (!enabled()) return;
+    loadGlass();
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 300));
+    idle(() => setup());
   },
   unlock() {
-    setup();
-    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    if (ctx) {
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      return;
+    }
+    afterPaint(() => {
+      setup();
+      if (ctx?.state === "suspended") ctx.resume().catch(() => {});
+    });
   },
   play(name: Name) {
     if (!enabled()) return;
-    setup();
-    if (!ctx) return;
-    if (ctx.state === "running") voices[name]();
-    // Right after the first click the audio may still be waking up: play as soon as it is.
-    else ctx.resume().then(() => voices[name](), () => {});
+    if (ctx) start(name);
+    else
+      afterPaint(() => {
+        setup();
+        start(name);
+      });
   },
   enabled,
   set(on: boolean) {
