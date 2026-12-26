@@ -6,6 +6,7 @@ import { en } from "./en";
 export const fr: Dict = {
   lang: "fr",
   skip: "Aller au contenu",
+  gallery: { open: "Agrandir la photo", close: "Fermer", prev: "Photo précédente", next: "Photo suivante", of: "sur" },
   nav: {
     label: "Sections",
     home: "Retour en haut",
@@ -146,7 +147,7 @@ export const fr: Dict = {
         event: "Orange AI Hackathon, TSYP 2026",
         date: "2026",
         alt: "Ahmed et trois coéquipiers à leur table dans la salle de l'Orange AI Hackathon",
-        more: ["Ahmed et un membre de son équipe avec leurs badges à l'Orange AI Hackathon"],
+        more: ["Ahmed et deux coéquipiers avec leurs casquettes d'équipe, en selfie à l'Orange AI Hackathon"],
       },
     ],
     title: "Parcours",

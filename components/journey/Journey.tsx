@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { awards, experience, firstHackathon } from "@/content/career";
-import { MedalPhotos } from "./MedalPhotos";
+import { CardPhotos } from "./MedalPhotos";
 import type { Dict } from "@/content/i18n/en";
 import { SourceChip } from "@/components/ui/SourceChip";
 import { Carousel } from "@/components/work/Carousel";
@@ -9,6 +8,7 @@ import { RailSection } from "@/components/ui/RailSection";
 // Internships and the four ranked results on one horizontal strip.
 export function Journey({ d }: { d: Dict }) {
   const t = d.journey;
+  const g = { open: d.gallery.open, labels: d.gallery };
   return (
     <RailSection
       id="journey"
@@ -37,9 +37,7 @@ export function Journey({ d }: { d: Dict }) {
             return (
               <li key={r.org} className="role">
                 {img && (
-              <div className="role-shot">
-                <Image src={img.src} alt={r.shotAlt} fill sizes="300px" className="object-cover" />
-              </div>
+              <CardPhotos className="role-shot" sizes="300px" main={{ src: img.src, alt: r.shotAlt }} {...g} />
             )}
             <p className="role-dates">{r.dates}</p>
                 <h3 className="role-org">{r.org}</h3>
@@ -52,9 +50,7 @@ export function Journey({ d }: { d: Dict }) {
             );
           })}
           <li className="medal medal-start">
-            <div className="medal-photo">
-              <Image src={firstHackathon.photo} alt={t.start.alt} fill sizes="(min-width: 768px) 300px, 70vw" className="object-cover" />
-            </div>
+            <CardPhotos main={{ src: firstHackathon.photo, alt: t.start.alt }} {...g} />
             <p className="medal-rank">
               <span>{t.start.label}</span>
             </p>
@@ -71,10 +67,11 @@ export function Journey({ d }: { d: Dict }) {
             return (
               <li key={a.event} className="medal">
                 {a.photo && (
-                  <MedalPhotos
+                  <CardPhotos
                     main={{ src: a.photo.src, alt: l.alt }}
                     more={more}
-                    label={t.moreLabel.replace("{n}", String(more.length)).replace("{event}", l.event)}
+                    fanLabel={t.moreLabel.replace("{n}", String(more.length)).replace("{event}", l.event)}
+                    {...g}
                   />
                 )}
                 <p className="medal-rank">

@@ -122,7 +122,7 @@ export const awards: Award[] = [
       src: "/img/orange-table.webp",
       alt: "Ahmed and three teammates at their table in the Orange AI Hackathon hall",
     },
-    more: ["/img/orange-pair.webp"],
+    more: ["/img/orange-caps.webp"],
   },
 ];
 

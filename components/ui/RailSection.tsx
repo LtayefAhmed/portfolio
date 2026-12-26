@@ -4,7 +4,7 @@ import { useEffect, useRef, type ComponentProps } from "react";
 
 declare global {
   interface Window {
-    __lenis?: { scrollTo: (target: number, opts?: { duration?: number }) => void };
+    __lenis?: { scrollTo: (target: number, opts?: { duration?: number; immediate?: boolean }) => void; stop: () => void; start: () => void };
   }
 }
 

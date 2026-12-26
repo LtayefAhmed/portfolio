@@ -14,6 +14,7 @@ export type CardCopy = {
 export const en = {
   lang: "en",
   skip: "Skip to content",
+  gallery: { open: "Open photo", close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
   nav: {
     label: "Sections",
     home: "Back to the top",
@@ -160,7 +161,7 @@ export const en = {
         event: "Orange AI Hackathon, TSYP 2026",
         date: "2026",
         alt: "Ahmed and three teammates at their table in the Orange AI Hackathon hall",
-        more: ["Ahmed and a teammate with their badges at the Orange AI Hackathon"],
+        more: ["Ahmed and two teammates in their team caps, taking a selfie at the Orange AI Hackathon"],
       },
     ],
     title: "Journey",
