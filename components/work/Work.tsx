@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { IntentLink } from "@/components/ui/IntentLink";
 import { diagrams } from "@/content/diagrams";
 import { featured, more } from "@/content/projects";
 import type { Dict } from "@/content/i18n/en";
@@ -107,12 +107,12 @@ export function Work({ d }: { d: Dict }) {
                       ))}
                     </ul>
                     <p className="card-links">
-                      <Link
+                      <IntentLink
                         href={`/work/${p.slug}`}
                         className="btn btn-solid btn-sm"
                       >
                         {t.caseStudy}
-                      </Link>
+                      </IntentLink>
                       {repo && (
                         <a href={repo.href} className="btn btn-line btn-sm">
                           GitHub
