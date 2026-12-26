@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { sound } from "@/lib/sound";
+import { afterPaint } from "@/lib/frame";
 
 type Theme = "dark" | "light";
 
@@ -23,15 +24,21 @@ export function ThemeToggle({ light, dark }: { light: string; dark: string }) {
   return (
     <button
       type="button"
-      onClick={() => {
-        document.documentElement.dataset.theme = next;
+      onClick={(e) => {
+        // The icon turns at once; the page's colours change right after that paint, since
+        // restyling the whole page takes a while on a slow phone.
+        const b = e.currentTarget;
+        b.dataset.turn = b.dataset.turn === "1" ? "0" : "1";
         sound.play("toggle");
-        try {
-          localStorage.setItem("theme", next);
-        } catch {}
+        afterPaint(() => {
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch {}
+        });
       }}
       aria-label={next === "light" ? light : dark}
-      className="pill-round"
+      className="pill-round theme-toggle"
     >
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
         <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />

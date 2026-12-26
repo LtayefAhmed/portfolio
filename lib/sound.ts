@@ -1,4 +1,5 @@
 import { glassBreak } from "./glass";
+import { afterPaint } from "./frame";
 
 // Small interface sounds, synthesised with Web Audio: no files to download. Sound is off until the
 // visitor turns it on with the speaker button in the nav; the choice is kept in localStorage. While
@@ -35,9 +36,6 @@ function setup() {
   const d = noise.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 }
-
-// Runs f once the current interaction's response has been painted.
-const afterPaint = (f: () => void) => requestAnimationFrame(() => setTimeout(f, 0));
 
 function loadGlass() {
   if (glass || glassBusy || typeof window === "undefined") return;

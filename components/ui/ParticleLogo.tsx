@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { afterPaint } from "@/lib/frame";
 
 // The AL monogram, built out of a cloud of particles when it scrolls into view. Particles scatter
 // away from the pointer (or a finger) and drift back. The dots are the three state colours (mint,
@@ -150,10 +151,12 @@ export function ParticleLogo() {
       }, 200);
     };
     window.addEventListener("resize", onResize);
-    const theme = new MutationObserver(() => {
-      readColours();
-      draw();
-    });
+    const theme = new MutationObserver(() =>
+      afterPaint(() => {
+        readColours();
+        draw();
+      }),
+    );
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     return () => {

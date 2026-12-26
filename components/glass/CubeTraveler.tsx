@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { facet, type FacetState } from "./facet";
+import { afterPaint } from "@/lib/frame";
 
 const SIZE = 720;
 const STATES: FacetState[] = ["verified", "uncertain", "human", "record"];
@@ -51,7 +52,7 @@ export function CubeTraveler() {
         }
         if (near.size && !raf) raf = requestAnimationFrame(frame);
       },
-      { rootMargin: "10% 0px" },
+      { rootMargin: "0px" },
     );
     const watch = () => {
       io.disconnect();
@@ -89,7 +90,7 @@ export function CubeTraveler() {
       });
     };
     paint();
-    const themeWatch = new MutationObserver(paint);
+    const themeWatch = new MutationObserver(() => afterPaint(paint));
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;

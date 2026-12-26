@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { afterPaint } from "@/lib/frame";
 
 // The big name, filled with moving footage of the glass cube: the footage is drawn on a canvas and
 // cut to the shape of the letters. The letters underneath stay in the page for layout, and come
@@ -126,7 +127,7 @@ export function NameMask() {
       clearTimeout(t);
       t = window.setTimeout(() => { buildMask(); draw(); }, 150);
     };
-    const theme = new MutationObserver(() => { draw(); });
+    const theme = new MutationObserver(() => afterPaint(draw));
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const onVis = () => kick();
 
