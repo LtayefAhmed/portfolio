@@ -620,14 +620,16 @@ html.lenis body {
 [data-theme="light"] .hero-me {
   filter: drop-shadow(0 24px 40px rgb(18 24 33 / 0.18));
 }
+/* The rendered frame has room around the cube: the glass itself is about 55% of the box, so a box
+   of 68vh gives a cube of about 38% of the screen height. */
 .hero-cube {
-  --s: min(15.8vw, 25.3vh);
+  --s: min(68vh, 46vw);
   position: absolute;
   z-index: 2;
   width: var(--s);
   aspect-ratio: 1;
-  left: calc(75.5% - var(--s) / 2);
-  top: calc(41% - var(--s) / 2);
+  left: calc(74% - var(--s) / 2);
+  top: calc(38% - var(--s) / 2);
 }
 .hero-copy {
   position: absolute;
@@ -717,7 +719,7 @@ html.lenis body {
 @media (max-width: 767px) {
   .hero {
     height: auto;
-    padding: 612px 1.25rem 3.5rem;
+    padding: calc(196px + min(560px, 66svh) + 20px) 1.25rem 3.5rem;
   }
   .hero-name > div {
     font-size: 25.5vw;
@@ -726,19 +728,19 @@ html.lenis body {
   .hero-l1 { left: 14px; top: 78px; }
   .hero-l2 { right: 14px; top: calc(78px + 25.5vw * 0.86); }
   .hero-me {
-    left: 44%;
-    top: 236px;
+    left: 40%;
+    top: 196px;
     bottom: auto;
-    height: 370px;
+    height: min(560px, 66svh);
     transform: translateX(-50%);
   }
   .hero-cube {
-    --s: 84px;
+    --s: 230px;
     left: auto;
-    right: 7%;
-    top: 300px;
+    right: -46px;
+    top: 250px;
   }
-  .hero-light-me { width: 420px; left: 50%; top: 220px; transform: translateX(-50%); }
+  .hero-light-me { width: 460px; left: 42%; top: 220px; transform: translateX(-50%); }
   .hero-light-cube { width: 200px; left: auto; right: -30px; top: 240px; }
   .hero-copy {
     position: static;
@@ -747,43 +749,65 @@ html.lenis body {
   .hero-cue { display: none; }
 }
 
-/* Glass cube: shared fixed canvas on desktop; still image elsewhere. */
-.glass-canvas {
+/* Glass cube: one rendered loop that travels between the stops; a poster frame stands in until then. */
+.cube-traveler {
   position: fixed;
-  inset: 0;
   z-index: 2;
-  width: 100vw;
-  height: 100vh;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 720px;
+  transform-origin: 50% 50%;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out-expo);
+  will-change: transform;
+}
+.cube-traveler[data-shown="true"] {
+  opacity: 1;
+}
+.cube-traveler video,
+.cube-traveler img {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 .glass-anchor {
   position: relative;
   pointer-events: none;
 }
-/* The light the cube sits in, outside the hero. */
-.opened-cube::before,
-.skills-cube::before,
-.contact-cube::before {
-  content: "";
-  position: absolute;
-  inset: -45%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--rim) / 0.16), transparent);
-}
-[data-theme="light"] .opened-cube::before,
-[data-theme="light"] .skills-cube::before,
-[data-theme="light"] .contact-cube::before {
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), transparent);
-}
 .glass-still {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: opacity 480ms var(--ease-out-expo);
+  transition: opacity 400ms var(--ease-out-expo);
 }
-html[data-cube="live"] .glass-still {
+html[data-cube="live"] .glass-anchor .glass-still,
+html[data-cube="live"] .glass-anchor .cube-glow {
   opacity: 0;
+}
+/* The halo: the three state colours, blurred, behind the glass. */
+.cube-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 35%, var(--verified), transparent 58%),
+    radial-gradient(circle at 72% 40%, var(--uncertain), transparent 55%),
+    radial-gradient(circle at 50% 78%, var(--human), transparent 58%),
+    radial-gradient(circle, rgb(var(--rim) / 0.9), transparent 70%);
+  filter: blur(46px);
+  opacity: 0.32;
+  transition: opacity 400ms var(--ease-out-expo);
+}
+[data-theme="light"] .cube-glow {
+  opacity: 0.4;
+  filter: blur(40px) saturate(1.2);
+}
+.cube-traveler .cube-glow {
+  inset: 18%;
+  filter: blur(70px);
 }
 
 /* How I build */
@@ -1359,10 +1383,10 @@ html[data-cube="live"] .glass-still {
 .contact-cube {
   position: absolute !important;
   z-index: 0;
-  width: 140px;
+  width: 300px;
   aspect-ratio: 1;
-  left: -170px;
-  top: 34%;
+  left: -290px;
+  top: 18%;
 }
 .contact-me img {
   position: relative;
@@ -1379,9 +1403,9 @@ html[data-cube="live"] .glass-still {
     justify-self: center;
   }
   .contact-cube {
-    width: 84px;
-    left: -96px;
-    top: 30%;
+    width: 170px;
+    left: -150px;
+    top: 22%;
   }
   .stamp { top: -4.4rem; }
 }
@@ -1519,7 +1543,7 @@ section[id],
   border-block: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
 }
 .section {
-  padding-block: clamp(4rem, 8vw, 6.5rem);
+  padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
 }
 .center-head {
   text-align: center;
@@ -1532,7 +1556,7 @@ section[id],
 .opened {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr minmax(240px, 320px) 1fr;
+  grid-template-columns: 1fr minmax(300px, 460px) 1fr;
   align-items: center;
   margin-top: 3rem;
   min-height: 420px;
@@ -1614,7 +1638,8 @@ section[id],
   }
   .opened-cube {
     grid-column: 1 / -1;
-    width: 180px;
+    width: 260px;
+    margin-block: -2rem -1.5rem;
     justify-self: center;
     margin-bottom: 0.5rem;
   }
@@ -1631,9 +1656,33 @@ section[id],
 }
 .skills-cube {
   flex-shrink: 0;
-  width: clamp(96px, 12vw, 160px);
+  margin-block: -3rem -2rem;
+  width: clamp(170px, 20vw, 280px);
   aspect-ratio: 1;
 }
 .center-head .h2 {
   margin-inline: auto;
+}
+.scan-sweep {
+  animation: sweep 5s linear infinite;
+}
+@keyframes sweep {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(300px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-sweep { animation: none; transform: translateX(140px); }
+}
+
+/* The hero and contact stops are placed absolutely; keep that over the generic anchor rule. */
+.hero .hero-cube,
+.contact .contact-cube {
+  position: absolute;
+}
+.cube-traveler .cube-glow {
+  transition: opacity 500ms var(--ease-out-expo), background 500ms var(--ease-out-expo);
+}
+.cube-traveler[data-verify] .cube-glow {
+  background: radial-gradient(circle, var(--verified), transparent 68%);
+  opacity: 0.75;
 }

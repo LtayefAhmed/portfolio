@@ -2,6 +2,7 @@ import Image from "next/image";
 import { awards, experience } from "@/content/career";
 import { en } from "@/content/i18n/en";
 import { SourceChip } from "@/components/ui/SourceChip";
+import { ScanArt } from "./ScanArt";
 
 const t = en.journey;
 
@@ -28,7 +29,9 @@ export function Journey() {
                 <Image src={img.src} alt={img.alt} fill sizes="300px" className="object-cover object-top" />
               </div>
             ) : (
-              <span aria-hidden="true" className="role-light" />
+              <div className="role-shot">
+                <ScanArt />
+              </div>
             )}
             <p className="role-dates">{r.dates}</p>
             <h3 className="role-org">{r.org}</h3>
