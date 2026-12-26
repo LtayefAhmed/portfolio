@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { afterPaint } from "@/lib/frame";
 
-// The source list stays folded until someone asks for it, or follows a source marker to it.
+// The source list stays folded until someone asks for it, or follows a source marker to it. Opening
+// it lays out twenty entries; the marker turns at once and the list opens right after that paint.
 export function SourcesToggle({ count, label, children }: { count: number; label: string; children: ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
@@ -23,7 +25,19 @@ export function SourcesToggle({ count, label, children }: { count: number; label
   }, []);
   return (
     <details ref={ref} className="sources">
-      <summary>
+      <summary
+        onClick={(e) => {
+          const d = ref.current;
+          if (!d) return;
+          e.preventDefault();
+          const next = !d.open;
+          d.dataset.turning = next ? "open" : "closed";
+          afterPaint(() => {
+            d.open = next;
+            delete d.dataset.turning;
+          });
+        }}
+      >
         {label} ({count})
       </summary>
       {children}
