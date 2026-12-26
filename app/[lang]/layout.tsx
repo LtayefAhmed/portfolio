@@ -9,8 +9,10 @@ import { CubeTraveler } from "@/components/glass/CubeTraveler";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
 import { Motion } from "@/components/ui/Motion";
+import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
-import "./globals.css";
+import { frReviewed, getDict, isLang, langs } from "@/lib/i18n";
+import "../globals.css";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -42,39 +44,54 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
-export const metadata: Metadata = {
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return langs.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  const fr = lang === "fr";
+  const d = getDict(lang);
+  return {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   authors: [{ name: site.name, url: site.github }],
   creator: site.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: fr ? "/fr" : "/", languages: frReviewed ? { en: "/", fr: "/fr" } : undefined },
+  robots: fr && !frReviewed ? { index: false, follow: true } : undefined,
   openGraph: {
     type: "website",
-    url: "/",
+    url: fr ? "/fr" : "/",
     siteName: site.name,
     title: site.title,
     description: site.description,
-    locale: "en",
+    locale: d.lang,
   },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
-};
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#10141c" },
-    { media: "(prefers-color-scheme: light)", color: "#10141c" },
+    { media: "(prefers-color-scheme: dark)", color: "#f6f8fa" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fa" },
   ],
 };
 
-// Runs before paint so a stored theme applies without a flash. Night lab (dark) is the default.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+// Runs before paint so a stored theme applies without a flash. Clean room (light) is the default.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const d = getDict(lang);
   return (
     <html
-      lang="en"
-      data-theme="dark"
+      lang={lang}
+      data-theme="light"
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
     >
@@ -83,13 +100,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <a className="skip-link" href="#main">
-          Skip to content
+          {d.skip}
         </a>
-        <PillNav />
+        <PillNav d={d} />
         {children}
-        <SiteFooter />
+        <SiteFooter d={d} />
         <CubeTraveler />
-        <BackToTop />
+        <BackToTop label={d.nav.top} />
         <SmoothScroll />
         <Cursor />
         <Motion />

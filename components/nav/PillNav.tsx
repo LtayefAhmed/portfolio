@@ -4,19 +4,22 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { site } from "@/lib/site";
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 
-const t = en.nav;
 
 // A glass pill with the sections. The lit diamond (the "lamp") slides under the section in view.
 // On phones the pill moves to the bottom of the screen, where a thumb reaches it.
-export function PillNav() {
+export function PillNav({ d }: { d: Dict }) {
+  const t = d.nav;
+  const base = d.lang === "fr" ? "/fr" : "/";
   const [active, setActive] = useState<string>("hero");
   const pill = useRef<HTMLElement>(null);
   const lamp = useRef<HTMLSpanElement>(null);
 
+  const sectionIds = t.items.map((i) => i.id).join(" ");
+
   useEffect(() => {
-    const ids = ["hero", ...t.items.map((i) => i.id)];
+    const ids = ["hero", ...sectionIds.split(" ")];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
     const io = new IntersectionObserver(
@@ -27,7 +30,7 @@ export function PillNav() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [sectionIds]);
 
   useLayoutEffect(() => {
     const place = () => {
@@ -47,18 +50,21 @@ export function PillNav() {
     <header className="pill-nav">
       <nav ref={pill} aria-label={t.label} className="pill">
         <span ref={lamp} aria-hidden="true" className="pill-lamp" />
-        <Link href="/#hero" data-id="hero" aria-label={t.home} aria-current={active === "hero" ? "true" : undefined} className="pill-home">
+        <Link href={`${base}#hero`} data-id="hero" aria-label={t.home} aria-current={active === "hero" ? "true" : undefined} className="pill-home">
           <span aria-hidden="true" className="glyph" />
         </Link>
         {t.items.map((i) => (
-          <Link key={i.id} href={`/#${i.id}`} data-id={i.id} aria-current={active === i.id ? "true" : undefined}>
+          <Link key={i.id} href={`${base}#${i.id}`} data-id={i.id} aria-current={active === i.id ? "true" : undefined}>
             {i.label}
           </Link>
         ))}
       </nav>
       <div className="pill-side">
+        <Link href={t.switch.href} hrefLang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.label} className="pill-round pill-lang">
+          {t.switch.short}
+        </Link>
         <ThemeToggle />
-        <a href={site.cv.en} download className="pill-cv" aria-label={t.cvLabel}>
+        <a href={d.lang === "fr" ? site.cv.fr : site.cv.en} download className="pill-cv" aria-label={t.cvLabel}>
           {t.cv}
         </a>
       </div>

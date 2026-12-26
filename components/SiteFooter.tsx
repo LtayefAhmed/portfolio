@@ -1,9 +1,9 @@
 import { sourceList } from "@/content/sources";
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 import { SourcesToggle } from "@/components/ui/SourcesToggle";
 
-export function SiteFooter() {
-  const t = en.footer;
+export function SiteFooter({ d }: { d: Dict }) {
+  const t = d.footer;
   return (
     <footer className="wrap border-t border-line py-12">
       <SourcesToggle count={sourceList.length} label={t.sources}>

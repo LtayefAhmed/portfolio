@@ -9,11 +9,14 @@ import { Diagram } from "@/components/work/Diagram";
 import { XRayFrame } from "@/components/work/XRayFrame";
 import { diagrams } from "@/content/diagrams";
 
+export const dynamicParams = false;
+
+// Case studies are in English only: /work/<slug>, served from the "en" segment.
 export function generateStaticParams() {
-  return featured.map((p) => ({ slug: p.slug }));
+  return featured.map((p) => ({ lang: "en", slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = featured.find((p) => p.slug === slug);
   if (!project) return {};
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[slug]">) {
   const { slug } = await params;
   const index = featured.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();

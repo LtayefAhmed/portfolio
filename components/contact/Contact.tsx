@@ -1,11 +1,11 @@
 import { site } from "@/lib/site";
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 import { GlassAnchor } from "@/components/glass/GlassAnchor";
 import { CopyEmail } from "./CopyEmail";
 
-const t = en.contact;
 
-export function Contact() {
+export function Contact({ d }: { d: Dict }) {
+  const t = d.contact;
   return (
     <section id="contact" aria-labelledby="contact-title" className="band" data-glow="verified">
       <div className="wrap section contact">

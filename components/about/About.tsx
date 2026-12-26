@@ -1,13 +1,13 @@
 import { about, certifications } from "@/content/about";
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 import { SourceChip } from "@/components/ui/SourceChip";
 
-const t = en.about;
 
 // One chip per issuer; the course names are in the tooltip and for screen readers.
 const issuers = [...certifications.reduce((m, c) => m.set(c.issuer, [...(m.get(c.issuer) ?? []), c.name]), new Map<string, string[]>())];
 
-export function About() {
+export function About({ d }: { d: Dict }) {
+  const t = d.about;
   return (
     <section id="about" aria-labelledby="about-title" className="band band-raised" data-glow="rim">
       <div className="wrap section about">

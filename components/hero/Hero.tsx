@@ -1,13 +1,13 @@
 import { site } from "@/lib/site";
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 import { GlassAnchor } from "@/components/glass/GlassAnchor";
 import { HeroParallax } from "./HeroParallax";
 
-const t = en.hero;
 
 // Back to front: the light, the two lines of the name, the glass cube (drawn by the shared canvas over
 // the letters), Ahmed, then the text. The big name is decoration; the readable name is the h1.
-export function Hero() {
+export function Hero({ d }: { d: Dict }) {
+  const t = d.hero;
   return (
     <section id="hero" data-glass-hero aria-labelledby="hero-name" className="hero">
       <div aria-hidden="true" className="hero-light hero-light-me" data-light="0.13,0.85" />
@@ -48,7 +48,7 @@ export function Hero() {
           <a href="#work" className="btn btn-solid">
             {t.work}
           </a>
-          <a href={site.cv.en} download className="btn btn-line">
+          <a href={d.lang === "fr" ? site.cv.fr : site.cv.en} download className="btn btn-line">
             {t.cv}
           </a>
         </div>

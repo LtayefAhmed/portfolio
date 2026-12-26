@@ -1,7 +1,7 @@
 import { skills } from "@/content/about";
 import { featured, more } from "@/content/projects";
 import { experience } from "@/content/career";
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 import { Exploded, type Layer } from "./Exploded";
 import { GlassAnchor } from "@/components/glass/GlassAnchor";
 
@@ -18,8 +18,8 @@ function usedIn(skill: string) {
   ];
 }
 
-export function Skills() {
-  const t = en.skills;
+export function Skills({ d }: { d: Dict }) {
+  const t = d.skills;
   const layers: Layer[] = skills.map((g, i) => ({
     name: t.layers[i] ?? g.group,
     items: g.items.map((s) => ({ name: s, used: usedIn(s) })),

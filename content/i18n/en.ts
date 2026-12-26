@@ -1,5 +1,5 @@
-// Every string on the home page, in English. The French draft in fr.ts has the same shape and is not
-// published until it has been reviewed.
+// Every string on the home page, in English. The French version in fr.ts has the same shape; it is
+// served at /fr but kept out of search until it has been reviewed (frReviewed in lib/i18n.ts).
 import type { SourceId } from "../sources";
 import type { State } from "../projects";
 
@@ -13,6 +13,7 @@ export type CardCopy = {
 
 export const en = {
   lang: "en",
+  skip: "Skip to content",
   nav: {
     label: "Sections",
     home: "Back to the top",
@@ -27,6 +28,7 @@ export const en = {
     cv: "CV",
     cvLabel: "Download my CV (PDF, English)",
     top: "Back to the top",
+    switch: { href: "/fr", lang: "fr", short: "FR", label: "Version française" },
   },
   hero: {
     status: "Open to a PFE · Feb 2027",
@@ -50,6 +52,7 @@ export const en = {
     ] as { state: State; title: string; text: string; seen: string[] }[],
   },
   work: {
+    trackLabel: "Six projects, one card each",
     title: "Selected work",
     line: "Six problems. Each card starts with the question it answers.",
     prev: "Previous project",
@@ -113,6 +116,9 @@ export const en = {
     pick: "Pick a skill",
   },
   journey: {
+    prev: "Previous card",
+    next: "Next card",
+    trackLabel: "Internships and results",
     title: "Journey",
     line: "Two internships and four ranked results, starting with two hackathons in two weeks.",
     internships: "Internships",

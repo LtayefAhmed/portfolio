@@ -1,12 +1,12 @@
-import { en } from "@/content/i18n/en";
+import type { Dict } from "@/content/i18n/en";
 import { featured } from "@/content/projects";
 import { GlassAnchor } from "@/components/glass/GlassAnchor";
 
-const t = en.how;
 const title = (slug: string) => featured.find((p) => p.slug === slug)?.title ?? slug;
 
 // The box opens: the cube in the middle, its four rules as lit facets around it.
-export function Principles() {
+export function Principles({ d }: { d: Dict }) {
+  const t = d.how;
   return (
     <section id="how" aria-labelledby="how-title" className="band" data-glow="verified">
       <div className="wrap section">

@@ -5,6 +5,7 @@ import { en } from "./en";
 
 export const fr: Dict = {
   lang: "fr",
+  skip: "Aller au contenu",
   nav: {
     label: "Sections",
     home: "Retour en haut",
@@ -19,6 +20,7 @@ export const fr: Dict = {
     cv: "CV",
     cvLabel: "Télécharger mon CV (PDF, français)",
     top: "Retour en haut",
+    switch: { href: "/", lang: "en", short: "EN", label: "English version" },
   },
   hero: {
     status: "Disponible pour un PFE · fév. 2027",
@@ -42,6 +44,7 @@ export const fr: Dict = {
     ],
   },
   work: {
+    trackLabel: "Six projets, une carte chacun",
     title: "Projets choisis",
     line: "Six problèmes. Chaque carte commence par la question à laquelle elle répond.",
     prev: "Projet précédent",
@@ -99,6 +102,9 @@ export const fr: Dict = {
     pick: "Choisissez une compétence",
   },
   journey: {
+    prev: "Carte précédente",
+    next: "Carte suivante",
+    trackLabel: "Stages et résultats",
     title: "Parcours",
     line: "Deux stages et quatre classements, en commençant par deux hackathons en deux semaines.",
     internships: "Stages",

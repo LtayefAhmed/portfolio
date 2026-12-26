@@ -11,12 +11,12 @@ function subscribe(onChange: () => void) {
 }
 
 function getTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-// Night lab (dark) is the default; Clean room (light) is the alternative.
+// Clean room (light) is the default; Night lab (dark) is the alternative.
 export function ThemeToggle() {
-  const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => "dark");
+  const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => "light");
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (

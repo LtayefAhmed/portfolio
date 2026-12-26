@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { en } from "@/content/i18n/en";
 
 // A small glass diamond that fills as you read and flips you back to the top.
-export function BackToTop() {
+export function BackToTop({ label }: { label: string }) {
   const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -31,7 +30,7 @@ export function BackToTop() {
       ref={ref}
       type="button"
       data-shown="false"
-      aria-label={en.nav.top}
+      aria-label={label}
       className="to-top"
       onClick={() => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
