@@ -137,7 +137,7 @@ export function Work({ d }: { d: Dict }) {
           <ul className="more">
             {more.map((m) => (
               <li key={m.title}>
-                <a href={m.href}>{m.title}</a>
+                {m.href ? <a href={m.href}>{m.title}</a> : <span>{m.title}</span>}
               </li>
             ))}
           </ul>

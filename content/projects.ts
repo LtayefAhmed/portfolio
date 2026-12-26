@@ -64,7 +64,7 @@ export const featured: Project[] = [
     ],
     note: "Runs on a simulated Tunisian low-voltage neighbourhood of 55 homes. No real customer data.",
     team: "Team project",
-    stack: ["Python", "LightGBM", "EBM", "SHAP", "FastAPI", "gRPC", "MQTT", "TimescaleDB", "React", "Three.js", "Keycloak"],
+    stack: ["Python", "LightGBM", "EBM", "SHAP", "FastAPI", "gRPC", "MQTT", "TimescaleDB", "React", "Three.js", "Tailwind CSS", "Keycloak", "Prometheus", "Grafana", "GitHub Actions"],
     links: [
       { label: "Repository", href: `${gh}/trustwatt` },
       { label: "Demo video", href: "https://drive.google.com/file/d/17SZ9mpM6vSFN82uWrbaZ4lgRQeG-fMMa/view?usp=sharing" },
@@ -108,16 +108,16 @@ export const featured: Project[] = [
       },
     ],
     team: "Team project at the hackathon, then built out during my internship",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Qdrant", "Celery", "Redis", "MinIO", "OCR", "React", "TypeScript", "Docker"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Qdrant", "RAG", "ONNX", "Celery", "Redis", "MinIO", "OCR", "React", "TypeScript", "Docker", "Prometheus", "Grafana"],
     links: [
       { label: "Platform repository", href: `${gh}/SmartTender` },
       { label: "Hackathon repository", href: `${gh}/SmartTender_AI` },
     ],
     image: {
-      src: "/img/projects/smarttender.webp",
-      alt: "SmartTender dashboard listing detected tenders with their scores",
-      width: 1000,
-      height: 500,
+      src: "/img/projects/smarttender-art.webp",
+      alt: "Illustration: a tender's requirements linked to three ranked consultant profiles, each match citing its evidence, and the response package",
+      width: 1280,
+      height: 640,
     },
   },
   {
@@ -191,7 +191,7 @@ export const featured: Project[] = [
       },
     ],
     team: "Team project. My part: the multi-agent system",
-    stack: ["Python", "LangChain", "FastAPI", "PostgreSQL", "React", "JWT"],
+    stack: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "React", "JWT"],
     links: [
       { label: "Team repository", href: "https://github.com/nermine-ouada/mch-faza-code-it-up-6.0" },
       { label: "My agents repository", href: `${gh}/deepagent` },
@@ -214,7 +214,7 @@ export const featured: Project[] = [
       "Emergency care never waits for billing: if the coverage check is slow, the ambulance still leaves.",
     ],
     facts: [],
-    stack: ["Python", "Java", "Go", "TypeScript", "SOAP", "GraphQL", "gRPC", "Kong", "Consul", "Keycloak", "Docker"],
+    stack: ["Python", "Java", "Go", "TypeScript", "Tailwind CSS", "SOAP", "GraphQL", "gRPC", "Kong", "Consul", "Keycloak", "Docker", "Prometheus", "Grafana"],
     links: [{ label: "Repository", href: `${gh}/projetSOC` }],
     image: {
       src: "/img/projects/had-connect.webp",
@@ -257,7 +257,8 @@ export type SmallProject = {
   context: string;
   text: string;
   stack: string[];
-  href: string;
+  /** Left out when the repository is private. */
+  href?: string;
 };
 
 export const more: SmallProject[] = [
@@ -295,5 +296,11 @@ export const more: SmallProject[] = [
     text: "Postfix, Dovecot and Roundcube behind TOTP multi-factor sign-in, Fail2ban and firewalld, with a deployment script.",
     stack: ["Linux", "Shell"],
     href: `${gh}/secure-mail-server`,
+  },
+  {
+    title: "DevOps items API",
+    context: "DevOps module, team of four (private repository)",
+    text: "A small API taken through the full pipeline: CI with tests and security scans, Kubernetes manifests, and Prometheus and Grafana for monitoring. My part was the Kubernetes deployment.",
+    stack: ["Docker", "Kubernetes", "GitHub Actions", "Prometheus", "Grafana", "Linux"],
   },
 ];

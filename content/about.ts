@@ -26,7 +26,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Platform",
-    items: ["Docker", "Kong", "Keycloak", "Consul", "Prometheus", "Grafana", "GitLab CI/CD", "Linux"],
+    items: ["Docker", "Kubernetes", "Kong", "Keycloak", "Consul", "Prometheus", "Grafana", "GitHub Actions", "Linux"],
   },
 ];
 

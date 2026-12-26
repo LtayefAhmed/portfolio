@@ -25,9 +25,9 @@ export const experience: Role[] = [
       "An autonomous prospect-research agent where every generated fact cites its source.",
       "854 automated tests and an audit log on the internship codebase.",
     ],
-    stack: ["FastAPI", "PostgreSQL", "Celery", "Redis", "MinIO", "Qdrant", "React", "TypeScript", "Docker"],
+    stack: ["FastAPI", "PostgreSQL", "Celery", "Redis", "MinIO", "Qdrant", "ONNX", "RAG", "React", "TypeScript", "Docker"],
     source: "cv",
-    image: { src: "/img/projects/smarttender.webp", alt: "SmartTender dashboard from the public hackathon repository" },
+    image: { src: "/img/projects/smarttender-art.webp", alt: "" },
   },
   {
     org: "Taoufik Hospitals Group",
@@ -40,6 +40,7 @@ export const experience: Role[] = [
     ],
     stack: ["Python", "Flask", "Nmap"],
     source: "cv",
+    image: { src: "/img/projects/taoufik-security.webp", alt: "" },
   },
 ];
 
@@ -64,7 +65,12 @@ export type Award = {
   detail: string;
   source: SourceId;
   photo?: { src: string; alt: string };
+  /** Other photos from the same event, shown on hover. Alt texts are in the dictionaries. */
+  more?: string[];
 };
+
+// My first hackathon, unranked: it opens the results strip.
+export const firstHackathon = { photo: "/img/hackathon-table.webp", source: "trading-date" as SourceId };
 
 export const awards: Award[] = [
   {
@@ -78,6 +84,7 @@ export const awards: Award[] = [
       src: "/img/ainight-stage.webp",
       alt: "Ahmed receiving the AI Night Challenge winning team award on stage, with teammates and the organisers",
     },
+    more: ["/img/ainight-trophy.webp", "/img/ainight-coding.webp", "/img/ainight-pair.webp", "/img/ainight-venue.webp"],
   },
   {
     rank: "1st",
@@ -90,6 +97,7 @@ export const awards: Award[] = [
       src: "/img/codeitup-team.webp",
       alt: "Ahmed and two teammates holding the CodeItUp 6.0 first winner prize board",
     },
+    more: ["/img/codeitup-prize.webp"],
   },
   {
     rank: "4th",
@@ -114,6 +122,7 @@ export const awards: Award[] = [
       src: "/img/orange-table.webp",
       alt: "Ahmed and three teammates at their table in the Orange AI Hackathon hall",
     },
+    more: ["/img/orange-pair.webp"],
   },
 ];
 
