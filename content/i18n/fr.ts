@@ -6,7 +6,7 @@ import { en } from "./en";
 export const fr: Dict = {
   lang: "fr",
   skip: "Aller au contenu",
-  intro: { hint: "Touchez la vitre pour entrer" },
+  intro: { hint: { click: "Cliquez sur la vitre pour entrer", tap: "Touchez la vitre pour entrer" } },
   gallery: { open: "Agrandir la photo", close: "Fermer", prev: "Photo précédente", next: "Photo suivante", of: "sur" },
   nav: {
     label: "Sections",

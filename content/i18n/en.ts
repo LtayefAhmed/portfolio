@@ -14,7 +14,7 @@ export type CardCopy = {
 export const en = {
   lang: "en",
   skip: "Skip to content",
-  intro: { hint: "Tap the glass to enter" },
+  intro: { hint: { click: "Click the glass to enter", tap: "Tap the glass to enter" } },
   gallery: { open: "Open photo", close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
   nav: {
     label: "Sections",

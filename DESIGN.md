@@ -116,8 +116,8 @@ a sitemap entry and a switch only after review.
 ## Effects added in the last pass
 
 - **Opening (home page only, once per page load, not with reduced motion):** a pane of glass with
-  the monogram; a tap breaks it at once (with sound), otherwise it breaks by itself after about a
-  second. Shards fall, the photos land in a stack and fly out across the screen, and the hero is
+  the monogram and "Click the glass to enter" ("Tap" on touch screens). It waits: a click, a tap,
+  Enter or Space breaks it, with the sound of breaking glass. Shards fall, the photos land in a stack and fly out across the screen, and the hero is
   underneath. Any click, key, wheel or touch after the break skips to the page. The head script sets
   `html[data-intro]` before the first paint and lifts it after 9 s whatever happens.
 - **Name fill:** the big name is cut out of footage of the glass cube (`public/video/name-fill.*`),

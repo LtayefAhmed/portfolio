@@ -6,7 +6,7 @@ import { sound } from "@/lib/sound";
 // The opening: the screen is a pane of glass that cracks from the centre and falls away in shards;
 // behind it Ahmed's photos land in a stack, then fly out across the screen and the page appears.
 // It runs once per page load on the home page, only without reduced motion (the head script sets
-// html[data-intro]). A tap on the glass breaks it at once, with sound; otherwise it breaks by itself.
+// html[data-intro]). The glass waits for a click, a tap, Enter or Space, which breaks it with sound.
 // After that, any click, key, wheel or touch skips straight to the page.
 const PHOTOS = ["tsyp-team", "ainight-stage", "codeitup-team", "orange-caps", "hackathon-table", "ieeextreme", "ainight-trophy", "portrait"];
 
@@ -48,7 +48,7 @@ function buildShards(w: number, h: number): Shard[] {
 let pending = typeof document !== "undefined" && "intro" in document.documentElement.dataset;
 const noop = () => () => {};
 
-export function Intro({ hint }: { hint: string }) {
+export function Intro({ hint }: { hint: { click: string; tap: string } }) {
   const wanted = useSyncExternalStore(noop, () => pending, () => false);
   const [over, setOver] = useState(false);
   const on = wanted && !over;
@@ -60,7 +60,9 @@ export function Intro({ hint }: { hint: string }) {
     const html = document.documentElement;
     const el = root.current, canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!el || !canvas || !ctx) return;
+    // The head script lifts the cover after 9 s in case this never runs; it does, so keep the cover.
+    clearTimeout((window as Window & { __introT?: number }).__introT);
+    if (!el || !canvas || !ctx || !("intro" in html.dataset)) return;
     window.__lenis?.stop();
     const dark = html.dataset.theme === "dark";
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -106,7 +108,7 @@ export function Intro({ hint }: { hint: string }) {
 
     const imgs = [...el.querySelectorAll<HTMLElement>(".intro-photo")];
     const t0 = performance.now();
-    let raf = 0, done = false, IMPACT = 1100, flown = false;
+    let raf = 0, done = false, IMPACT = Infinity, flown = false;
     const CRACK = 260, FALL = 1000;
     const stackAt = () => IMPACT + CRACK + 120;
     const flyAt = () => stackAt() + imgs.length * 85 + 380;
@@ -188,10 +190,7 @@ export function Intro({ hint }: { hint: string }) {
           return;
         }
       }
-      if (t >= IMPACT && !flown && el.dataset.phase === "pane") {
-        el.dataset.phase = "break";
-        sound.play("shatter");
-      }
+      if (t >= IMPACT && !flown && el.dataset.phase === "pane") el.dataset.phase = "break";
       if (t > stackAt() && el.dataset.phase === "break") el.dataset.phase = "stack";
       if (t > flyAt() && el.dataset.phase === "stack") {
         el.dataset.phase = "fly";
@@ -210,6 +209,7 @@ export function Intro({ hint }: { hint: string }) {
       if (t < IMPACT && tap) {
         IMPACT = t;
         sound.unlock();
+        sound.play("shatter");
         return;
       }
       if (t < IMPACT + CRACK + 200) return;
@@ -249,7 +249,7 @@ export function Intro({ hint }: { hint: string }) {
             ))}
           </div>
           <canvas ref={canvasRef} className="intro-canvas" />
-          <span className="intro-hint">{hint}</span>
+          <span className="intro-hint">{window.matchMedia("(pointer: coarse)").matches ? hint.tap : hint.click}</span>
         </>
       )}
     </div>

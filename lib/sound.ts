@@ -93,8 +93,10 @@ export const sound = {
     if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
   },
   play(name: Name) {
-    if (!enabled() || !ctx || ctx.state !== "running") return;
-    voices[name]();
+    if (!enabled() || !ctx) return;
+    if (ctx.state === "running") voices[name]();
+    // Right after the first click the audio may still be waking up: play as soon as it is.
+    else ctx.resume().then(() => voices[name](), () => {});
   },
   enabled,
   set(on: boolean) {
