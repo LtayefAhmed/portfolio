@@ -1295,7 +1295,7 @@ html[data-cube="live"] .glass-anchor .cube-glow {
 /* About */
 .about {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: clamp(2rem, 6vw, 5rem);
   align-items: end;
 }
@@ -1307,6 +1307,10 @@ html[data-cube="live"] .glass-anchor .cube-glow {
 @media (max-width: 767px) {
   .about {
     grid-template-columns: 1fr;
+  }
+  .about-snap {
+    justify-self: center;
+    width: min(240px, 66vw);
   }
   .about-me {
     order: 2;
@@ -1666,16 +1670,7 @@ section[id],
 .center-head .h2 {
   margin-inline: auto;
 }
-.scan-sweep {
-  animation: sweep 5s linear infinite;
-}
-@keyframes sweep {
-  from { transform: translateX(-70px); }
-  to { transform: translateX(300px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scan-sweep { animation: none; transform: translateX(140px); }
-}
+
 
 /* The hero and contact stops are placed absolutely; keep that over the generic anchor rule. */
 .hero .hero-cube,
@@ -1772,4 +1767,137 @@ section[id],
 [data-theme="light"] .slab[data-tone="record"],
 [data-theme="light"] .layer-panel[data-tone="record"] {
   --c: #3f86b0;
+}
+
+/* On shorter laptop screens the Work cards shrink with the screen height, so the pinned part
+   always fits and the sideways scroll stays on. */
+@media (min-width: 900px) and (pointer: fine) and (max-height: 900px) {
+  #work .carousel {
+    margin-top: clamp(1rem, 2.2vh, 2.5rem);
+  }
+  #work .card-media {
+    aspect-ratio: auto;
+    height: clamp(130px, calc(100vh - 560px), 320px);
+  }
+  #work .card-body {
+    gap: 0.45rem;
+    padding: 1.1rem 1.4rem 1.2rem;
+  }
+  #work .lede {
+    margin-top: 0.4rem;
+  }
+}
+@media (min-width: 900px) and (pointer: fine) and (max-height: 700px) {
+  #work .card-body .chips {
+    display: none;
+  }
+  #work .card-media {
+    height: clamp(120px, calc(100vh - 470px), 320px);
+  }
+}
+
+/* Result cards: the event's other photos fan out over the main one on hover or on "+N". */
+.medal-main {
+  transition: filter 400ms var(--ease-out-expo), transform 600ms var(--ease-out-expo);
+}
+.fan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fan-item {
+  --spread: calc(var(--n) - 1);
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 40%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.7);
+  opacity: 0;
+  transform-origin: 50% 120%;
+  transform: translate(-50%, 18px) rotate(0deg) scale(0.86);
+  transition: transform 520ms var(--ease-out-expo), opacity 260ms ease;
+  transition-delay: calc(var(--i) * 45ms);
+}
+.medal:hover .medal-main,
+.medal-photo[data-open] .medal-main,
+.medal:focus-within .medal-main {
+  filter: brightness(0.42) saturate(0.8);
+  transform: scale(1.05);
+}
+.medal:hover .fan-item,
+.medal-photo[data-open] .fan-item,
+.medal:focus-within .fan-item {
+  opacity: 1;
+  --o: calc(var(--i) - var(--spread) / 2);
+  transform: translate(calc(-50% + var(--o) * 34%), calc(var(--o) * var(--o) * 5%))
+    rotate(calc(var(--o) * 8deg)) scale(1);
+}
+.medal-photo[data-fan="1"] .fan-item {
+  width: 58%;
+}
+.fan-btn {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--pill);
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+.medal-start .medal-rank > span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.medal-text {
+  margin: 0.45rem 1.2rem 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan-item,
+  .medal-main {
+    transition: none;
+  }
+}
+
+/* About: the IEEEXtreme photo, pinned like a print. */
+.about-snap {
+  align-self: center;
+  width: 230px;
+  padding: 10px 10px 14px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 0 0 / 0.05);
+  transform: rotate(2.5deg);
+}
+.about-snap-img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.about-snap figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #3a4250;
 }

@@ -108,6 +108,7 @@ export const en = {
     ] as CardCopy[],
   },
   skills: {
+    internship: "{org} internship",
     title: "Inside the box",
     line: "Four layers. Pick a skill to see where I used it.",
     layers: ["AI and machine learning", "Back end", "Front end", "Platform"],
@@ -119,13 +120,56 @@ export const en = {
     prev: "Previous card",
     next: "Next card",
     trackLabel: "Internships and results",
+    moreLabel: "Show {n} more photos from {event}",
+    start: {
+      label: "First hackathon",
+      event: "IHEC CodeLab",
+      date: "February 2026",
+      text: "A trading assistant for the Tunis Stock Exchange. Two weeks later: GODS at ENSI.",
+      alt: "Ahmed and teammates at their laptops at IHEC CodeLab",
+    },
+    awards: [
+      {
+        rank: "1st",
+        event: "AI Night Challenge, 5th edition",
+        date: "27–28 February 2026",
+        alt: "Ahmed receiving the AI Night Challenge winning team award on stage, with teammates and the organisers",
+        more: [
+          "The AI Night Challenge winning-team trophy next to Ahmed's certificate of achievement",
+          "Ahmed coding at his laptop during the AI Night Challenge",
+          "Ahmed and a teammate working at their laptops during the AI Night Challenge",
+          "The AI Night Challenge hall, with the stage and the teams' tables",
+        ],
+      },
+      {
+        rank: "1st",
+        event: "CodeItUp 6.0",
+        date: "April 2026",
+        alt: "Ahmed and two teammates holding the CodeItUp 6.0 first winner prize board",
+        more: ["The CodeItUp 6.0 first winner prize board, made out to team Mch Faza"],
+      },
+      {
+        rank: "4th",
+        event: "IEEE TSYP14",
+        date: "2026",
+        alt: "Ahmed and two teammates in front of the Medina Conference Center at TSYP14, one of them holding the Best Paper Award certificate",
+        more: [],
+      },
+      {
+        rank: "5th",
+        event: "Orange AI Hackathon, TSYP 2026",
+        date: "2026",
+        alt: "Ahmed and three teammates at their table in the Orange AI Hackathon hall",
+        more: ["Ahmed and a teammate with their badges at the Orange AI Hackathon"],
+      },
+    ],
     title: "Journey",
     line: "Two internships and four ranked results, starting with two hackathons in two weeks.",
     internships: "Internships",
     results: "Results",
     roles: [
-      { org: "Inetum Tunisie", role: "AI engineering intern", dates: "Jul–Sep 2026", text: "Turned SmartTender AI into a working platform, with 854 automated tests." },
-      { org: "Taoufik Hospitals Group", role: "Cybersecurity intern", dates: "Jul 2025", text: "A network scanning web app built on Nmap." },
+      { org: "Inetum Tunisie", role: "AI engineering intern", dates: "Jul–Sep 2026", text: "Turned SmartTender AI into a working platform, with 854 automated tests." , shotAlt: "Illustration: tender requirements matched to ranked profiles, each with its evidence" },
+      { org: "Taoufik Hospitals Group", role: "Cybersecurity intern", dates: "Jul 2025", text: "A network scanning web app built on Nmap." , shotAlt: "Illustration: a network audit with a shield, open ports listed by risk" },
     ],
   },
   about: {
@@ -136,6 +180,10 @@ export const en = {
     ],
     languages: "Languages",
     certifications: "Certifications",
+    snap: {
+      alt: "Ahmed holding his laptop, the IEEEXtreme contest open on the screen",
+      caption: "IEEEXtreme, IEEE's 24-hour programming contest.",
+    },
     photoAlt: "Ahmed Ltayef standing with his arms crossed",
   },
   contact: {

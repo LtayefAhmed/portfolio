@@ -94,6 +94,7 @@ export const fr: Dict = {
     ],
   },
   skills: {
+    internship: "Stage chez {org}",
     title: "Dans la boîte",
     line: "Quatre couches. Choisissez une compétence pour voir où je l'ai utilisée.",
     layers: ["IA et apprentissage automatique", "Back-end", "Front-end", "Plateforme"],
@@ -105,13 +106,56 @@ export const fr: Dict = {
     prev: "Carte précédente",
     next: "Carte suivante",
     trackLabel: "Stages et résultats",
+    moreLabel: "Voir {n} photos de plus : {event}",
+    start: {
+      label: "Premier hackathon",
+      event: "IHEC CodeLab",
+      date: "février 2026",
+      text: "Un assistant de trading pour la Bourse de Tunis. Deux semaines plus tard : GODS à l'ENSI.",
+      alt: "Ahmed et ses coéquipiers devant leurs ordinateurs à l'IHEC CodeLab",
+    },
+    awards: [
+      {
+        rank: "1er",
+        event: "AI Night Challenge, 5e édition",
+        date: "27–28 février 2026",
+        alt: "Ahmed recevant sur scène le prix de l'équipe gagnante de l'AI Night Challenge, avec ses coéquipiers et les organisateurs",
+        more: [
+          "Le trophée de l'équipe gagnante de l'AI Night Challenge à côté du certificat d'Ahmed",
+          "Ahmed code sur son ordinateur pendant l'AI Night Challenge",
+          "Ahmed et un membre de son équipe au travail pendant l'AI Night Challenge",
+          "La salle de l'AI Night Challenge, avec la scène et les tables des équipes",
+        ],
+      },
+      {
+        rank: "1er",
+        event: "CodeItUp 6.0",
+        date: "avril 2026",
+        alt: "Ahmed et deux coéquipiers tenant le panneau du premier prix de CodeItUp 6.0",
+        more: ["Le panneau du premier prix de CodeItUp 6.0, au nom de l'équipe Mch Faza"],
+      },
+      {
+        rank: "4e",
+        event: "IEEE TSYP14",
+        date: "2026",
+        alt: "Ahmed et deux coéquipiers devant le Medina Conference Center au TSYP14, l'un d'eux tenant le certificat du Best Paper Award",
+        more: [],
+      },
+      {
+        rank: "5e",
+        event: "Orange AI Hackathon, TSYP 2026",
+        date: "2026",
+        alt: "Ahmed et trois coéquipiers à leur table dans la salle de l'Orange AI Hackathon",
+        more: ["Ahmed et un membre de son équipe avec leurs badges à l'Orange AI Hackathon"],
+      },
+    ],
     title: "Parcours",
     line: "Deux stages et quatre classements, en commençant par deux hackathons en deux semaines.",
     internships: "Stages",
     results: "Résultats",
     roles: [
-      { org: "Inetum Tunisie", role: "Stagiaire ingénieur IA", dates: "juil.–sept. 2026", text: "J'ai fait de SmartTender AI une plateforme opérationnelle, avec 854 tests automatisés." },
-      { org: "Taoufik Hospitals Group", role: "Stagiaire en cybersécurité", dates: "juil. 2025", text: "Une application web de scan réseau basée sur Nmap." },
+      { org: "Inetum Tunisie", role: "Stagiaire ingénieur IA", dates: "juil.–sept. 2026", text: "J'ai fait de SmartTender AI une plateforme opérationnelle, avec 854 tests automatisés." , shotAlt: "Illustration : les exigences d'un appel d'offres reliées à des profils classés, chacun avec sa preuve" },
+      { org: "Taoufik Hospitals Group", role: "Stagiaire en cybersécurité", dates: "juil. 2025", text: "Une application web de scan réseau basée sur Nmap." , shotAlt: "Illustration : un audit réseau avec un bouclier, les ports ouverts classés par risque" },
     ],
   },
   about: {
@@ -122,6 +166,10 @@ export const fr: Dict = {
     ],
     languages: "Langues",
     certifications: "Certifications",
+    snap: {
+      alt: "Ahmed tenant son ordinateur, le concours IEEEXtreme ouvert à l'écran",
+      caption: "IEEEXtreme, le concours de programmation de 24 heures de l'IEEE.",
+    },
     photoAlt: "Ahmed Ltayef debout, les bras croisés",
   },
   contact: {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { about, certifications } from "@/content/about";
 import type { Dict } from "@/content/i18n/en";
 import { SourceChip } from "@/components/ui/SourceChip";
@@ -46,6 +47,12 @@ export function About({ d }: { d: Dict }) {
           ))}
         </ul>
       </div>
+      <figure className="about-snap">
+        <div className="about-snap-img">
+          <Image src="/img/ieeextreme.webp" alt={t.snap.alt} fill sizes="(min-width: 768px) 230px, 60vw" className="object-cover" />
+        </div>
+        <figcaption>{t.snap.caption}</figcaption>
+      </figure>
       </div>
     </section>
   );
