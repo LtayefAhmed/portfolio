@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { site } from "@/lib/site";
 import type { Dict } from "@/content/i18n/en";
+import { afterPaint } from "@/lib/frame";
 
 // A glass pill with the sections. The lit diamond (the "lamp") slides under the section in view.
 // The home diamond doubles as "back to the top": it fills as you read. Below 900 px the sections,
@@ -87,6 +88,23 @@ export function PillNav({ d }: { d: Dict }) {
     };
   }, [open]);
 
+  // A jump to a section draws a whole new part of the page, which takes a while on a slow phone.
+  // Without the smooth-scroll library (touch, reduced motion), the tap first closes the menu or
+  // lights the link, and the scroll starts right after that paint. With it, it handles anchors.
+  const jump = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setOpen(false);
+    if (window.__lenis || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    afterPaint(() => {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+      if (location.href !== href) history.pushState(null, "", href);
+    });
+  };
+
   const cv = d.lang === "fr" ? site.cv.fr : site.cv.en;
   const lang = (
     <a href={t.switch.href} hrefLang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.label} className="pill-round pill-lang">
@@ -98,13 +116,13 @@ export function PillNav({ d }: { d: Dict }) {
     <header ref={header} className="pill-nav" data-open={open || undefined}>
       <nav ref={pill} aria-label={t.label} className="pill">
         <span ref={lamp} aria-hidden="true" className="pill-lamp" />
-        <a ref={home} href={`${base}#hero`} data-id="hero" aria-label={t.home} aria-current={active === "hero" ? "true" : undefined} className="pill-home">
+        <a ref={home} href={`${base}#hero`} data-id="hero" aria-label={t.home} aria-current={active === "hero" ? "true" : undefined} className="pill-home" onClick={(e) => jump(e, "hero")}>
           <span aria-hidden="true" className="glyph">
             <span className="glyph-fill" />
           </span>
         </a>
         {t.items.map((i) => (
-          <a key={i.id} href={`${base}#${i.id}`} data-id={i.id} aria-current={active === i.id ? "true" : undefined} className="pill-link">
+          <a key={i.id} href={`${base}#${i.id}`} data-id={i.id} aria-current={active === i.id ? "true" : undefined} className="pill-link" onClick={(e) => jump(e, i.id)}>
             {i.label}
           </a>
         ))}
@@ -143,7 +161,7 @@ export function PillNav({ d }: { d: Dict }) {
         <ul>
           {t.items.map((i) => (
             <li key={i.id}>
-              <a href={`${base}#${i.id}`} aria-current={active === i.id ? "true" : undefined} onClick={() => setOpen(false)}>
+              <a href={`${base}#${i.id}`} aria-current={active === i.id ? "true" : undefined} onClick={(e) => jump(e, i.id)}>
                 {i.label}
               </a>
             </li>
