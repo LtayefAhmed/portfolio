@@ -14,6 +14,11 @@ export type CardCopy = {
 export const en = {
   lang: "en",
   skip: "Skip to content",
+  meta: {
+    title: "Ahmed Ltayef, AI engineering student",
+    description:
+      "I build AI systems that cite their sources, know when they are unsure, and ask a person before they act. Computer engineering student at ENICarthage, Tunis. Open to a PFE in February 2027.",
+  },
   intro: { hint: { click: "Click the glass to enter", tap: "Tap the glass to enter" } },
   gallery: { open: "Open photo", close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
   nav: {

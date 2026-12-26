@@ -55,8 +55,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const d = getDict(lang);
   return {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s | ${site.name}` },
-  description: site.description,
+  title: { default: d.meta.title, template: `%s | ${site.name}` },
+  description: d.meta.description,
   authors: [{ name: site.name, url: site.github }],
   creator: site.name,
   alternates: { canonical: fr ? "/fr" : "/", languages: frReviewed ? { en: "/", fr: "/fr" } : undefined },
@@ -65,11 +65,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     type: "website",
     url: fr ? "/fr" : "/",
     siteName: site.name,
-    title: site.title,
-    description: site.description,
-    locale: d.lang,
+    title: d.meta.title,
+    description: d.meta.description,
+    locale: fr ? "fr_FR" : "en_US",
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: d.meta.title, description: d.meta.description },
   };
 }
 

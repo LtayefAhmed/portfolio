@@ -6,6 +6,11 @@ import { en } from "./en";
 export const fr: Dict = {
   lang: "fr",
   skip: "Aller au contenu",
+  meta: {
+    title: "Ahmed Ltayef, élève ingénieur en IA",
+    description:
+      "Je construis des systèmes d'IA qui citent leurs sources, disent quand ils doutent et demandent à une personne avant d'agir. Élève ingénieur en informatique à l'ENICarthage, Tunis. Disponible pour un PFE en février 2027.",
+  },
   intro: { hint: { click: "Cliquez sur la vitre pour entrer", tap: "Touchez la vitre pour entrer" } },
   gallery: { open: "Agrandir la photo", close: "Fermer", prev: "Photo précédente", next: "Photo suivante", of: "sur" },
   nav: {
