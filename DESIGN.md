@@ -77,13 +77,16 @@ tagline. Sentence case everywhere.
   card track stay pinned while the page scrolls down, and the cards move sideways, one pixel per
   pixel scrolled. The arrows scroll the page to the matching card.
 - Phones, touch and reduced motion keep a native sideways swipe, with the same arrows and counter.
-- A rail switches itself off if its pinned part is taller than the screen.
+- A rail switches itself off if its pinned part is taller than the screen. On screens up to 900 px
+  tall the Work cards shrink with the screen height so this does not happen on laptops.
+- Result cards in Journey fan out the event's other photos over the main one on hover, or with
+  the "+N" button on touch and keyboard.
 
 ## Languages
 
 - English at `/`, French at `/fr` (`content/i18n/en.ts`, `fr.ts`). Case studies stay in English.
-- Until the French is reviewed (`frReviewed` in `lib/i18n.ts`), `/fr` is marked noindex and left
-  out of the sitemap and the hreflang links.
+- The French was reviewed and is published: `/fr` is indexed, in the sitemap and in the hreflang
+  links. Every English change is mirrored in `fr.ts` in the same commit.
 
 ## Components
 
