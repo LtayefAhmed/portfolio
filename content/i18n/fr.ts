@@ -6,6 +6,7 @@ import { en } from "./en";
 export const fr: Dict = {
   lang: "fr",
   skip: "Aller au contenu",
+  intro: { hint: "Touchez la vitre pour entrer" },
   gallery: { open: "Agrandir la photo", close: "Fermer", prev: "Photo précédente", next: "Photo suivante", of: "sur" },
   nav: {
     label: "Sections",
@@ -21,6 +22,8 @@ export const fr: Dict = {
     cv: "CV",
     cvLabel: "Télécharger mon CV (PDF, français)",
     top: "Retour en haut",
+    theme: { light: "Passer au thème clair", dark: "Passer au thème sombre" },
+    sound: { on: "Activer les sons", off: "Couper les sons" },
     switch: { href: "/", lang: "en", short: "EN", label: "English version" },
   },
   hero: {

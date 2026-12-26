@@ -113,7 +113,10 @@ export function NameMask() {
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (video) (visible ? video.play().catch(() => {}) : video.pause());
+      if (video) {
+        if (visible) video.play().catch(() => {});
+        else video.pause();
+      }
       if (visible) kick();
     });
     io.observe(box);

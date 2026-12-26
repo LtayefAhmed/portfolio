@@ -14,6 +14,7 @@ export type CardCopy = {
 export const en = {
   lang: "en",
   skip: "Skip to content",
+  intro: { hint: "Tap the glass to enter" },
   gallery: { open: "Open photo", close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
   nav: {
     label: "Sections",
@@ -29,6 +30,8 @@ export const en = {
     cv: "CV",
     cvLabel: "Download my CV (PDF, English)",
     top: "Back to the top",
+    theme: { light: "Switch to the light theme", dark: "Switch to the dark theme" },
+    sound: { on: "Turn sounds on", off: "Turn sounds off" },
     switch: { href: "/fr", lang: "fr", short: "FR", label: "Version française" },
   },
   hero: {

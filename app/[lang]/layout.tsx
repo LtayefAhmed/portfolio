@@ -82,6 +82,9 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint so a stored theme applies without a flash. Clean room (light) is the default.
+// On the home page, without reduced motion, the opening plays: html[data-intro] shows its cover
+// before the first paint. If the script never runs, the cover lifts itself after 9 s.
+const introScript = `(function(){try{var p=location.pathname.replace(/\\/$/,"");if((p===""||p==="/fr"||p==="/en")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.intro="";setTimeout(function(){delete d.dataset.intro},9000)}}catch(e){}})()`;
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -97,6 +100,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body>
         <a className="skip-link" href="#main">
