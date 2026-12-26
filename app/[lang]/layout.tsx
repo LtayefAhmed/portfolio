@@ -4,7 +4,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PillNav } from "@/components/nav/PillNav";
-import { BackToTop } from "@/components/nav/BackToTop";
 import { CubeTraveler } from "@/components/glass/CubeTraveler";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
@@ -110,7 +109,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         {children}
         <SiteFooter d={d} />
         <CubeTraveler />
-        <BackToTop label={d.nav.top} />
         <SmoothScroll />
         <Cursor />
         <Motion />

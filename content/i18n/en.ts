@@ -29,7 +29,7 @@ export const en = {
     ],
     cv: "CV",
     cvLabel: "Download my CV (PDF, English)",
-    top: "Back to the top",
+    menu: { label: "Menu", open: "Open the menu", close: "Close the menu" },
     theme: { light: "Switch to the light theme", dark: "Switch to the dark theme" },
     sound: { on: "Turn sounds on", off: "Turn sounds off" },
     switch: { href: "/fr", lang: "fr", short: "FR", label: "Version française" },

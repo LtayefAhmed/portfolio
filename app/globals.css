@@ -481,20 +481,101 @@ html.lenis body {
   width: 36px;
   padding: 7px 0 !important;
 }
+/* The home diamond fills from its lower corner as you read: back to the top, with progress. */
+.pill-home {
+  --p: 0;
+}
 .glyph {
-  width: 13px;
-  height: 13px;
+  position: relative;
+  width: 14px;
+  height: 14px;
   border: 1.5px solid var(--text);
   border-radius: 2px;
   transform: rotate(45deg);
-  display: grid;
-  place-items: center;
+  overflow: hidden;
 }
-.glyph::after {
-  content: "";
-  width: 4px;
-  height: 4px;
+.glyph-fill {
+  position: absolute;
+  inset: 0;
   background: var(--verified);
+  transform-origin: 0 100%;
+  transform: scale(max(0.32, var(--p)));
+  transition: transform 120ms linear;
+}
+.pill-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.pill-menu {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pill-menu:hover,
+.pill-menu[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.45);
+  animation: menu-in 240ms var(--ease-out-expo);
+}
+.menu-panel[hidden] {
+  display: none;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+.menu-panel ul {
+  display: grid;
+}
+.menu-panel li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.menu-panel li a:hover,
+.menu-panel li a[aria-current="true"] {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.menu-panel li a[aria-current="true"]::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--verified);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--verified);
+}
+.menu-tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 10px 6px 2px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
 }
 .pill-round {
   display: grid;
@@ -524,21 +605,29 @@ html.lenis body {
 .pill-cv:hover {
   background: var(--verified);
 }
-@media (max-width: 767px) {
+/* Below 900 px: the diamond on the left, Menu and CV on the right, the rest in the panel. */
+@media (max-width: 899px) {
   .pill-nav {
     top: 10px;
-    gap: 6px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    transform: none;
+    justify-content: space-between;
   }
-  .pill {
-    max-width: calc(100vw - 132px);
+  .pill-link,
+  .pill-lamp,
+  .pill-tools {
+    display: none !important;
   }
-  .pill-side .pill-round {
-    width: 34px;
-    height: 34px;
+  .pill-menu {
+    display: inline-flex;
   }
-  .pill > a:not(.pill-home) {
-    padding: 7px 10px;
-    font-size: 0.85rem;
+}
+@media (min-width: 900px) {
+  .menu-panel {
+    display: none !important;
   }
 }
 
@@ -1444,59 +1533,6 @@ html[data-cube="live"] .glass-anchor .cube-glow {
   .stamp { top: -4.4rem; }
 }
 
-/* Back to top: a diamond that fills as you read. */
-.to-top {
-  --p: 0;
-  position: fixed;
-  z-index: 49;
-  right: 18px;
-  bottom: 18px;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  background: var(--pill);
-  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 240ms, transform 240ms var(--ease-out-expo);
-}
-.to-top[data-shown="true"] {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-.to-top-cube {
-  position: relative;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid var(--text);
-  border-radius: 2px;
-  transform: rotate(45deg);
-  overflow: hidden;
-  transition: transform 560ms var(--ease-out-expo);
-}
-.to-top-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--verified);
-  transform-origin: bottom left;
-  transform: scale(var(--p));
-}
-.to-top.flip .to-top-cube {
-  transform: rotate(405deg) translateY(-3px);
-}
-@media (max-width: 767px) {
-  .to-top {
-    bottom: 14px;
-    right: 12px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-name,
   .hero-me {
@@ -1508,7 +1544,7 @@ html[data-cube="live"] .glass-anchor .cube-glow {
   }
   .slab,
   .pill-lamp,
-  .to-top-cube {
+  .glyph-fill {
     transition: none;
   }
 }
