@@ -2,6 +2,7 @@ import { site } from "@/lib/site";
 import type { Dict } from "@/content/i18n/en";
 import { GlassAnchor } from "@/components/glass/GlassAnchor";
 import { HeroParallax } from "./HeroParallax";
+import { NameMask } from "./NameMask";
 
 
 // Back to front: the light, the two lines of the name, the glass cube (drawn by the shared canvas over
@@ -58,6 +59,7 @@ export function Hero({ d }: { d: Dict }) {
         {t.cue}
       </a>
       <HeroParallax />
+      <NameMask />
     </section>
   );
 }

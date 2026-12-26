@@ -2035,3 +2035,15 @@ section[id],
 @media (prefers-reduced-motion: reduce) {
   .lightbox-figure { animation: none; }
 }
+
+/* The big name filled with footage (NameMask). The letters stay for layout, invisible. */
+.name-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-name[data-mask="on"] > div {
+  color: transparent;
+}
