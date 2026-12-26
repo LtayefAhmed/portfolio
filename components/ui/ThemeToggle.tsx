@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { sound } from "@/lib/sound";
 
 type Theme = "dark" | "light";
 
@@ -15,7 +16,7 @@ function getTheme(): Theme {
 }
 
 // Clean room (light) is the default; Night lab (dark) is the alternative.
-export function ThemeToggle() {
+export function ThemeToggle({ light, dark }: { light: string; dark: string }) {
   const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => "light");
   const next: Theme = theme === "dark" ? "light" : "dark";
 
@@ -24,11 +25,12 @@ export function ThemeToggle() {
       type="button"
       onClick={() => {
         document.documentElement.dataset.theme = next;
+        sound.play("toggle");
         try {
           localStorage.setItem("theme", next);
         } catch {}
       }}
-      aria-label={next === "light" ? "Switch to the light theme" : "Switch to the dark theme"}
+      aria-label={next === "light" ? light : dark}
       className="pill-round"
     >
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">

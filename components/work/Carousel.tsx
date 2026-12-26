@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { railScrollTo } from "@/components/ui/RailSection";
+import { sound } from "@/lib/sound";
 
 // A horizontal track of cards: native scroll with snap (so touch, trackpad and keyboard all work),
 // plus buttons, arrow keys and mouse drag.
@@ -24,6 +25,7 @@ export function Carousel({
   const go = (step: number) => {
     const el = track.current;
     if (!el) return;
+    sound.play("tick");
     const cards = [...el.children] as HTMLElement[];
     const base = cards[0].offsetLeft;
     const left = el.scrollLeft;

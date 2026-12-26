@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sound } from "@/lib/sound";
 
 export type Layer = { name: string; items: { name: string; used: { label: string; href: string }[] }[] };
 
@@ -31,6 +32,7 @@ export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn
             style={{ "--i": i } as React.CSSProperties}
             className="slab"
             onClick={() => {
+              sound.play("tick");
               setOpen(i);
               setSkill(top(i));
             }}
@@ -46,7 +48,10 @@ export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn
         <ul className="skill-list">
           {layer.items.map((s) => (
             <li key={s.name}>
-              <button type="button" aria-pressed={skill === s.name} onClick={() => setSkill(skill === s.name ? null : s.name)} data-used={s.used.length > 0}>
+              <button type="button" aria-pressed={skill === s.name} onClick={() => {
+                sound.play("tick");
+                setSkill(skill === s.name ? null : s.name);
+              }} data-used={s.used.length > 0}>
                 {s.name}
               </button>
             </li>

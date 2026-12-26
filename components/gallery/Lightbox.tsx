@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { sound } from "@/lib/sound";
 
 export type Photo = { src: string; alt: string };
 export type LightboxLabels = { close: string; prev: string; next: string; of: string };
@@ -22,13 +23,21 @@ export function Lightbox({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const n = photos.length;
-  const step = useCallback((d: number) => index !== null && onIndex((index + d + n) % n), [index, n, onIndex]);
+  const step = useCallback(
+    (d: number) => {
+      if (index === null) return;
+      sound.play("tick");
+      onIndex((index + d + n) % n);
+    },
+    [index, n, onIndex],
+  );
 
   useEffect(() => {
     const dlg = ref.current;
     if (!dlg) return;
     if (index !== null && !dlg.open) {
       dlg.showModal();
+      sound.play("pop");
       window.__lenis?.stop();
       document.documentElement.dataset.lightbox = "open";
     } else if (index === null && dlg.open) dlg.close();
@@ -38,6 +47,7 @@ export function Lightbox({
     const dlg = ref.current;
     if (!dlg) return;
     const closed = () => {
+      sound.play("close");
       window.__lenis?.start();
       delete document.documentElement.dataset.lightbox;
       onClose();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sound } from "@/lib/sound";
 
 // Copies the address and stamps it as checked; the glass cube glows with it.
 export function CopyEmail({ email, label, done, stamp }: { email: string; label: string; done: string; stamp: string }) {
@@ -10,6 +11,7 @@ export function CopyEmail({ email, label, done, stamp }: { email: string; label:
     try {
       await navigator.clipboard.writeText(email);
       setCopied((n) => n + 1);
+      sound.play("stamp");
       window.dispatchEvent(new Event("glass:verify"));
     } catch {
       setCopied(0);

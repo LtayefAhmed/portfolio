@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { SoundToggle } from "@/components/ui/SoundToggle";
 import { site } from "@/lib/site";
 import type { Dict } from "@/content/i18n/en";
 
@@ -62,7 +63,8 @@ export function PillNav({ d }: { d: Dict }) {
         <a href={t.switch.href} hrefLang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.label} className="pill-round pill-lang">
           {t.switch.short}
         </a>
-        <ThemeToggle />
+        <SoundToggle on={t.sound.on} off={t.sound.off} />
+        <ThemeToggle light={t.theme.light} dark={t.theme.dark} />
         <a href={d.lang === "fr" ? site.cv.fr : site.cv.en} download className="pill-cv" aria-label={t.cvLabel}>
           {t.cv}
         </a>
