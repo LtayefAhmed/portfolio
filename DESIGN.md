@@ -58,15 +58,18 @@ tagline. Sentence case everywhere.
 
 ## The cube
 
-- One fixed WebGL canvas (`components/glass/scene.ts`), loaded after first paint on desktop only.
-- Back faces sample a picture of the hero (gradient, light, name) with an offset per colour
-  channel, so the letters bend inside the glass. Front faces add a fresnel edge and one highlight.
-- Outside the hero there is nothing to bend, so the edge falloff gets steeper and the faces stay
-  clear over a soft light drawn in CSS.
-- Anchors: `data-glass="hero" | "how" | "contact"`. Hero: three loops of points. How: four groups,
-  one per rule. Contact: one mint core; copying the email makes the edge glow mint.
-- Elsewhere (phones, reduced motion, no JavaScript) `public/img/glass-cube.webp` is shown, a frame
-  rendered from the same scene.
+- One pre-rendered loop: a bevelled glass box with points in the three state colours drifting
+  inside, a quarter turn every 7 s, slowed around the corner-facing pose. Rendered in Blender
+  (Cycles), with the page showing through the glass.
+- Files in `public/video`: `cube.webm` (VP9 with transparency), `cube.webp` (animated, 15 fps, for
+  Safari, which can't play transparent WebM), `cube.mp4` (over the page colour, last resort) and
+  `cube-poster.webp`.
+- One cube travels between the stops (`data-glass="hero" | "how" | "skills" | "contact"`): it eases
+  to whichever stop is most on screen and leans slightly toward the pointer. Phones get the same
+  loop.
+- The halo is CSS: the three state colours, blurred, behind the glass, so it works in both themes.
+  Copying the email turns it mint for a moment.
+- With reduced motion (or before the loop loads) each stop shows the poster frame.
 
 ## Components
 

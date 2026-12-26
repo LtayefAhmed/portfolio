@@ -5,7 +5,7 @@ import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono, Source_Serif_4 } f
 import { SiteFooter } from "@/components/SiteFooter";
 import { PillNav } from "@/components/nav/PillNav";
 import { BackToTop } from "@/components/nav/BackToTop";
-import { GlassLoader } from "@/components/glass/GlassLoader";
+import { CubeTraveler } from "@/components/glass/CubeTraveler";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
 import { Motion } from "@/components/ui/Motion";
@@ -88,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PillNav />
         {children}
         <SiteFooter />
-        <GlassLoader />
+        <CubeTraveler />
         <BackToTop />
         <SmoothScroll />
         <Cursor />

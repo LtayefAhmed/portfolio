@@ -1,11 +1,11 @@
-import Image from "next/image";
-
-// A place on the page where the glass cube sits. With the 3D scene running, the cube flies here;
-// without it (phones, reduced motion, no JavaScript) the still image is shown.
+// A place on the page where the glass cube stops. The travelling cube flies here; until it runs (and
+// with reduced motion or without JavaScript) the poster frame is shown in place.
 export function GlassAnchor({ mode, className = "" }: { mode: "hero" | "how" | "skills" | "contact"; className?: string }) {
   return (
     <div data-glass={mode} aria-hidden="true" className={`glass-anchor ${className}`}>
-      <Image src="/img/glass-cube.webp" alt="" width={480} height={480} sizes="(min-width: 768px) 280px, 120px" className="glass-still" />
+      <span className="cube-glow" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/video/cube-poster.webp" alt="" width={720} height={720} loading={mode === "hero" ? "eager" : "lazy"} decoding="async" className="glass-still" />
     </div>
   );
 }
