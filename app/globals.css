@@ -1245,9 +1245,11 @@ html[data-cube="live"] .glass-anchor .cube-glow {
 .slab:hover {
   --lift: 18px;
 }
+.slab[data-lifting],
 .slab[aria-selected="true"] {
   --lift: 46px;
 }
+.slab[data-lifting] .slab-face,
 .slab[aria-selected="true"] .slab-face {
   border-color: var(--c);
   box-shadow: 0 0 0 1px var(--c), 0 0 40px -6px var(--c), 0 30px 40px -24px rgb(0 0 0 / 0.5);
@@ -1586,8 +1588,12 @@ section[id],
   transform: rotate(-45deg);
   transition: transform 200ms var(--ease-out-expo);
 }
-.sources[open] > summary::before {
+.sources[open] > summary::before,
+.sources[data-turning="open"] > summary::before {
   transform: rotate(45deg);
+}
+.sources[open][data-turning="closed"] > summary::before {
+  transform: rotate(-45deg);
 }
 
 /* Bands: each section has its own light. Raised bands sit one step lighter; a glow in the section's

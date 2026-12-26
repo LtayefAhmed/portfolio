@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { sound } from "@/lib/sound";
 
 export type Layer = { name: string; items: { name: string; used: { label: string; href: string }[] }[] };
@@ -15,11 +15,16 @@ export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn
   const [open, setOpen] = useState(0);
   const [skill, setSkill] = useState<string | null>(() => top(0));
   const layer = layers[open];
+  const slabs = useRef<HTMLDivElement>(null);
+  // The lift shown while the new layer's list renders is dropped once it has.
+  useEffect(() => {
+    slabs.current?.querySelectorAll<HTMLElement>("[data-lifting]").forEach((b) => delete b.dataset.lifting);
+  }, [open]);
   const picked = layer.items.find((i) => i.name === skill);
 
   return (
     <div className="exploded">
-      <div className="slabs" role="tablist" aria-label="Layers">
+      <div ref={slabs} className="slabs" role="tablist" aria-label="Layers">
         {layers.map((l, i) => (
           <button
             key={l.name}
@@ -31,10 +36,14 @@ export function Exploded({ layers, labels }: { layers: Layer[]; labels: { usedIn
             data-tone={tone[i]}
             style={{ "--i": i } as React.CSSProperties}
             className="slab"
-            onClick={() => {
+            onClick={(e) => {
               sound.play("tick");
-              setOpen(i);
-              setSkill(top(i));
+              // The slab lifts in this frame; the panel's list for the new layer follows.
+              if (i !== open) e.currentTarget.dataset.lifting = "";
+              startTransition(() => {
+                setOpen(i);
+                setSkill(top(i));
+              });
             }}
           >
             <span className="slab-face" aria-hidden="true" />
